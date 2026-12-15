@@ -1,0 +1,3157 @@
+<?php
+
+defined('BASEPATH') OR exit('No direct script access allowed');
+require APPPATH . '/libraries/REST_Controller.php';
+
+class V1 extends REST_Controller
+{
+    public function __construct($config = "rest")
+    {
+        header("Access-Control-Allow-Origin: *");
+        header("Access-Control-Allow-Methods: GET, POST, OPTIONS, PUT, DELETE");
+        header("Access-Control-Allow-Headers: Content-Type, Content-Length, Accept-Encoding,Authorization");
+        
+        parent::__construct();
+        $this->load->database();
+        $this->load->library('Authorization_Token');
+        $this->load->library('form_validation');
+        $this->load->model(['Api_model']); 
+        $this->load->model(['ApiV1_model']); 
+        $this->load->helper(['comman_helper', 'url']);
+        $this->load->model('Doctor_model'); 
+        $this->load->model('Diagnosis_model'); 
+        $this->load->model('Registration_model'); 
+        $this->load->model('Prebooking_model'); 
+        $this->load->model('Payment_model');
+        $this->load->model('Medicine_model');
+        $this->load->model('Warehouse_model');
+        $this->load->model('Order_model');
+        $this->load->model('Patient_invoices_model');
+        $this->load->model('Kansoft_api_model');
+        $this->load->model('Logs_model');
+        $this->load->model('Branch_model');
+        $this->load->model('Doctor_model');
+		$this->load->library('Shorturl');
+    }
+    
+    
+	public function token_get() {
+		try {
+			$headers  = $this->input->request_headers();
+			pre($headers); die;
+			$ip_address = !empty($headers['X-Forwarded-For']) ? $headers['X-Forwarded-For'] : $this->input->ip_address();
+	
+			$rawData = file_get_contents('php://input');
+			
+			$data = json_decode($rawData, true);
+			if (json_last_error() !== JSON_ERROR_NONE) {
+				$logData = [
+					'end_point' => 'token',
+					'pay_load'  => $rawData,
+					'response'  => 'Invalid JSON format',
+					'ip_address'=> $ip_address,
+					'source'    => 'saleforce',
+					'error_code'=> REST_Controller::HTTP_BAD_REQUEST
+				];
+				checkSfApiLogs($logData);
+ 				$this->response([
+					'status' => false,
+					'message' => 'Invalid JSON format'
+				], REST_Controller::HTTP_UNAUTHORIZED);
+				exit();
+			}
+	
+			if (empty($data['client_id']) || empty($data['client_secret'])) {
+				$logData = [
+					'end_point' => 'token',
+					'pay_load'  => $rawData,
+					'response'  => 'Client id and Client Secret are required',
+					'ip_address'=> $ip_address,
+					'source'    => 'saleforce',
+					'error_code'=> REST_Controller::HTTP_BAD_REQUEST
+				];
+				checkSfApiLogs($logData);
+			 
+				$this->response([
+					'status' => false,
+					'message' => 'Client id and Client Secret are required'
+				], REST_Controller::HTTP_UNAUTHORIZED);
+				exit();
+			}
+	
+			$count = $this->ApiV1_model->count_token_auth($data['client_id'], $data['client_secret']);
+	
+			if ($count == 0) {
+				$logData = [
+					'end_point' => 'token',
+					'pay_load'  => $rawData,
+					'response'  => 'Client id and Client Secret are not valid',
+					'ip_address'=> $ip_address,
+					'source'    => 'saleforce',
+					'error_code'=> REST_Controller::HTTP_BAD_REQUEST
+				];
+				checkSfApiLogs($logData);
+				 
+				$this->response([
+					'status' => false,
+					'message' => 'Client id and Client Secret are not valid'
+				], REST_Controller::HTTP_UNAUTHORIZED);
+				exit();
+			}
+	
+			// Generate token
+			$tokenData = [
+				'client_id' => $data['client_id'],
+				'client_secret' => $data['client_secret']
+			];
+			$tokenData = $this->authorization_token->generateToken($tokenData);
+			
+			// Update token in DB
+			$this->ApiV1_model->UpdateToken($data['client_id'], $data['client_secret'], ['token' => $tokenData]);
+			
+			// Send success response
+			$this->response([
+				'status' => true,
+				'token'  => $tokenData
+			], REST_Controller::HTTP_OK);
+			
+			// Run this after response is sent
+			$logData = [
+				'end_point'  => 'token',
+				'pay_load'   => $tokenData,
+				'response'   => 'true',
+				'ip_address' => $ip_address,
+				'source'     => 'saleforce',
+				'error_code' => REST_Controller::HTTP_OK
+			];
+			
+			checkSfApiLogs($logData);
+		} catch (Exception $e) {
+			// Catch and handle errors
+			$logData = [
+				'end_point' => 'token',
+				'response'  => $e->getMessage(),
+				'ip_address'=> $ip_address,
+				'source'    => 'saleforce',
+				'error_code'=> $e->getCode() ?: REST_Controller::HTTP_INTERNAL_SERVER_ERROR
+			];
+			checkSfApiLogs($logData);
+	
+			$this->response([
+				'status'  => false,
+				'message' => $e->getMessage()
+			], $e->getCode() ?: REST_Controller::HTTP_INTERNAL_SERVER_ERROR);
+		}
+	}
+
+
+    function  validateBearerToken(){
+		$headers = $this->input->request_headers();
+		pre($headers);die;
+		if( isset($headers['Authorization']) ){
+			$token = str_replace('Bearer ', '', $headers['Authorization']);
+			if( $token == $this->bearer ){
+				return true;
+			}
+			$this->response([
+				'status' => false,
+				'message' => "Unauthorized"
+			], REST_Controller::HTTP_UNAUTHORIZED);
+			exit();
+		}
+		
+		$this->response([
+			'status' => false,
+			'message' => 'Unauthorized: No token provided'
+		], REST_Controller::HTTP_UNAUTHORIZED);
+		exit();
+
+	}
+    
+	
+public function product_get()
+	{ echo "zzzzzzzzzzzzz"; die;
+	$this->load->library('guzzle');	
+	$client = new GuzzleHttp\Client(); 	
+
+	$res = $client->request('POST', 'http://uatapi.jeenasikho.co.in/api/product/GetAllProduct', [
+    'auth' => ['test.dealer', '123456'],
+	'header' => ['Distributor_id' => 35, 'Content-Type' => 'application/json', 'Accept' => 'application/json'],
+	'json' => ['Product' => 'product']
+	 //'form_params' => ['Product' => 'product']
+    ]);
+	echo "<pre>";
+	print_r($res); die;
+	
+	$res = $client->request('POST', 'http://uatapi.jeenasikho.co.in/api/product/GetAllProduct', [
+    'auth' => ['test.dealer', '123456'],
+	'header' => ['Distributor_id' => 35],
+	 GuzzleHttp\RequestOptions::JSON => ['Product' => 'product']
+	 //'form_params' => ['Product' => 'product']
+    ]);
+	echo "<pre>";
+	print_r($res); die;
+	 echo $res->getStatusCode();
+	// "200"
+	echo $res->getHeader('content-type')[0];
+	// 'application/json; charset=utf8'
+	echo $res->getBody();
+
+
+
+
+	 	//$doctor = $this->Api_model->get_doctor();
+        //print_r($doctor);
+	}
+
+public function doctor_post()
+	{    
+ 	      $headerData = $this->input->request_headers();  
+          $headerResponse = $this->validateHeader($headerData);
+	   
+		 $payload = json_decode($this->input->raw_input_stream, true);
+         print_r( $payload);
+	}
+	
+public function nurse_post()
+	{
+		 $payload = json_decode($this->input->raw_input_stream, true);
+         print_r( $payload);
+	}
+	
+public function branch_get() {
+		try {
+			$headers = $this->input->request_headers();
+			$ip_address = !empty($headers['X-Forwarded-For']) ? $headers['X-Forwarded-For'] : $this->input->ip_address();
+			if (!isset($headers['Authorization']) || empty($headers['Authorization'])) {
+				throw new Exception('Unauthorized: No token provided', REST_Controller::HTTP_BAD_REQUEST);
+			}
+			$decodedToken = $this->authorization_token->validateToken($headers['Authorization']);
+			if (!$decodedToken['status']) {
+				$logData = [
+					'end_point' => 'branch',
+					'response'  => 'Invalid Token',
+					'ip_address'=> $ip_address,
+					'source'    => 'saleforce',
+					'error_code'=>  REST_Controller::HTTP_INTERNAL_SERVER_ERROR
+				]; 
+				checkSfApiLogs($logData);
+				$this->response([
+					'status' => false,
+					'message' => 'Invalid Token',
+				], REST_Controller::HTTP_BAD_REQUEST);
+				exit();
+ 
+			}
+			$branches = $this->Api_model->get_all_branch();
+			if ($branches) {
+				$this->response([
+					'status'  => true,
+					'message' => 'Branch List',
+					'data'    => $branches
+				], REST_Controller::HTTP_OK);
+				$logData = [
+					'end_point' => 'branch',
+					'pay_load'   => json_encode( $branches,true), 
+					'response'  => 'OK',
+					'ip_address'=> $ip_address,
+					'source'    => 'saleforce',
+					'error_code'=>  REST_Controller::HTTP_OK
+				];
+				checkSfApiLogs($logData); 
+			} else {
+				$logData = [
+					'end_point' => 'branch',
+					 
+					'response'  => 'No branches were found',
+					'ip_address'=> $ip_address,
+					'source'    => 'saleforce',
+					'error_code'=>  REST_Controller::HTTP_BAD_REQUEST
+				];
+				checkSfApiLogs($logData);
+				throw new Exception('No branches were found', REST_Controller::HTTP_BAD_REQUEST);
+			}
+		} catch (Exception $e) {
+		 
+			$logData = [
+				'end_point' => 'branch',
+				'response'  => $e->getMessage(),
+				'ip_address'=> $ip_address,
+				'source'    => 'saleforce',
+				'error_code'=> $e->getCode() ?: REST_Controller::HTTP_INTERNAL_SERVER_ERROR
+			];
+			 
+			checkSfApiLogs($logData);
+			$this->response([
+				'status'  => false,
+				'message' => $e->getMessage()
+			], $e->getCode() > 0 ? $e->getCode() : REST_Controller::HTTP_INTERNAL_SERVER_ERROR);
+		}
+	}
+	
+	public function country_get() {
+			try {
+				$headers = $this->input->request_headers();
+				$ip_address = !empty($headers['X-Forwarded-For']) ? $headers['X-Forwarded-For'] : $this->input->ip_address();
+				if (!isset($headers['Authorization']) || empty($headers['Authorization'])) {
+					throw new Exception('Unauthorized: No token provided', REST_Controller::HTTP_BAD_REQUEST);
+				}
+		
+				$decodedToken = $this->authorization_token->validateToken($headers['Authorization']);
+				if (!$decodedToken['status']) {
+					$logData = [
+						'end_point' => 'county',
+						'response'  => 'Invalid Token',
+						'ip_address'=> $ip_address,
+						'source'    => 'saleforce',
+						'error_code'=>  REST_Controller::HTTP_BAD_REQUEST
+					]; 
+					checkSfApiLogs($logData);
+					$this->response([
+						'status' => false,
+						'message' => 'Invalid Token',
+					], REST_Controller::HTTP_BAD_REQUEST);
+					exit();
+					//throw new Exception('Invalid Token', REST_Controller::HTTP_BAD_REQUEST);
+				}
+		
+				$country = $this->Api_model->get_country();
+				if ($country) {
+					$this->response([
+						'status'  => true,
+						'message' => 'Country List',
+						'data'    => $country
+					], REST_Controller::HTTP_OK);
+					$logData = [
+						'end_point' => 'county',
+						'pay_load'   => json_encode( $country,true), 
+						'response'  => 'OK',
+						'ip_address'=> $ip_address,
+						'source'    => 'saleforce',
+						'error_code'=>  REST_Controller::HTTP_OK
+					];
+					checkSfApiLogs($logData); 
+				} else {
+					$logData = [
+						'end_point' => 'country',
+						'response'  => 'No branches were found',
+						'ip_address'=> $ip_address,
+						'source'    => 'saleforce',
+						'error_code'=>  REST_Controller::HTTP_BAD_REQUEST
+					];
+					checkSfApiLogs($logData);
+					throw new Exception('No Country were found', REST_Controller::HTTP_OK);
+				}
+			} catch (Exception $e) {
+				$logData = [
+					'end_point' => 'country',
+					'response'  => $e->getMessage(),
+					'ip_address'=> $ip_address,
+					'source'    => 'saleforce',
+					'error_code'=> $e->getCode() ?: REST_Controller::HTTP_INTERNAL_SERVER_ERROR
+				];
+				checkSfApiLogs($logData);
+				$this->response([
+					'status'  => false,
+					'message' => $e->getMessage()
+				], $e->getCode() > 0 ? $e->getCode() : REST_Controller::HTTP_INTERNAL_SERVER_ERROR);
+			}
+	}
+		
+
+
+	public function state_get() {
+			try {
+				$headers = $this->input->request_headers();
+			
+				$ip_address = !empty($headers['X-Forwarded-For']) ? $headers['X-Forwarded-For'] : $this->input->ip_address();
+				if (!isset($headers['Authorization']) || empty($headers['Authorization'])) {
+					throw new Exception('Unauthorized: No token provided', REST_Controller::HTTP_BAD_REQUEST);
+				}
+		
+				$decodedToken = $this->authorization_token->validateToken($headers['Authorization']);
+				if (!$decodedToken['status']) {
+					$logData = [
+						'end_point'  => 'state',   
+						'response'   => 'Invalid Token',
+						'ip_address' => $ip_address,
+						'source'     => 'salesforce',  
+						'error_code' => REST_Controller::HTTP_BAD_REQUEST
+					]; 
+					checkSfApiLogs($logData);
+					$this->response([
+						'status'  => false,
+						'message' => 'Invalid Token',
+					], REST_Controller::HTTP_BAD_REQUEST);
+					
+					return;  
+				}
+				$country_id = $this->input->get('country_id');
+				
+				if (empty($country_id)) {
+					$logData = [
+						'end_point'  => 'state',
+						'response'   => 'Country ID is required',
+						'ip_address' => $ip_address,
+						'source'     => 'salesforce',  
+						'error_code' => REST_Controller::HTTP_BAD_REQUEST
+					]; 
+					checkSfApiLogs($logData);
+					$this->response([
+						'status'  => false,
+						'message' => 'Country ID is required',
+					], REST_Controller::HTTP_BAD_REQUEST);
+					
+					return;  
+					//throw new Exception('Country ID is required', REST_Controller::HTTP_BAD_REQUEST);
+				}
+		
+				if (!is_numeric($country_id)) {
+					$logData = [
+						'end_point'  => 'state',
+						'response'   => 'Country ID must be a numeric value',
+						'ip_address' => $ip_address,
+						'source'     => 'salesforce',  
+						'error_code' => REST_Controller::HTTP_BAD_REQUEST
+					]; 
+					checkSfApiLogs($logData);
+					$this->response([
+						'status'  => false,
+						'message' => 'Country ID must be a numeric value',
+					], REST_Controller::HTTP_BAD_REQUEST);
+					
+					return;
+					
+					//throw new Exception('Country ID must be a numeric value', REST_Controller::HTTP_BAD_REQUEST);
+				}
+		
+				$states = $this->Api_model->get_state($country_id);
+				if ($states) {
+					$this->response([
+						'status'  => true,
+						'message' => 'State List',
+						'data'    => $states
+					], REST_Controller::HTTP_OK);
+				;
+					$logData = [
+						'end_point' => 'state',
+						'pay_load'   => json_encode( $states,true), 
+						'response'  => 'OK',
+						'ip_address'=> $ip_address,
+						'source'    => 'saleforce',
+						'error_code'=>  REST_Controller::HTTP_OK
+					];
+					checkSfApiLogs($logData);
+				} else {
+					$logData = [
+						'end_point' => 'state',
+						'response'  => 'No State were found',
+						'ip_address'=> $ip_address,
+						'source'    => 'saleforce',
+						'error_code'=>  REST_Controller::HTTP_BAD_REQUEST
+					];
+					checkSfApiLogs($logData);
+					$this->response([
+						'status'  => false,
+						'message' => 'No State were found',
+					], REST_Controller::HTTP_BAD_REQUEST);
+					
+					return;
+					
+					//throw new Exception('No State were found', REST_Controller::HTTP_OK);
+				}
+			} catch (Exception $e) {
+				$logData = [
+					'end_point' => 'state',
+					'response'  => $e->getMessage(),
+					'ip_address'=> $ip_address,
+					'source'    => 'saleforce',
+					'error_code'=> $e->getCode() ?: REST_Controller::HTTP_INTERNAL_SERVER_ERROR
+				];
+				checkSfApiLogs($logData);
+				$this->response([
+					'status'  => false,
+					'message' => $e->getMessage()
+				], $e->getCode() > 0 ? $e->getCode() : REST_Controller::HTTP_INTERNAL_SERVER_ERROR);
+			}
+	}
+	
+	public function city_get() {
+			try {
+				$headers = $this->input->request_headers();
+				$ip_address = !empty($headers['X-Forwarded-For']) ? $headers['X-Forwarded-For'] : $this->input->ip_address();
+				if (!isset($headers['Authorization']) || empty($headers['Authorization'])) {
+					throw new Exception('Unauthorized: No token provided', REST_Controller::HTTP_BAD_REQUEST);
+				}
+		
+				$decodedToken = $this->authorization_token->validateToken($headers['Authorization']);
+				if (!$decodedToken['status']) {
+					$logData = [
+						'end_point'  => 'city',   
+						'response'   => 'Invalid Token',
+						'ip_address' => $ip_address,
+						'source'     => 'salesforce',  
+						'error_code' => REST_Controller::HTTP_BAD_REQUEST
+					]; 
+					checkSfApiLogs($logData);
+					$this->response([
+						'status'  => false,
+						'message' => 'Invalid Token',
+					], REST_Controller::HTTP_BAD_REQUEST);
+					
+					return;  
+					//throw new Exception('Invalid Token', REST_Controller::HTTP_BAD_REQUEST);
+				}
+		
+				$state_id = $this->input->get('state_id');
+				if (empty($state_id)) {
+					$logData = [
+						'end_point'  => 'city',   
+						'response'   => 'State ID is required',
+						'ip_address' => $ip_address,
+						'source'     => 'salesforce',  
+						'error_code' => REST_Controller::HTTP_BAD_REQUEST
+					]; 
+					checkSfApiLogs($logData);
+					$this->response([
+						'status'  => false,
+						'message' => 'State ID is required',
+					], REST_Controller::HTTP_BAD_REQUEST);
+					
+					return;  
+					//throw new Exception('State ID is required', REST_Controller::HTTP_BAD_REQUEST);
+				}
+				if (!is_numeric($state_id)) {
+					$logData = [
+						'end_point'  => 'city',   
+						'response'   => 'State ID must be a numeric value',
+						'ip_address' => $ip_address,
+						'source'     => 'salesforce',  
+						'error_code' => REST_Controller::HTTP_BAD_REQUEST
+					]; 
+					checkSfApiLogs($logData);
+					$this->response([
+						'status'  => false,
+						'message' => 'State ID must be a numeric value',
+					], REST_Controller::HTTP_BAD_REQUEST);
+					
+					return;  
+					//throw new Exception('State ID must be a numeric value', REST_Controller::HTTP_BAD_REQUEST);
+				}
+		
+				$cities = $this->Api_model->get_city($state_id);
+				if ($cities) {
+					$this->response([
+						'status'  => true,
+						'message' => 'City List',
+						'data'    => $cities
+					], REST_Controller::HTTP_OK);
+					$logData = [
+						'end_point'  => 'city',
+						'pay_load'   => json_encode($cities, true),
+						'response'   => 'ok',
+						'ip_address' => $ip_address,
+						'source'     => 'salesforce',  
+						'error_code' => REST_Controller::HTTP_OK
+					]; 
+					checkSfApiLogs($logData);
+				} else {
+					$logData = [
+						'end_point'  => 'city',   
+						'response'   => 'No City were found',
+						'ip_address' => $ip_address,
+						'source'     => 'salesforce',  
+						'error_code' => REST_Controller::HTTP_BAD_REQUEST
+					]; 
+					checkSfApiLogs($logData);
+					$this->response([
+						'status'  => false,
+						'message' => 'No City were found',
+					], REST_Controller::HTTP_BAD_REQUEST);
+					
+					return;  
+					//throw new Exception('No City were found', REST_Controller::HTTP_OK);
+				}
+			} catch (Exception $e) {
+				$logData = [
+					'end_point' => 'city',
+					'response'  => $e->getMessage(),
+					'ip_address'=> $ip_address,
+					'source'    => 'saleforce',
+					'error_code'=> $e->getCode() ?: REST_Controller::HTTP_INTERNAL_SERVER_ERROR
+				];
+				//pre($logData); die;
+				checkSfApiLogs($logData);
+				$this->response([
+					'status'  => false,
+					'message' => $e->getMessage()
+				], $e->getCode() > 0 ? $e->getCode() : REST_Controller::HTTP_INTERNAL_SERVER_ERROR);
+			}
+	}
+	
+
+	public function tehsil_get() {
+		try {
+			$headers = $this->input->request_headers();
+			$ip_address = !empty($headers['X-Forwarded-For']) ? $headers['X-Forwarded-For'] : $this->input->ip_address();
+			//pre($ip_address); die;	
+			if (!isset($headers['Authorization']) || empty($headers['Authorization'])) {
+				$logData = [
+					'end_point'  => 'tehsil',   
+					'response'   => 'No token provided',
+					'ip_address' => $ip_address,
+					'source'     => 'salesforce',  
+					'error_code' => REST_Controller::HTTP_BAD_REQUEST
+				]; 
+				checkSfApiLogs($logData);
+				$this->response([
+					'status'  => false,
+					'message' => 'No token provided',
+				], REST_Controller::HTTP_BAD_REQUEST);
+				
+				return;  
+				//throw new Exception('Unauthorized: No token provided', REST_Controller::HTTP_BAD_REQUEST);
+			}
+	
+			$decodedToken = $this->authorization_token->validateToken($headers['Authorization']);
+			if (!$decodedToken['status']) {
+				$logData = [
+					'end_point'  => 'tehsil',   
+					'response'   => 'Invalid Token',
+					'ip_address' => $ip_address,
+					'source'     => 'salesforce',  
+					'error_code' => REST_Controller::HTTP_BAD_REQUEST
+				]; 
+				checkSfApiLogs($logData);
+				$this->response([
+					'status'  => false,
+					'message' => 'Invalid Token',
+				], REST_Controller::HTTP_BAD_REQUEST);
+				
+				return;  
+				//throw new Exception('Invalid Token', REST_Controller::HTTP_BAD_REQUEST);
+			}
+	
+			$city_id = $this->input->get('city_id');
+			if (empty($city_id)) {
+				$logData = [
+					'end_point'  => 'tehsil',   
+					'response'   => 'City ID is required',
+					'ip_address' => $ip_address,
+					'source'     => 'salesforce',  
+					'error_code' => REST_Controller::HTTP_BAD_REQUEST
+				]; 
+				checkSfApiLogs($logData);
+				$this->response([
+					'status'  => false,
+					'message' => 'City ID is required',
+				], REST_Controller::HTTP_BAD_REQUEST);
+				
+				return;  
+				//throw new Exception('City ID is required', REST_Controller::HTTP_BAD_REQUEST);
+			}
+			if (!is_numeric($city_id)) {
+				$logData = [
+					'end_point'  => 'tehsil',   
+					'response'   => 'City ID must be a numeric value',
+					'ip_address' => $ip_address,
+					'source'     => 'salesforce',  
+					'error_code' => REST_Controller::HTTP_BAD_REQUEST
+				]; 
+				checkSfApiLogs($logData);
+				$this->response([
+					'status'  => false,
+					'message' => 'City ID must be a numeric value',
+				], REST_Controller::HTTP_BAD_REQUEST);
+				
+				return; 
+				//throw new Exception('City ID must be a numeric value', REST_Controller::HTTP_BAD_REQUEST);
+			}
+	
+			$tehsils = $this->Api_model->get_tehsil($city_id);
+			if ($tehsils) {
+				$this->response([
+					'status'  => true,
+					'message' => 'Tehsil List',
+					'data'    => $tehsils
+				], REST_Controller::HTTP_OK);
+				$logData = [
+					'end_point'  => 'tehsil',
+					'pay_load'   => json_encode($tehsils, true),
+					'response'   => 'OK',
+					'ip_address' => $ip_address,
+					'source'     => 'salesforce',  
+					'error_code' => REST_Controller::HTTP_OK
+				]; 
+
+				checkSfApiLogs($logData);
+				 
+			} else {
+				$logData = [
+					'end_point'  => 'tehsil',   
+					'response'   => 'No Tehsil were found',
+					'ip_address' => $ip_address,
+					'source'     => 'salesforce',  
+					'error_code' => REST_Controller::HTTP_OK
+				]; 
+				checkSfApiLogs($logData);
+				$this->response([
+					'status'  => false,
+					'message' => 'No Tehsil were found',
+				], REST_Controller::HTTP_OK);
+				
+				return; 
+				//throw new Exception('No Tehsil were found', REST_Controller::HTTP_OK);
+			}
+		} catch (Exception $e) {
+			$this->response([
+				'status'  => false,
+				'message' => $e->getMessage()
+			], $e->getCode() > 0 ? $e->getCode() : REST_Controller::HTTP_INTERNAL_SERVER_ERROR);
+		}
+	}
+	
+	public function area_get() {
+		try {
+			$headers = $this->input->request_headers();
+			$ip_address = !empty($headers['X-Forwarded-For']) ? $headers['X-Forwarded-For'] : $this->input->ip_address();
+			if (!isset($headers['Authorization']) || empty($headers['Authorization'])) {
+				$logData = [
+					'end_point'  => 'area',   
+					'response'   => 'No token provided',
+					'ip_address' => $ip_address,
+					'source'     => 'salesforce',  
+					'error_code' => REST_Controller::HTTP_BAD_REQUEST
+				]; 
+				checkSfApiLogs($logData);
+				$this->response([
+					'status'  => false,
+					'message' => 'No token provided',
+				], REST_Controller::HTTP_BAD_REQUEST);
+				
+				return;  
+				//throw new Exception('Unauthorized: No token provided', REST_Controller::HTTP_BAD_REQUEST);
+			}
+	
+			$decodedToken = $this->authorization_token->validateToken($headers['Authorization']);
+			if (!$decodedToken['status']) {
+				$logData = [
+					'end_point'  => 'area',   
+					'response'   => 'Invalid Token',
+					'ip_address' => $ip_address,
+					'source'     => 'salesforce',  
+					'error_code' => REST_Controller::HTTP_BAD_REQUEST
+				]; 
+				checkSfApiLogs($logData);
+				$this->response([
+					'status'  => false,
+					'message' => 'Invalid Token',
+				], REST_Controller::HTTP_BAD_REQUEST);
+				
+				return;  
+				//throw new Exception('Invalid Token', REST_Controller::HTTP_BAD_REQUEST);
+			}
+	
+			$tehsil_id = $this->input->get('tehsil_id');
+			if (empty($tehsil_id)) {
+				$logData = [
+					'end_point'  => 'area',   
+					'response'   => 'Tehsil ID is required',
+					'ip_address' => $ip_address,
+					'source'     => 'salesforce',  
+					'error_code' => REST_Controller::HTTP_BAD_REQUEST
+				]; 
+				checkSfApiLogs($logData);
+				$this->response([
+					'status'  => false,
+					'message' => 'Tehsil ID is required',
+				], REST_Controller::HTTP_BAD_REQUEST);
+				
+				return;
+				//throw new Exception('Tehsil ID is required', REST_Controller::HTTP_BAD_REQUEST);
+			}
+	
+			if (!is_numeric($tehsil_id)) {
+				$logData = [
+					'end_point'  => 'area',   
+					'response'   => 'Tehsil ID must be a numeric value',
+					'ip_address' => $ip_address,
+					'source'     => 'salesforce',  
+					'error_code' => REST_Controller::HTTP_BAD_REQUEST
+				]; 
+				checkSfApiLogs($logData);
+				$this->response([
+					'status'  => false,
+					'message' => 'Tehsil ID must be a numeric value',
+				], REST_Controller::HTTP_BAD_REQUEST);
+				
+				return;
+
+				//throw new Exception('Tehsil ID must be a numeric value', REST_Controller::HTTP_BAD_REQUEST);
+			}
+	
+			$areas = $this->Api_model->get_area($tehsil_id);
+			if ($areas) {
+				$this->response([
+					'status'  => true,
+					'message' => 'Area List',
+					'data'    => $areas
+				], REST_Controller::HTTP_OK);
+				$logData = [
+					'end_point'  => 'area', 
+					'pay_load'  => json_encode($areas, true),
+					'response'   => 'OK',
+					'ip_address' => $ip_address,
+					'source'     => 'salesforce',  
+					'error_code' => REST_Controller::HTTP_OK
+				]; 
+				checkSfApiLogs($logData);
+			} else {
+				$logData = [
+					'end_point'  => 'area', 
+					'response'   => 'No Area were found',
+					'ip_address' => $ip_address,
+					'source'     => 'salesforce',  
+					'error_code' => REST_Controller::HTTP_OK
+				]; 
+				checkSfApiLogs($logData);
+				$this->response([
+					'status'  => false,
+					'message' => 'No Area were found',
+				], REST_Controller::HTTP_OK);
+				return;
+				 
+				//throw new Exception('No Area were found', REST_Controller::HTTP_OK);
+			}
+		} catch (Exception $e) {
+			$this->response([
+				'status'  => false,
+				'message' => $e->getMessage()
+			], $e->getCode() > 0 ? $e->getCode() : REST_Controller::HTTP_INTERNAL_SERVER_ERROR);
+		}
+	}
+	
+
+
+	public function detail_by_pincode_get()
+	{
+		try {
+			$headers = $this->input->request_headers();
+			$ip_address = !empty($headers['X-Forwarded-For']) ? $headers['X-Forwarded-For'] : $this->input->ip_address();
+			if (!isset($headers['Authorization']) || empty($headers['Authorization'])) {
+				$logData = [
+					'end_point'  => 'detail_by_pincode',   
+					'response'   => 'No token provided',
+					'ip_address' => $ip_address,
+					'source'     => 'salesforce',  
+					'error_code' => REST_Controller::HTTP_BAD_REQUEST
+				]; 
+				checkSfApiLogs($logData);
+				$this->response([
+					'status'  => false,
+					'message' => 'No token provided',
+				], REST_Controller::HTTP_BAD_REQUEST);
+				
+				return;  
+				//throw new Exception('Unauthorized: No token provided', REST_Controller::HTTP_BAD_REQUEST);
+			}
+	
+			$decodedToken = $this->authorization_token->validateToken($headers['Authorization']);
+			if (!$decodedToken['status']) {
+				$logData = [
+					'end_point'  => 'detail_by_pincode',   
+					'response'   => 'Invalid Token',
+					'ip_address' => $ip_address,
+					'source'     => 'salesforce',  
+					'error_code' => REST_Controller::HTTP_BAD_REQUEST
+				]; 
+				checkSfApiLogs($logData);
+				$this->response([
+					'status'  => false,
+					'message' => 'Invalid Token',
+				], REST_Controller::HTTP_BAD_REQUEST);
+				
+				return;  
+				//throw new Exception('Invalid Token', REST_Controller::HTTP_BAD_REQUEST);
+			}
+	
+			$pincode = $this->input->get('pincode');
+	
+			if (empty($pincode)) {
+				$logData = [
+					'end_point'  => 'detail_by_pincode',   
+					'response'   => 'Pincode is required',
+					'ip_address' => $ip_address,
+					'source'     => 'salesforce',  
+					'error_code' => REST_Controller::HTTP_BAD_REQUEST
+				]; 
+				checkSfApiLogs($logData);
+				$this->response([
+					'status'  => false,
+					'message' => 'Pincode is required',
+				], REST_Controller::HTTP_BAD_REQUEST);
+				
+				return; 
+				//throw new Exception('Pincode is required', REST_Controller::HTTP_OK);
+			}
+	
+			if (!is_numeric($pincode)) {
+				$logData = [
+					'end_point'  => 'detail_by_pincode',   
+					'response'   => 'Pincode must be a numeric value',
+					'ip_address' => $ip_address,
+					'source'     => 'salesforce',  
+					'error_code' => REST_Controller::HTTP_BAD_REQUEST
+				]; 
+				checkSfApiLogs($logData);
+				$this->response([
+					'status'  => false,
+					'message' => 'Pincode must be a numeric value',
+				], REST_Controller::HTTP_BAD_REQUEST);
+				
+				return; 
+				//throw new Exception('Pincode must be a numeric value', REST_Controller::HTTP_OK);
+			}
+	
+			if (strlen($pincode) != 6) {
+				$logData = [
+					'end_point'  => 'detail_by_pincode',   
+					'response'   => 'Pincode must be exactly 6 digits long',
+					'ip_address' => $ip_address,
+					'source'     => 'salesforce',  
+					'error_code' => REST_Controller::HTTP_BAD_REQUEST
+				]; 
+				checkSfApiLogs($logData);
+				$this->response([
+					'status'  => false,
+					'message' => 'Pincode must be exactly 6 digits long',
+				], REST_Controller::HTTP_BAD_REQUEST);
+				
+				return; 
+				//throw new Exception('Pincode must be exactly 6 digits long', REST_Controller::HTTP_OK);
+			}
+	
+			$result = $this->Api_model->get_detail_by_pincode($pincode);
+	
+			if ($result) {
+				$this->response([
+					'status'  => true,
+					'message' => 'Pincode Detail List',
+					'data'    => $result
+				], REST_Controller::HTTP_OK);
+				$logData = [
+					'end_point'  => 'detail_by_pincode',
+					'pay_load'  => json_encode($result, true), 
+					'response'   => 'OK',
+					'ip_address' => $ip_address,
+					'source'     => 'salesforce',  
+					'error_code' => REST_Controller::HTTP_OK
+				]; 
+				checkSfApiLogs($logData);
+			} else {
+				$logData = [
+					'end_point'  => 'detail_by_pincode',
+					'response'   => 'OK',
+					'ip_address' => $ip_address,
+					'source'     => 'salesforce',  
+					'error_code' => REST_Controller::HTTP_OK
+				]; 
+				checkSfApiLogs($logData);
+				$this->response([
+					'status'  => false,
+					'message' => 'No record found for this pincode',
+				], REST_Controller::HTTP_OK);
+				//throw new Exception('No record found for this pincode ' . $pincode, REST_Controller::HTTP_OK);
+			}
+		} catch (Exception $e) {
+			$this->response([
+				'status'  => false,
+				'message' => $e->getMessage()
+			], $e->getCode() > 0 ? $e->getCode() : REST_Controller::HTTP_INTERNAL_SERVER_ERROR);
+		}
+	}
+	
+	public function referral_doctor_get()
+{
+    try {
+        $headers = $this->input->request_headers();
+		$ip_address = !empty($headers['X-Forwarded-For']) ? $headers['X-Forwarded-For'] : $this->input->ip_address();
+        if (!isset($headers['Authorization']) || empty($headers['Authorization'])) {
+			$logData = [
+				'end_point'  => 'referral_doctor',   
+				'response'   => 'No token provided',
+				'ip_address' => $ip_address,
+				'source'     => 'salesforce',  
+				'error_code' => REST_Controller::HTTP_BAD_REQUEST
+			]; 
+			checkSfApiLogs($logData);
+			$this->response([
+				'status'  => false,
+				'message' => 'No token provided',
+			], REST_Controller::HTTP_BAD_REQUEST);
+			
+			return;  
+           //throw new Exception('Unauthorized: No token provided', REST_Controller::HTTP_BAD_REQUEST);
+        }
+
+        $decodedToken = $this->authorization_token->validateToken($headers['Authorization']);
+        if (!$decodedToken['status']) {
+			$logData = [
+				'end_point'  => 'referral_doctor',   
+				'response'   => 'Invalid Token',
+				'ip_address' => $ip_address,
+				'source'     => 'salesforce',  
+				'error_code' => REST_Controller::HTTP_BAD_REQUEST
+			]; 
+			checkSfApiLogs($logData);
+			$this->response([
+				'status'  => false,
+				'message' => 'Invalid Token',
+			], REST_Controller::HTTP_BAD_REQUEST);
+			
+			return;
+            //throw new Exception('Invalid Token', REST_Controller::HTTP_BAD_REQUEST);
+        }
+
+        $is_referral = $this->input->get('is_referral');
+        if (empty($is_referral)) {
+			$logData = [
+				'end_point'  => 'referral_doctor',   
+				'response'   => 'is_referral is required',
+				'ip_address' => $ip_address,
+				'source'     => 'salesforce',  
+				'error_code' => REST_Controller::HTTP_BAD_REQUEST
+			]; 
+			checkSfApiLogs($logData);
+			$this->response([
+				'status'  => false,
+				'message' => 'is_referral is required',
+			], REST_Controller::HTTP_BAD_REQUEST);
+			
+			return;
+            //throw new Exception('is_referral is required', REST_Controller::HTTP_OK);
+        }
+
+        if (!in_array($is_referral, ['yes', 'no'])) {
+			$logData = [
+				'end_point'  => 'referral_doctor',   
+				'response'   => 'is_referral must be yes or no',
+				'ip_address' => $ip_address,
+				'source'     => 'salesforce',  
+				'error_code' => REST_Controller::HTTP_BAD_REQUEST
+			]; 
+			checkSfApiLogs($logData);
+			$this->response([
+				'status'  => false,
+				'message' => 'is_referral must be yes or no',
+			], REST_Controller::HTTP_BAD_REQUEST);
+			
+			return;
+			
+            //throw new Exception('is_referral must be yes or no', REST_Controller::HTTP_OK);
+        }
+
+        if ($is_referral == 'yes') {
+            $result = $this->Doctor_model->get_all_doctor_list();
+            if ($result) {
+                $this->response([
+                    'status'  => true,
+                    'message' => 'Referral Doctor Detail List',
+                    'data'    => $result
+                ], REST_Controller::HTTP_OK);
+				$logData = [
+					'end_point'  => 'referral_doctor', 
+					'pay_load'  => json_encode($result, true),
+					'response'   => 'ok',
+					'ip_address' => $ip_address,
+					'source'     => 'salesforce',  
+					'error_code' => REST_Controller::HTTP_OK
+				]; 
+				checkSfApiLogs($logData);
+            } else {
+				$logData = [
+					'end_point'  => 'referral_doctor', 
+					'response'   => 'No referral doctor records found',
+					'ip_address' => $ip_address,
+					'source'     => 'salesforce',  
+					'error_code' => REST_Controller::HTTP_OK
+				]; 
+				checkSfApiLogs($logData);
+				$this->response([
+					'status'  => false,
+					'message' => 'No referral doctor records found',
+				], REST_Controller::HTTP_OK);
+				
+				return;
+                //throw new Exception('No referral doctor records found', REST_Controller::HTTP_OK);
+            }
+        } else {
+			$logData = [
+				'end_point'  => 'referral_doctor', 
+				'response'   => 'No record found',
+				'ip_address' => $ip_address,
+				'source'     => 'salesforce',  
+				'error_code' => REST_Controller::HTTP_OK
+			]; 
+			checkSfApiLogs($logData);
+			$this->response([
+				'status'  => false,
+				'message' => 'No record found',
+			], REST_Controller::HTTP_OK);
+			
+			return;
+        }
+
+    } catch (Exception $e) {
+                      $this->response([
+            'status'  => false,
+            'message' => $e->getMessage(),
+        ],$e->getCode() > 0 ? $e->getCode() : REST_Controller::HTTP_INTERNAL_SERVER_ERROR);
+    }
+}
+
+
+public function patient_type_get()
+{
+    try {
+        $headers = $this->input->request_headers();
+		$ip_address = !empty($headers['X-Forwarded-For']) ? $headers['X-Forwarded-For'] : $this->input->ip_address();
+        if (!isset($headers['Authorization']) || empty($headers['Authorization'])) {
+			$logData = [
+				'end_point'  => 'patient_type',   
+				'response'   => 'No token provided',
+				'ip_address' => $ip_address,
+				'source'     => 'salesforce',  
+				'error_code' => REST_Controller::HTTP_BAD_REQUEST
+			]; 
+			checkSfApiLogs($logData);
+			$this->response([
+				'status'  => false,
+				'message' => 'No token provided',
+			], REST_Controller::HTTP_BAD_REQUEST);
+			
+			return;  
+            //throw new Exception('Unauthorized: No token provided', REST_Controller::HTTP_BAD_REQUEST);
+        }
+
+        $decodedToken = $this->authorization_token->validateToken($headers['Authorization']);
+        if (!$decodedToken['status']) {
+			$logData = [
+				'end_point'  => 'patient_type',   
+				'response'   => 'Invalid Token',
+				'ip_address' => $ip_address,
+				'source'     => 'salesforce',  
+				'error_code' => REST_Controller::HTTP_BAD_REQUEST
+			]; 
+			checkSfApiLogs($logData);
+			$this->response([
+				'status'  => false,
+				'message' => 'Invalid Token',
+			], REST_Controller::HTTP_BAD_REQUEST);
+			
+			return; 
+            throw new Exception('Invalid Token', REST_Controller::HTTP_BAD_REQUEST);
+        }
+
+        $patient_types = array(
+            array('id' => 'NORMAL', 'name' => 'NORMAL'),
+            array('id' => 'CGHS', 'name' => 'CGHS'),
+            array('id' => 'DGHS', 'name' => 'DGHS'),
+            array('id' => 'CAPF', 'name' => 'CAPF'),
+            array('id' => 'RGHS', 'name' => 'RGHS'),
+            array('id' => 'Punjab Govt Employees', 'name' => 'Punjab Govt Employees'),
+            array('id' => 'Himachal Govt Employees', 'name' => 'Himachal Govt Employees'),
+            array('id' => 'TPA', 'name' => 'TPA'),
+            array('id' => 'BIS', 'name' => 'BIS'),
+            array('id' => 'CWC', 'name' => 'CWC'),
+            array('id' => 'CBSE', 'name' => 'CBSE'),
+            array('id' => 'Air India', 'name' => 'Air India'),
+            array('id' => 'MMTC', 'name' => 'MMTC'),
+            array('id' => 'ECHS', 'name' => 'ECHS')
+        );
+
+        $this->response([
+            'status'  => true,
+            'message' => 'Patient Types List',
+            'data'    => $patient_types
+        ], REST_Controller::HTTP_OK);
+		$logData = [
+			'end_point'  => 'patient_type',   
+			'response'   => 'ok',
+			'pay_load'   => json_encode($patient_types, true),
+			'ip_address' => $ip_address,
+			'source'     => 'salesforce',  
+			'error_code' => REST_Controller::HTTP_OK
+		]; 
+		checkSfApiLogs($logData);
+
+    } catch (Exception $e) {
+        $this->response([
+            'status'  => false,
+            'message' => $e->getMessage(),
+        ], $e->getCode() > 0 ? $e->getCode() : REST_Controller::HTTP_INTERNAL_SERVER_ERROR);
+}
+}
+
+public function patient_sub_type_get()
+{
+    try {
+        $headers = $this->input->request_headers();
+		$ip_address = !empty($headers['X-Forwarded-For']) ? $headers['X-Forwarded-For'] : $this->input->ip_address();
+
+        if (!isset($headers['Authorization']) || empty($headers['Authorization'])) {
+			$logData = [
+				'end_point'  => 'patient_sub_type',   
+				'response'   => 'No token provided',
+				'ip_address' => $ip_address,
+				'source'     => 'salesforce',  
+				'error_code' => REST_Controller::HTTP_BAD_REQUEST
+			]; 
+			checkSfApiLogs($logData);
+			$this->response([
+				'status'  => false,
+				'message' => 'No token provided',
+			], REST_Controller::HTTP_BAD_REQUEST);
+			
+			return;  
+            //throw new Exception('Unauthorized: No token provided', REST_Controller::HTTP_BAD_REQUEST);
+        }
+
+        $decodedToken = $this->authorization_token->validateToken($headers['Authorization']);
+        if (!$decodedToken['status']) {
+			$logData = [
+				'end_point'  => 'patient_sub_type',   
+				'response'   => 'Invalid Token',
+				'ip_address' => $ip_address,
+				'source'     => 'salesforce',  
+				'error_code' => REST_Controller::HTTP_BAD_REQUEST
+			]; 
+			checkSfApiLogs($logData);
+			$this->response([
+				'status'  => false,
+				'message' => 'Invalid Token',
+			], REST_Controller::HTTP_BAD_REQUEST);
+			
+			return;  
+          //  throw new Exception('Invalid Token', REST_Controller::HTTP_BAD_REQUEST);
+        }
+
+        $type = $this->input->get('type');
+
+        if (empty($type)) {
+			$logData = [
+				'end_point'  => 'patient_sub_type',   
+				'response'   => 'Type is required',
+				'ip_address' => $ip_address,
+				'source'     => 'salesforce',  
+				'error_code' => REST_Controller::HTTP_BAD_REQUEST
+			]; 
+			checkSfApiLogs($logData);
+			$this->response([
+				'status'  => false,
+				'message' => 'Type is required',
+			], REST_Controller::HTTP_BAD_REQUEST);
+			
+			return;  
+           // throw new Exception('Type is required', REST_Controller::HTTP_OK);
+        }
+
+        $validTypes = ['CGHS','DGHS','CAPF','RGHS','Punjab Govt Employees','Himachal Govt Employees','TPA','BIS','CWC','CBSE','Air India','MMTC','ECHS'];
+
+        if (!in_array($type, $validTypes)) {
+			$validTypeList = implode(', ', $validTypes);
+
+			$logData = [
+				'end_point'  => 'patient_sub_type',
+				'response'   => 'Invalid Type. Valid types are: ' . $validTypeList,
+				'ip_address' => $ip_address,
+				'source'     => 'salesforce',
+				'error_code' => REST_Controller::HTTP_BAD_REQUEST
+			]; 
+			checkSfApiLogs($logData);
+		
+			$this->response([
+				'status'  => false,
+				'message' => 'Invalid Type. Valid types are: ' . $validTypeList,
+			], REST_Controller::HTTP_BAD_REQUEST);
+		
+			return; 
+        }
+
+        if ($type == 'TPA') {
+            $patient_sub_types = array(
+                array('id' => 'Yes', 'name' => 'Yes'),
+                array('id' => 'No', 'name' => 'No'),
+            );
+        } else {
+            $patient_sub_types = array(
+                array('id' => 'IN Service', 'name' => 'IN Service'),
+                array('id' => 'Pensioner', 'name' => 'Pensioner'),
+                array('id' => 'Autonomous', 'name' => 'Autonomous'),
+            );
+        }
+
+        if (!empty($patient_sub_types)) {
+            $this->response([
+                'status'  => true,
+                'message' => 'Patient Sub Type List',
+                'data'    => $patient_sub_types
+            ], REST_Controller::HTTP_OK);
+			$logData = [
+				'end_point'  => 'patient_sub_type',
+				'pay_load'   => json_encode($patient_sub_types, true),
+				'response'   => 'ok',
+				'ip_address' => $ip_address,
+				'source'     => 'salesforce',
+				'error_code' => REST_Controller::HTTP_OK
+			]; 
+			checkSfApiLogs($logData);
+        } else {
+			$logData = [
+				'end_point'  => 'patient_sub_type',
+				'response'   => 'No record found for this patient type',
+				'ip_address' => $ip_address,
+				'source'     => 'salesforce',
+				'error_code' => REST_Controller::HTTP_BAD_REQUEST
+			]; 
+			checkSfApiLogs($logData);
+		
+			$this->response([
+				'status'  => false,
+				'message' => 'No record found for this patient type',
+			], REST_Controller::OK);
+		
+			return; 
+            //throw new Exception('No record found for this patient type', REST_Controller::HTTP_OK);
+        }
+
+    } catch (Exception $e) {
+      
+
+        $this->response([
+            'status'  => false,
+            'message' => $e->getMessage()
+        ], $e->getCode() > 0 ? $e->getCode() : REST_Controller::HTTP_INTERNAL_SERVER_ERROR);
+    }
+}
+
+
+
+public function diagnosis_get()
+{
+    try {
+        $headers = $this->input->request_headers();
+        $ip_address = !empty($headers['X-Forwarded-For']) ? $headers['X-Forwarded-For'] : $this->input->ip_address();
+        if (!isset($headers['Authorization']) || empty($headers['Authorization'])) {
+			$logData = [
+				'end_point'  => 'diagnosis',   
+				'response'   => 'No token provided',
+				'ip_address' => $ip_address,
+				'source'     => 'salesforce',  
+				'error_code' => REST_Controller::HTTP_BAD_REQUEST
+			]; 
+			checkSfApiLogs($logData);
+			$this->response([
+				'status'  => false,
+				'message' => 'No token provided',
+			], REST_Controller::HTTP_BAD_REQUEST);
+			
+			return;
+           //throw new Exception('Unauthorized: No token provided', REST_Controller::HTTP_BAD_REQUEST);
+        }
+
+        $decodedToken = $this->authorization_token->validateToken($headers['Authorization']);
+        if (!$decodedToken['status']) {
+			$logData = [
+				'end_point'  => 'diagnosis',   
+				'response'   => 'Invalid Token',
+				'ip_address' => $ip_address,
+				'source'     => 'salesforce',  
+				'error_code' => REST_Controller::HTTP_BAD_REQUEST
+			]; 
+			checkSfApiLogs($logData);
+			$this->response([
+				'status'  => false,
+				'message' => 'Invalid Token',
+			], REST_Controller::HTTP_BAD_REQUEST);
+			
+			return;
+           // throw new Exception('Invalid Token', REST_Controller::HTTP_BAD_REQUEST);
+        }
+
+        $diagnosis = $this->Diagnosis_model->get_parent_diagnosis_list();
+        if ($diagnosis) {
+            $this->response([
+                'status'  => true,
+                'message' => 'Diagnosis List',
+                'data'    => $diagnosis
+            ], REST_Controller::HTTP_OK);
+			$logData = [
+				'end_point'  => 'diagnosis', 
+				'pay_load'  => json_encode($diagnosis, true),
+				'response'   => 'Invalid Token',
+				'ip_address' => $ip_address,
+				'source'     => 'salesforce',  
+				'error_code' => REST_Controller::HTTP_OK
+			]; 
+			checkSfApiLogs($logData);
+        } else {
+			$logData = [
+				'end_point'  => 'diagnosis', 
+				'pay_load'  => json_encode($diagnosis, true),
+				'response'   => 'No Diagnosis were found',
+				'ip_address' => $ip_address,
+				'source'     => 'salesforce',  
+				'error_code' => REST_Controller::HTTP_OK
+			]; 
+			checkSfApiLogs($logData);
+			$this->response([
+				'status'  => false,
+				'message' => 'No Diagnosis were found',
+			], REST_Controller::HTTP_OK);
+			
+			return;
+            //throw new Exception('No Diagnosis were found', REST_Controller::HTTP_OK);
+        }
+        
+    } catch (Exception $e) {
+
+        $this->response([
+            'status'  => false,
+            'message' => $e->getMessage()
+        ],  $e->getCode() > 0 ? $e->getCode() : REST_Controller::HTTP_INTERNAL_SERVER_ERROR);
+    }
+}
+
+
+public function diagnosis_subcategory_get()
+{
+    try {
+        $headers = $this->input->request_headers();
+		$ip_address = !empty($headers['X-Forwarded-For']) ? $headers['X-Forwarded-For'] : $this->input->ip_address();
+
+        if (!isset($headers['Authorization']) || empty($headers['Authorization'])) {
+			$logData = [
+				'end_point'  => 'diagnosis_subcategory',   
+				'response'   => 'No token provided',
+				'ip_address' => $ip_address,
+				'source'     => 'salesforce',  
+				'error_code' => REST_Controller::HTTP_BAD_REQUEST
+			]; 
+			checkSfApiLogs($logData);
+			$this->response([
+				'status'  => false,
+				'message' => 'No token provided',
+			], REST_Controller::HTTP_BAD_REQUEST);
+			
+			return;
+            //throw new Exception('Unauthorized: No token provided', REST_Controller::HTTP_BAD_REQUEST);
+        }
+
+        $decodedToken = $this->authorization_token->validateToken($headers['Authorization']);
+        if (!$decodedToken['status']) {
+			$logData = [
+				'end_point'  => 'diagnosis_subcategory',   
+				'response'   => 'Invalid Token',
+				'ip_address' => $ip_address,
+				'source'     => 'salesforce',  
+				'error_code' => REST_Controller::HTTP_BAD_REQUEST
+			]; 
+			checkSfApiLogs($logData);
+			$this->response([
+				'status'  => false,
+				'message' => 'Invalid Token',
+			], REST_Controller::HTTP_BAD_REQUEST);
+			
+			return;
+            //throw new Exception('Invalid Token', REST_Controller::HTTP_BAD_REQUEST);
+        }
+
+        $diagnose_category = $this->input->get('diagnose_category');
+
+        if (empty($diagnose_category)) {
+			$logData = [
+				'end_point'  => 'diagnosis_subcategory',   
+				'response'   => 'Diagnose category is required',
+				'ip_address' => $ip_address,
+				'source'     => 'salesforce',  
+				'error_code' => REST_Controller::HTTP_BAD_REQUEST
+			]; 
+			checkSfApiLogs($logData);
+			$this->response([
+				'status'  => false,
+				'message' => 'Diagnose category is required',
+			], REST_Controller::HTTP_BAD_REQUEST);
+			
+			return;
+            //throw new Exception('Diagnose category is required', REST_Controller::HTTP_OK);
+        }
+
+        if (!is_numeric($diagnose_category)) {
+			$logData = [
+				'end_point'  => 'diagnosis_subcategory',   
+				'response'   => 'Diagnose category must be a numeric value',
+				'ip_address' => $ip_address,
+				'source'     => 'salesforce',  
+				'error_code' => REST_Controller::HTTP_BAD_REQUEST
+			]; 
+			checkSfApiLogs($logData);
+			$this->response([
+				'status'  => false,
+				'message' => 'Diagnose category must be a numeric value',
+			], REST_Controller::HTTP_BAD_REQUEST);
+			
+			return;
+            //throw new Exception('Diagnose category must be a numeric value', REST_Controller::HTTP_OK);
+        }
+
+        $result = $this->Api_model->get_diagnosis_subcategory($diagnose_category);
+
+        if ($result) {
+        
+			$logData = [
+				'end_point'  => 'diagnosis_subcategory',   
+				'response'   => 'ok',
+				'pay_load'   => json_encode($result, true),
+				'ip_address' => $ip_address,
+				'source'     => 'salesforce',  
+				'error_code' => REST_Controller::HTTP_OK
+			]; 
+			checkSfApiLogs($logData);
+			$this->response([
+                'status'  => true,
+                'message' => 'ok',
+                'data'    => $result
+            ], REST_Controller::HTTP_OK);
+        } else {
+			$logData = [
+				'end_point'  => 'diagnosis_subcategory',   
+				'response'   => 'No Diagnosis sub category were found',
+				'pay_load'   => json_encode($result, true),
+				'ip_address' => $ip_address,
+				'source'     => 'salesforce',  
+				'error_code' => REST_Controller::HTTP_OK
+			]; 
+			checkSfApiLogs($logData);
+			$this->response([
+				'status'  => false,
+				'message' => 'No Diagnosis sub category were found',
+			], REST_Controller::HTTP_OK);
+			
+			return;
+            //throw new Exception('No Diagnosis sub category were found', REST_Controller::HTTP_OK);
+        }
+
+    } catch (Exception $e) {
+        $this->response([
+            'status'  => false,
+            'message' => $e->getMessage()
+        ], $e->getCode() > 0 ? $e->getCode() : REST_Controller::HTTP_INTERNAL_SERVER_ERROR);
+    }
+}
+
+	
+	
+	public function add_prebooking_post(){
+	    
+	    $headers = $this->input->request_headers();
+		$ip_address = !empty($headers['X-Forwarded-For']) ? $headers['X-Forwarded-For'] : $this->input->ip_address();
+
+        if (isset($headers['Authorization']) && !empty($headers['Authorization'])) {
+            $decodedToken = $this->authorization_token->validateToken($headers['Authorization']);
+            if ($decodedToken['status']) {
+                
+				$rawData 		 = json_decode(file_get_contents('php://input'), true);
+				$loginUserID 	 = 775;
+        		$UserGroupID	 = 26;
+				$doctor_id       = $rawData['doctor_id'];
+        		if(isset($rawData) && count($rawData) > 0){
+					if(!empty($doctor_id) && isset($rawData['doctor_id'])){
+						$validationRules['doctor_id'] = [
+							'numeric' 	=> 'Doctor ID must be a number',
+							'exists' 	=> ['table' => 'doctor', 'column' => 'id', 'message' => 'Doctor does not exist']
+						];
+					}
+					$validationRules = [
+						'branch_id' => [
+							'required' 	=> 'Branch Id is required',
+							'numeric' 	=> 'Branch ID must be a number',
+							'exists' 	=> ['table' => 'branch', 'column' => 'id', 'message' => 'Branch does not exist']
+						],
+						
+						
+						'patient' => [
+							'required' => 'Parent Name is required',
+						],
+						
+						'gender' => [
+							'required' => 'Gender is required',
+							'in_list' => [
+								'values' => ["Male","Female"],
+								'message' => 'Gender must be one of: Male, Female'
+							]
+						],
+
+						'age' => [
+							'required' 	=> 'Age is required',
+							'numeric' 	=> 'Age must be a number',
+						],
+						'contact_number' => [
+							'required' 	 => 'Phone Number is required',
+							'numeric' 	 => 'Phone Number must be a number',
+							'min_length' => ['value' => 10, 'message' => 'Phone number must be at least 10 digits'],
+							'max_length' => ['value' => 10, 'message' => 'Phone number cannot exceed 10 digits']
+						],
+						'email_address' => [
+							'email'	   => 'Email address is not valid',
+						],
+						'pin_code' => [
+							'required' 	=> 'Pincode is required',
+							'numeric' 	=> 'Pincode must be a number',
+							'exists' 	=> ['table' => 'area', 'column' => 'pincode', 'message' => 'Pincode does not exist']
+						],
+						'address' => [
+							'required' 	=> 'Address is required',
+						],
+						'area_id' => [
+							'required' 	=> 'Area Id is required',
+							'numeric' 	=> 'Area Id must be a number',
+							'exists' 	=> ['table' => 'area', 'column' => 'id', 'message' => 'Area Id does not exist']
+						],
+						'area'=>[
+							'required' 	=> 'Area is required',
+						],
+						'state' => [
+							'required' 	=> 'State is required',
+						],
+						'tehsil' => [
+							'required' 	=> 'Tehsil is required',
+						],
+						'country' => [
+							'required' => 'Country is required',
+							'in_list'  => [
+								'values' => ['Nepal', 'India', 'Out of India','Pakistan'],
+								'message' => 'Country must be one of: Nepal, India, Out of India,Pakistan'
+							]
+						],
+						
+						'marital_status' => [
+							'required' => 'Marital Status is required',
+							'in_list' => [
+								'values' => ["Single","Married"],
+								'message' => 'Marital Status must be one of: Single, Married'
+							]
+							
+						],
+						'addiction' => [
+							'in_list' => [
+								'values' => ["Alcohol","Smoking","Tobacco","Drugs","Other"],
+								'message' => 'Addiction must be one of: Alcohol, Smoking,Tobacco,Drugs,Other'
+							]	
+						],
+			
+						'patient_type' => [
+							'required' => 'Patient Type is required',
+							'in_list' => [
+								'values' => ["NORMAL","CGHS","DGHS","CAPF","RGHS","Punjab Govt Employees","Himachal Govt Employees","TPA"],
+								'message' => 'Patient Type must be one of: NORMAL, CGHS,DGHS,CAPF,RGHS,Punjab Govt Employees,Himachal Govt Employees,TPA'
+							]
+						],
+						'diagnosis' => [
+							'required' 			=> 'Diagnosis is required',
+							'diagnosis_exists' 	=> ['table' => 'diagnosis', 'column' => 'id', 'message' => 'Diagnosis Id does not exist']
+						],
+						
+						'booking_type' => [
+							'required' => 'Booking Type is required',
+							'in_list' => [
+								'values' => ["opd","ipd"],
+								'message' => 'Booking Type must be one of: opd, ipd'
+							]	
+						],
+						'appointment_date' => [
+							'required' => 'Appointment Date is required',
+							'date' => [
+								'format' => 'Y-m-d',
+								'message' => 'Appointment Date must be a valid date (YYYY-MM-DD)',
+							],
+						],
+						'appointment_time' => [
+							'required' 			=> 'Appointment Time is required',
+							'appointment_time' 	=> 'Appointment Time must be a valid time in HH:MM:SS format'
+						],
+						'source_uuid' => [
+							'required' 	=> 'Source uuid is required',
+						],
+						'source' => [
+							'required' 	=> 'Source is required',
+						],
+						
+					];
+			
+				
+					
+					// Run Validation
+					$this->load->library('ApiValidation');
+				
+					$this->apivalidation = new ApiValidation($this->db);
+					$this->apivalidation->validate($validationRules);
+        
+        		
+					$regType = $rawData['booking_type'];
+
+					$params = array(
+						'branch_id' => html_escape($rawData['branch_id']),
+						'patient' =>  html_escape($rawData['patient']),
+						'doctor_id' => 0,
+						'parent_name' => html_escape($rawData['parent_name']),
+						'gender' => html_escape($rawData['gender']),
+						'age' => html_escape($rawData['patient_age']),
+						'contact_number' => html_escape($rawData['contact_number']),
+						'email_address' => html_escape($rawData['email_address']),
+						'pin_code' => html_escape($rawData['pin_code']),
+						'address' => html_escape($rawData['address']),
+						'area_id' => html_escape($rawData['area_id']),
+						'tehsil' => html_escape($rawData['tehsil']),
+						'city' => html_escape($rawData['city']),
+						'state' => html_escape($rawData['state']),
+						'country' => html_escape($rawData['country']),
+						'marital_status' => html_escape($rawData['marital_status']),
+						'addiction' => serialize($rawData['addiction']),
+						'patient_type' => html_escape($rawData['patient_type']),
+						'patient_sub_type' => html_escape($rawData['patient_sub_type']),
+						'benificiary_id' => html_escape($rawData['benificiary_id']),
+						'insurance_company' => html_escape($rawData['insurance_company']),
+						'ayush_covered' => html_escape($rawData['ayush_covered']),
+						'patient_ward_type' => html_escape($rawData['patient_ward_type']),
+						'diagnosis' => html_escape($rawData['diagnosis']),
+						'sub_diagnosis' => html_escape($rawData['sub_diagnosis']),
+						'booking_type' => $regType,
+						'appointment_date' => html_escape($rawData['appointment_date']),
+						'appointment_time' => html_escape($rawData['appointment_time']),
+						'remark' => html_escape($rawData['remark']),
+						'source_uuid' => html_escape($rawData['source_uuid']),
+						'source' => html_escape($rawData['source']),
+						'added_by' => $loginUserID,
+					);
+        
+        			   $areaName=$this->Registration_model->get_area_name_by_id($params['area_id']);
+        			   if($areaName){
+        				$params['area']=$areaName;
+        			   }
+                       
+        
+        			   $check_pre_booking = $this->Api_model->exist_prebooking($params['source_uuid']);
+        			   if($check_pre_booking == 0){
+							$registration_id = $this->Prebooking_model->add_prebooking($params);
+							$this->response([
+								'status'  => true,
+								'message' => 'Pre-booking registration added successfully',
+								'data'    => ''
+							], REST_Controller::HTTP_OK);
+        			   }else{
+        				 $result = $this->Api_model->update_prebooking($params['source_uuid'],$params);
+        				if($result){
+        					$this->response([
+        						'status'  => true,
+        						'message' => 'Pre-booking registration updated successfully',
+        						'data'    => ''
+        					], REST_Controller::HTTP_OK);
+							$logData = [
+								'end_point'  => 'add_prebooking',
+								'pay_load'   => json_encode($result, true),
+								'response'   => 'OK',
+								'ip_address' => $ip_address,
+								'source'     => 'salesforce',  
+								'error_code' => REST_Controller::HTTP_OK
+							]; 
+							checkSfApiLogs($logData);
+        
+        				}
+        
+        
+        			   }
+        
+        
+        
+        
+        
+        		}
+		
+                
+            } else {
+                    $this->response([
+                    'status'  => false,
+                    'message' => 'Invalid Token',
+                ], REST_Controller::HTTP_BAD_REQUEST); // 400 Bad Request
+				$logData = [
+					'end_point'  => 'add_prebooking',
+					//'pay_load'   => json_encode($result, true),
+					'response'   => 'Invalid Token',
+					'ip_address' => $ip_address,
+					'source'     => 'salesforce',  
+					'error_code' => REST_Controller::HTTP_BAD_REQUEST
+				]; 
+				checkSfApiLogs($logData);
+                return;
+            }
+        } else {
+            $this->response([
+                'status'  => false,
+                'message' => 'Unauthorized: No token provided',
+            ], REST_Controller::HTTP_BAD_REQUEST); // 400 Bad Request
+			$logData = [
+				'end_point'  => 'add_prebooking',
+				//'pay_load'   => json_encode($result, true),
+				'response'   => 'Unauthorized: No token provided',
+				'ip_address' => $ip_address,
+				'source'     => 'salesforce',  
+				'error_code' => REST_Controller::HTTP_BAD_REQUEST
+			]; 
+			checkSfApiLogs($logData);
+            return;
+        }
+        
+	   
+    }
+
+	public function add_registration_post(){
+	    
+	    $headers = $this->input->request_headers();
+		$ip_address = !empty($headers['X-Forwarded-For']) ? $headers['X-Forwarded-For'] : $this->input->ip_address();
+        if (isset($headers['Authorization']) && !empty($headers['Authorization'])) {
+            $decodedToken = $this->authorization_token->validateToken($headers['Authorization']);
+            if ($decodedToken['status']) {
+                
+				$rawData 		 = json_decode(file_get_contents('php://input'), true);
+				$loginUserID 	 = 775;
+        		$UserGroupID	 = 26;
+				$doctor_id       = $rawData['doctor_id'];
+        		if(isset($rawData) && count($rawData) > 0){
+					if(!empty($doctor_id) && isset($rawData['doctor_id'])){
+						$validationRules['doctor_id'] = [
+							'numeric' 	=> 'Doctor ID must be a number',
+							'exists' 	=> ['table' => 'doctor', 'column' => 'id', 'message' => 'Doctor does not exist']
+						];
+					}
+					$validationRules = [
+						'branch_id' => [
+							'required' 	=> 'Branch Id is required',
+							'numeric' 	=> 'Branch ID must be a number',
+							'exists' 	=> ['table' => 'branch', 'column' => 'id', 'message' => 'Branch does not exist']
+						],
+						
+						
+						'patient' => [
+							'required' => 'Parent Name is required',
+						],
+						'father_name' => [
+							'required' => 'Father Name is required',
+						],
+						'aadhar_card_no' => [
+							'numeric' 	=> 'Aadhar Card No must be a number',
+							'min_length' => ['value' => 16, 'message' => 'Aadhar Card No must be at least 16 digits'],
+							'max_length' => ['value' => 16, 'message' => 'Aadhar Card No cannot exceed 16 digits']
+						],
+						
+						'gender' => [
+							'required' => 'Gender is required',
+							'in_list' => [
+								'values' => ["Male","Female"],
+								'message' => 'Gender must be one of: Male, Female'
+							]
+						],
+
+						'age' => [
+							'required' 	=> 'Age is required',
+							'numeric' 	=> 'Age must be a number',
+						],
+						'contact_number' => [
+							'required' 	 => 'Phone Number is required',
+							'numeric' 	 => 'Phone Number must be a number',
+							'min_length' => ['value' => 10, 'message' => 'Phone number must be at least 10 digits'],
+							'max_length' => ['value' => 10, 'message' => 'Phone number cannot exceed 10 digits']
+						],
+						'whatsapp_no' => [
+							'numeric' 	 => 'Whatsapp Number must be a number',
+							'min_length' => ['value' => 10, 'message' => 'Whatsapp number must be at least 10 digits'],
+							'max_length' => ['value' => 10, 'message' => 'Whatsapp number cannot exceed 10 digits']
+						],
+
+						'email_address' => [
+							'email'	   => 'Email address is not valid',
+						],
+						'pin_code' => [
+							'required' 	=> 'Pincode is required',
+							'numeric' 	=> 'Pincode must be a number',
+							'exists' 	=> ['table' => 'area', 'column' => 'pincode', 'message' => 'Pincode does not exist']
+						],
+						'address' => [
+							'required' 	=> 'Address is required',
+						],
+						'area_id' => [
+							'required' 	=> 'Area Id is required',
+							'numeric' 	=> 'Area Id must be a number',
+							'exists' 	=> ['table' => 'area', 'column' => 'id', 'message' => 'Area Id does not exist']
+						],
+						'occupation'=>[
+							'required' 	=> 'Occupation is required',
+						],
+						'area'=>[
+							'required' 	=> 'Area is required',
+						],
+						'state' => [
+							'required' 	=> 'State is required',
+						],
+						'tehsil' => [
+							'required' 	=> 'Tehsil is required',
+						],
+						'country' => [
+							'required' => 'Country is required',
+							'in_list'  => [
+								'values' => ['Nepal', 'India', 'Out of India','Pakistan'],
+								'message' => 'Country must be one of: Nepal, India, Out of India,Pakistan'
+							]
+						],
+						
+						'marital_status' => [
+							'required' => 'Marital Status is required',
+							'in_list' => [
+								'values' => ["Single","Married"],
+								'message' => 'Marital Status must be one of: Single, Married'
+							]
+							
+						],
+						'addiction' => [
+							'in_list' => [
+								'values' => ["Alcohol","Smoking","Tobacco","Drugs","Other"],
+								'message' => 'Addiction must be one of: Alcohol, Smoking,Tobacco,Drugs,Other'
+							]	
+						],
+			
+						'patient_type' => [
+							'required' => 'Patient Type is required',
+							'in_list' => [
+								'values' => ["NORMAL","CGHS","DGHS","CAPF","RGHS","Punjab Govt Employees","Himachal Govt Employees","TPA"],
+								'message' => 'Patient Type must be one of: NORMAL, CGHS,DGHS,CAPF,RGHS,Punjab Govt Employees,Himachal Govt Employees,TPA'
+							]
+						],
+						'diagnosis' => [
+							'required' 			=> 'Diagnosis is required',
+							'diagnosis_exists' 	=> ['table' => 'diagnosis', 'column' => 'id', 'message' => 'Diagnosis Id does not exist']
+						],
+						
+						'height' => [
+							'required' => 'Height is required',
+						],
+						'weight' => [
+							'required' => 'Weight is required',
+						],
+						'bloodgroup' => [
+							'required' => 'Blood Group Type is required',
+							'in_list' => [
+								'values' => ["A+","A-","B+","B-","O+","O-","AB+","AB-"],
+								'message' => 'Blood Group Type must be one of: A+, A-,B-,O+,O-,AB+,AB-'
+							]
+						],
+						'allergies' => [
+							'required' => 'Allergies is required',
+							'in_list' => [
+								'values' => ["yes","no"],
+								'message' => 'Allergies must be one of: yes,no'
+							]
+						],
+						'surgeries' => [
+							'required' => 'Surgeries is required',
+							'in_list' => [
+								'values' => ["yes","no"],
+								'message' => 'Surgeries must be one of: yes,no'
+							]
+						],
+						'diet_type' => [
+							'required' => 'Diet Type is required',
+							'in_list' => [
+								'values' => ["Veg","Non-Veg"],
+								'message' => 'Diet Type must be one of: Veg,Non-Veg'
+							]
+						],
+						'appointment_date' => [
+							'required' => 'Appointment Date is required',
+							'date' => [
+								'format' => 'Y-m-d',
+								'message' => 'Appointment Date must be a valid date (YYYY-MM-DD)',
+							],
+						],
+						'appointment_time' => [
+							'required' 			=> 'Appointment Time is required',
+							'appointment_time' 	=> 'Appointment Time must be a valid time in HH:MM:SS format'
+						],
+						'source_uuid' => [
+							'required' 	=> 'Source uuid is required',
+						],
+						'source' => [
+							'required' 	=> 'Source is required',
+						],
+
+						'agent_id' => [
+							'required' 	=> 'Agent id is required',
+						],
+						
+					];
+			
+				
+					
+					// Run Validation
+					$this->load->library('ApiValidation');
+				
+					$this->apivalidation = new ApiValidation($this->db);
+					$this->apivalidation->validate($validationRules);
+        
+        		
+					$patientExist = $this->Registration_model->check_patient_exist_by_contact_api($rawData['contact_number']);
+					if(isset($patientExist['uhid']) && !empty($patientExist['uhid'])){
+						$this->response([
+							'status'  => true,
+							'message' => 'Patient! Already Exist with given mobile number',
+							'udih'    => $patientExist['uhid']
+						], REST_Controller::HTTP_OK);
+						$logData = [
+							'end_point'  => 'add_registration',
+							'response'   => 'Patient! Already Exist with given mobile number',
+							'ip_address' => $ip_address,
+							'source'     => 'salesforce',  
+							'error_code' => REST_Controller::HTTP_OK
+						]; 
+						checkSfApiLogs($logData);
+						return;
+					 }
+
+						$params = array(
+							'branch_id' => html_escape($rawData['branch_id']),
+							'patient' => $rawData['patient'],
+							'doctor_id' => $rawData['doctor_id'],
+							'parent_name' => $rawData['father_name'],
+							'gender' => $rawData['gender'],
+							'age' => $rawData['patient_age'],
+							'contact_number' => $rawData['contact_number'],
+							'whatsapp_no' => $rawData['whatsapp_no'],
+							'email_address' => $rawData['email_address'],
+							'pin_code' => $rawData['pin_code'],
+							'address' => $rawData['address'],
+							'area_id' => $rawData['area'],
+							'tehsil' => $rawData['tehsil'],
+							'city' => $rawData['city'],
+							'state' => $rawData['state'],
+							'country' => $rawData['country'],
+							'marital_status' => $rawData['marital_status'],
+							'aadhar_card_no' => $rawData['aadhar_card_no'],
+							'occupation' => $rawData['occupation'],
+							'height' => $rawData['height'],
+							'weight' => $rawData['weight'],
+							'blood_group' => $rawData['bloodgroup'],
+							'allergies' => $rawData['allergies'],
+							'surgeries' => $rawData['surgeries'],
+							'diet_type' => $rawData['diet_type'],
+							'addiction' => serialize($rawData['addiction']),
+							'patient_type' => $rawData['patient_type'],
+							'diagnosis' => $rawData['diagnosis'],
+							'added_by' => $loginUserID,
+							'source_uuid' => $rawData['source_uuid'],
+							'source' => $rawData['source'],
+							'agent_id' => $rawData['agent_id'],
+						);
+
+        
+        			   $areaName=$this->Registration_model->get_area_name_by_id($params['area_id']);
+        			   if($areaName){
+        				$params['area']=$areaName;
+        			   }
+                       
+					   $lastUhid=$this->Registration_model->get_branch_last_uhid($params['branch_id']);
+					   $branchCode=$this->Branch_model->get_branch_code($params['branch_id']);
+					   $uhidYear=substr($lastUhid, -4);
+					   if($uhidYear==date('Y')){
+					   //$branchCode=substr($lastUhid,0,4);
+					   $uhidNo=substr($lastUhid,4, -4)+1;
+					   $UHIDNo = sprintf("%02d", $uhidNo);
+					   $udih=$branchCode.$UHIDNo.date('Y');
+					   }else{
+					   //$branchCode=$this->Branch_model->get_branch_code($params['branch_id']);
+					   $udih=$branchCode."01".date('Y');
+					   }
+        			   $check_pre_booking = $this->Api_model->exist_registration($params['source_uuid']);
+						if($check_pre_booking == 0){
+							$params['uhid'] = $udih;
+							 
+								$registration_id = $this->Registration_model->add_registration($params);
+								$this->response([
+										'status'  => true,
+										'message' => 'Registration successfully',
+										'udih'    => $udih
+									], REST_Controller::HTTP_OK);
+									$logData = [
+										'end_point'  => 'add_registration',
+										'response'   => 'Registration successfully',
+										'ip_address' => $ip_address,
+										'source'     => 'salesforce',  
+										'error_code' => REST_Controller::HTTP_BAD_REQUEST
+									]; 
+									checkSfApiLogs($logData);
+						}else{
+							$registration = $this->Api_model->get_exist_registration($params['source_uuid']);
+							$this->response([
+								'status'  => true,
+								'message' => 'Registration already exists',
+								'udih'    => $registration->uhid
+							], REST_Controller::HTTP_OK);
+							$logData = [
+								'end_point'  => 'add_registration',
+								'pay_load'   => json_encode($registration->uhid, true),
+								'response'   => 'Registration already exists',
+								'ip_address' => $ip_address,
+								'source'     => 'salesforce',  
+								'error_code' => REST_Controller::HTTP_BAD_REQUEST
+							]; 
+							checkSfApiLogs($logData);
+						}
+        
+        			   }
+        
+        
+    
+                
+            } else {
+                    $this->response([
+                    'status'  => false,
+                    'message' => 'Invalid Token',
+                ], REST_Controller::HTTP_BAD_REQUEST);
+				$logData = [
+					'end_point'  => 'add_registration',
+					'response'   => 'Invalid Token',
+					'ip_address' => $ip_address,
+					'source'     => 'salesforce',  
+					'error_code' => REST_Controller::HTTP_BAD_REQUEST
+				]; 
+				checkSfApiLogs($logData);
+                return;
+            }
+        } else {
+            $this->response([
+                'status'  => false,
+                'message' => 'Unauthorized: No token provided',
+            ], REST_Controller::HTTP_BAD_REQUEST); 
+			$logData = [
+				'end_point'  => 'add_registration',
+				'response'   => 'Unauthorized: No token provided',
+				'ip_address' => $ip_address,
+				'source'     => 'salesforce',  
+				'error_code' => REST_Controller::HTTP_BAD_REQUEST
+			]; 
+			checkSfApiLogs($logData);
+            return;
+        }
+        
+	   
+    }
+   
+   
+   //pre-booking validation
+
+   public function check_branch_validation($value) {
+    if(!is_numeric($value)){
+        $this->form_validation->set_message('check_branch_validation', 'The {field} field must be a valid branch ID.');
+        return FALSE;
+    }
+    $this->db->where('id', $value);
+    $this->db->where('branch_status', 'active');
+    $query = $this->db->get('branch');
+    $count = $query->num_rows();
+
+    if ($count == 0) {
+        $this->form_validation->set_message('check_branch_validation', 'The {field} field must be valid.');
+        return FALSE;
+    } else {
+        return TRUE;
+    }
+}
+
+
+public function check_type($value) {
+		$allowed_types = array('opd', 'ipd', 'day_care');
+		if (!in_array($value, $allowed_types)) {
+			$this->form_validation->set_message('check_type', 'The {field} field must be one of: opd, ipd, day_care.');
+			return FALSE;
+		}
+		return TRUE;
+	}
+	public function check_gender($value) {
+		$allowed_gender = array('Male', 'Female',);
+		if (!in_array($value, $allowed_gender)) {
+			$this->form_validation->set_message('check_gender', 'The {field} field must be one of: Male, Female.');
+			return FALSE;
+		}
+		return TRUE;
+	}
+	
+	public function check_prebooking_post(){
+	    
+	    $headers = $this->input->request_headers();
+		$ip_address = !empty($headers['X-Forwarded-For']) ? $headers['X-Forwarded-For'] : $this->input->ip_address();
+        if (isset($headers['Authorization']) && !empty($headers['Authorization'])) {
+            $decodedToken = $this->authorization_token->validateToken($headers['Authorization']);
+            if ($decodedToken['status']) {
+                
+        		if(isset($_POST) && count($_POST) > 0){
+        		       $params = array( 'source_uuid' => html_escape($this->input->post('source_uuid')));
+        		     	$check_pre_booking = $this->Api_model->exist_prebooking($params['source_uuid']);
+        			   if($check_pre_booking == 0){
+        			       	$this->response([
+        					'status'  => false,
+        					'message' => 'Pre-booking registration not found',
+        					'data'    => 0
+        				], REST_Controller::HTTP_OK);
+						$logData = [
+							'end_point'  => 'check_prebooking',
+							'response'   => 'Pre-booking registration not found',
+							'ip_address' => $ip_address,
+							'source'     => 'salesforce',  
+							'error_code' => REST_Controller::HTTP_OK
+						]; 
+						checkSfApiLogs($logData);
+        			   }else{
+        			       $this->response([
+        					'status'  => true,
+        					'message' => 'Pre-booking registration has been done',
+        					'data'    => 1
+        				], REST_Controller::HTTP_OK);
+						$logData = [
+							'end_point'  => 'check_prebooking',
+							'response'   => 'Pre-booking registration has been done',
+							'ip_address' => $ip_address,
+							'source'     => 'salesforce',  
+							'error_code' => REST_Controller::HTTP_OK
+						]; 
+						checkSfApiLogs($logData);
+        			   }
+        		}
+		
+                
+            } else {
+                    $this->response([
+                    'status'  => false,
+                    'message' => 'Invalid Token',
+                ], REST_Controller::HTTP_BAD_REQUEST);
+				$logData = [
+					'end_point'  => 'check_prebooking',
+					'response'   => 'Invalid Token',
+					'ip_address' => $ip_address,
+					'source'     => 'salesforce',  
+					'error_code' => REST_Controller::HTTP_BAD_REQUEST
+				]; 
+				checkSfApiLogs($logData);
+                return;
+            }
+        } else {
+            $this->response([
+                'status'  => false,
+                'message' => 'Unauthorized: No token provided',
+            ], REST_Controller::HTTP_BAD_REQUEST); 
+			$logData = [
+				'end_point'  => 'check_prebooking',
+				'response'   => 'Unauthorized: No token provided',
+				'ip_address' => $ip_address,
+				'source'     => 'salesforce',  
+				'error_code' => REST_Controller::HTTP_BAD_REQUEST
+			]; 
+			checkSfApiLogs($logData);
+            return;
+        }
+        
+	
+    }
+	
+   	public function createEasyEcomOrder_post(){ 
+   	 	    $headerData = $this->input->request_headers();
+   	 	    //$headParams = array('payload_data' => json_encode($headerData));
+   	 	    //$this->db->insert('crm_test',$headParams);
+   	 	    if($headerData['Access-Token']=='JS14014'){
+   	 	     $getJsonData = $this->security->xss_clean($this->input->raw_input_stream); 
+   	 	     $bodyParams = array('payload_data' => $getJsonData);
+   	 	     $this->db->insert('crm_test',$bodyParams);
+   	 	     //die;
+   	 	     $request = json_decode(trim($getJsonData), TRUE);
+   	 	     $ExistOrderID=$this->Api_model->getEasyEcomOrderExist($request['orders'][0]['order_id']);
+   	 	     if(!empty($request) && empty($ExistOrderID)){
+   	 	      $param='';
+   	 	      $orderArr1=array();
+   	 	      $orderProductArr=array();
+   	 	      $order=$request['orders'][0];
+   	 	      $customerName=$order['customer_name'] ? $order['customer_name'] : 'EasyEcome';
+   	 	      $param=array('easyecom_order_id'=>$order['order_id'],'customer_name'=>$customerName,'email'=>$order['email'],'address_line_1'=>$order['address_line_1'],'address_line_2'=>$order['address_line_2'],'city'=>$order['city'],'state'=>$order['state'],'country'=>$order['country'],'pin_code'=>$order['pin_code'],'order_quantity'=>$order['order_quantity'],'total_amount'=>$order['total_amount'],'total_shipping_charge'=>$order['total_shipping_charge'],'total_discount'=>$order['total_discount'],'payment_mode'=>$order['payment_mode'],'order_date'=>$order['order_date'],'easyecom_payload'=>json_encode($order));
+		      $orderID=$this->Api_model->CreateEasyEcomOrder($param);
+		      foreach($order['suborders'] as $subOrder){ 
+		            $productDetails=$this->Warehouse_model->get_crm_product_id_by_sku($subOrder['AccountingSku']);
+		            //$productDetails['product_id'];
+		            $medicineDetails=$this->Medicine_model->get_medicine_by_product_id($productDetails['product_id']);
+		             //$orderArr2=array('producT_ID'=>$subOrder['product_id'],'quantity'=>$subOrder['item_quantity'],'barcode'=>'');
+		           $orderArr2=array('producT_ID'=>$medicineDetails['product_id'],'quantity'=>$subOrder['item_quantity'],'barcode'=>'');
+                   $orderArray[]=array_merge($orderArr1, $orderArr2);
+                    for($i=1;$i<=$subOrder['item_quantity'];$i++){
+                       $discount=$subOrder['mrp']-$subOrder['selling_price'];
+				       $orderProduct=array('medicine_id'=>$medicineDetails['id'],'product_id'=>$medicineDetails['product_id'],'medicine_name'=>$medicineDetails['name'],'unit_price'=>$medicineDetails['price'],'price'=>$medicineDetails['price'],'quantity'=>1,'barcode'=>'','prodcode'=>$medicineDetails['prodcode'],'hsn_code'=>$medicineDetails['hsn_code'],'gst_rate'=>$medicineDetails['gst_rate'],'s_tax'=>$medicineDetails['s_tax'],'c_tax'=>$medicineDetails['c_tax'],'final_price'=>round($subOrder['selling_price'],2),'discount'=>round($discount,2),'gst_price'=>round($subOrder['tax'], 2));
+				       $finalOrderProduct[]=array_merge($orderProductArr, $orderProduct);
+				       $totalDiscount+=$discount;
+				      }
+			    }
+		    //start Save to order table 
+              $area=$this->Api_model->get_area_by_pincode($order['pin_code']);
+              $lastContact=$this->Api_model->get_last_order_contact_bybranch(EASYECOM_BRANCH_ID);
+              $orderType=$order['payment_mode']=='COD' ? 'cod' : 'prepaid';
+              if($orderType=='prepaid'){ $advancAmount=$order['total_amount']; }else{ $advancAmount=0; } 
+              $newContact="1010".substr($lastContact,4)+1;
+              $newOrder=array();
+			  $newOrder['branch_id']=EASYECOM_BRANCH_ID;
+			  $newOrder['contact_no']=$newContact;
+			  $newOrder['patient_admit_type']='O';
+			  $newOrder['doctor_name']='Easycome';
+			  $newOrder['customer_name']=$customerName;
+			  $newOrder['email_address']=$order['email'];
+			  $newOrder['gender'] = '';
+			  $newOrder['age'] = '';
+			  $newOrder['dob'] = '';
+			  $newOrder['address']=$order['address_line_1'].' '.$order['address_line_2'];
+			  $newOrder['state']=$order['state'];
+			  $newOrder['district']='';
+			  $newOrder['tehsil']=$order['city'];
+			  $newOrder['area']=$area['name'];
+			  $newOrder['area_id']=216071;
+			  $newOrder['pin_code']=$order['pin_code'];
+			  $newOrder['landmark'] = '';
+			  $newOrder['quantity'] =  $order['order_quantity'];
+			  $newOrder['disposition_remark'] = '';
+			  $newOrder['order_price']=round($order['total_amount'],2);
+			  $newOrder['discount']=round($totalDiscount,2);
+			  $newOrder['discount_approved_by']='509';
+			  $newOrder['advance_amount']=$advancAmount;
+			  $newOrder['recieved_amount']=$order['total_amount'];
+			  $newOrder['payment_mode']=$order['payment_mode'];
+			  $newOrder['payment_method']=$order['payment_mode'];
+			  $newOrder['delivery_charges'] = $order['total_shipping_charge'];
+			  $newOrder['created_at'] = $order['order_date'];
+			  $newOrder['warehouse_id']=849;
+			  $newOrder['order_type']=$orderType;
+			  $newOrder['remark'] = $order['marketplace'];
+			  $orderId = $this->Order_model->add_retail_order($newOrder);
+			  //echo $this->db->last_query();
+			  //die;
+			   if($orderId){
+				$totalTax=0;
+				 foreach($finalOrderProduct as $key=>$orderProduct){
+                 $finalOrderProduct[$key]['order_id']=$orderId;
+				 $totalTax+=$totalGST;
+				}
+				if($finalOrderProduct){
+				  $this->Order_model->add_order_product($finalOrderProduct);
+				}
+				
+				$lastSerialNo=$this->Patient_invoices_model->get_last_payment_invoice();
+				$newSerialNo = sprintf("%05d", $lastSerialNo['serial_no']+1);
+				$invoice['order_id']=$orderId;
+				$invoice['branch_id']=EASYECOM_BRANCH_ID;
+				$invoice['patient_name']=$customerName;
+				$invoice['patient_location']=$order['state'];
+				$invoice['patient_address']=$order['address_line_1'].' '.$order['address_line_2'];
+				$invoice['billing_location']=$order['address_line_1'].' '.$order['address_line_2'];
+				$invoice['company_initials']='JS';
+				$invoice['year']=date('Y');
+				$invoice['month']=date('m');
+				$invoice['serial_no']=$newSerialNo;
+				$invoice['payment_type']='product';
+				$invoice['payment_status']='paid';
+				$invoice['added_by']='';
+				$invoiceID="JS/".date('Y').'/'.date('m').'/'.$newSerialNo;
+				$invoice['amount_with_tax']=round($order['total_amount'],2);
+				$invoice['amount_without_tax']=$order['total_amount']-$order['total_tax'];
+				$invoice['gst_amount']=round($order['total_tax'],2);
+				$invoice['patient_type']='Easyecom';
+				$invoice['created']=$order['order_date'];
+				
+				$newInvoiceID=$this->Patient_invoices_model->add_invoice($invoice);
+				if($newInvoiceID>0){
+				$pushOrder = array(
+				"SALE_ID" => $orderId,
+				"H_AGENT_ID" => "0",
+				"Contact_No" => $newContact,
+				"Customer_FName" => $customerName,
+				"Address" => $order['address_line_1'].' '.$order['address_line_2'],
+				"Gender" => "M",
+				"Age" => "",
+				"AREA_ID" => 216071,
+				"Landmark" => '',
+				"Disposition_Remark" => $order['marketplace'],
+				"ORDER_PRICE" => round($order['total_amount'],2),
+				"DISCOUNT" => round($totalDiscount,2),
+                "DELIVERY_CHARGES" => $order['total_shipping_charge'],
+				"AdvanceAmount" => $advancAmount,
+				"ORDER_DATE" => date("Y-m-d", strtotime($order['order_date'])),
+				"Warehouse_id" => 849,
+				"patientType"=>'O',
+				"orderProducts" => $orderArray
+				);
+				
+				$getRetail = $this->Kansoft_api_model->pushEasyecomrOrder($orderType,$pushOrder);
+				 $pushOrderData=json_encode($pushOrder);
+				 if($getRetail->status==1){
+				   $delivery_status='new'; 
+				   $retailOrderStatus=array('payload_data'=>$pushOrderData,'reponse_message'=>$getRetail->message,'response_id'=>$getRetail->data->id,'status'=>$getRetail->status,'delivery_status'=>$delivery_status);
+				   $this->Order_model->update_retail_order_status($orderId,$retailOrderStatus);
+				  }else{
+                  $retailOrderStatus=array('payload_data'=>$pushOrderData,'reponse_message'=>$getRetail->message,'status'=>0,'delivery_status'=>'pending');
+				  $this->Order_model->update_retail_order_status($orderId,$retailOrderStatus);
+				 }
+				}
+              //End Save to order table 
+              //log_message('info', 'SKB'.$param);
+              $updparam=array();
+               $updparam['order_id']=$orderId;
+               $updparam['kansoft_order_id']=$getRetail->data->id;
+               $updparam['contact_num']=$newContact;
+               $orderID=$this->Api_model->UpdateEasyEcomOrder($order['order_id'],$updparam);
+               $orderID=0;
+              if($orderID > 0){
+			       	$this->response([
+					'status'  => true,
+					'message' => 'Order created successfully',
+					'data'    => 1
+				], REST_Controller::HTTP_OK);
+			   }else{
+			       $this->response([
+					'status'  => false,
+					'message' => 'Order can not create',
+					'data'    => 0
+				], REST_Controller::HTTP_OK);
+			   }
+              
+			  }
+               
+   	 	    }
+   	 	}else{
+   	 	     $this->response([
+					'status'  => false,
+					'message' => 'Access-Token Error',
+					'data'    => 0
+				], REST_Controller::HTTP_OK);
+   	 	    
+   	 	}
+ 	}
+ 	
+ 	
+ 	public function camp_get()
+{
+    try {
+        $headers = $this->input->request_headers();
+		$ip_address = !empty($headers['X-Forwarded-For']) ? $headers['X-Forwarded-For'] : $this->input->ip_address();
+        if (!isset($headers['Authorization']) || empty($headers['Authorization'])) {
+			$logData = [
+				'end_point'  => 'camp',   
+				'response'   => 'No token provided',
+				'ip_address' => $ip_address,
+				'source'     => 'salesforce',  
+				'error_code' => REST_Controller::HTTP_BAD_REQUEST
+			]; 
+			checkSfApiLogs($logData);
+			$this->response([
+				'status'  => false,
+				'message' => 'No token provided',
+			], REST_Controller::HTTP_BAD_REQUEST);
+			
+			return;
+          
+        }
+
+        $decodedToken = $this->authorization_token->validateToken($headers['Authorization']);
+        if (!$decodedToken['status']) {
+			$logData = [
+				'end_point'  => 'camp',   
+				'response'   => 'Invalid Token',
+				'ip_address' => $ip_address,
+				'source'     => 'salesforce',  
+				'error_code' => REST_Controller::HTTP_BAD_REQUEST
+			]; 
+			checkSfApiLogs($logData);
+			$this->response([
+				'status'  => false,
+				'message' => 'Invalid Token',
+			], REST_Controller::HTTP_BAD_REQUEST);
+			
+			return;
+            
+        }
+
+        $start_date = $this->input->get('start_date');
+        $end_date   = $this->input->get('end_date');
+
+        if (!empty($start_date) && empty($end_date)) {
+			$logData = [
+				'end_point'  => 'camp',   
+				'response'   => 'End date is required',
+				'ip_address' => $ip_address,
+				'source'     => 'salesforce',  
+				'error_code' => REST_Controller::HTTP_BAD_REQUEST
+			]; 
+			checkSfApiLogs($logData);
+			$this->response([
+				'status'  => false,
+				'message' => 'End date is required',
+			], REST_Controller::HTTP_BAD_REQUEST);
+			
+			return;
+           // throw new Exception('End date is required', REST_Controller::HTTP_OK);
+        }
+
+        if (!empty($end_date) && empty($start_date)) {
+			$logData = [
+				'end_point'  => 'camp',   
+				'response'   => 'Start date is required',
+				'ip_address' => $ip_address,
+				'source'     => 'salesforce',  
+				'error_code' => REST_Controller::HTTP_BAD_REQUEST
+			]; 
+			checkSfApiLogs($logData);
+			$this->response([
+				'status'  => false,
+				'message' => 'Start date is required',
+			], REST_Controller::HTTP_BAD_REQUEST);
+			
+			return;
+           // throw new Exception('Start date is required', REST_Controller::HTTP_OK);
+        }
+
+        if (!empty($start_date) && !empty($end_date)) {
+            if (strtotime($end_date) < strtotime($start_date)) {
+				$logData = [
+					'end_point'  => 'camp',   
+					'response'   => 'End date cannot be smaller than start date',
+					'ip_address' => $ip_address,
+					'source'     => 'salesforce',  
+					'error_code' => REST_Controller::HTTP_BAD_REQUEST
+				]; 
+				checkSfApiLogs($logData);
+				$this->response([
+					'status'  => false,
+					'message' => 'End date cannot be smaller than start date',
+				], REST_Controller::HTTP_BAD_REQUEST);
+				
+				return;
+                //throw new Exception('End date cannot be smaller than start date', REST_Controller::HTTP_OK);
+            }
+
+            $startDate = new DateTime($start_date);
+            $endDate   = new DateTime($end_date);
+            $diff      = $startDate->diff($endDate);
+
+            if ($diff->m > 6 || $diff->y > 0) {
+				$logData = [
+					'end_point'  => 'camp',   
+					'response'   => 'The difference between start date and end date cannot be more than 6 months',
+					'ip_address' => $ip_address,
+					'source'     => 'salesforce',  
+					'error_code' => REST_Controller::HTTP_BAD_REQUEST
+				]; 
+				checkSfApiLogs($logData);
+				$this->response([
+					'status'  => false,
+					'message' => 'The difference between start date and end date cannot be more than 6 months',
+				], REST_Controller::HTTP_BAD_REQUEST);
+				
+				return;
+                //throw new Exception('The difference between start date and end date cannot be more than 6 months', REST_Controller::HTTP_OK);
+            }
+        }
+
+        $camps = $this->ApiV1_model->getDoctorCamps($start_date, $end_date);
+
+        if ($camps) {
+            $this->response([
+                'status'  => true,
+                'message' => 'Camp List',
+                'data'    => $camps
+            ], REST_Controller::HTTP_OK);
+			$logData = [
+				'end_point'  => 'camp',   
+				'response'   => 'OK',
+				'pay_load'   => json_encode($camps, true),
+				'ip_address' => $ip_address,
+				'source'     => 'salesforce',  
+				'error_code' => REST_Controller::HTTP_OK
+			]; 
+			checkSfApiLogs($logData);
+        } else {
+			$logData = [
+				'end_point'  => 'camp',   
+				'response'   => 'No camp found',
+				'ip_address' => $ip_address,
+				'source'     => 'salesforce',  
+				'error_code' => REST_Controller::HTTP_OK
+			]; 
+			checkSfApiLogs($logData);
+			$this->response([
+				'status'  => false,
+				'message' => 'No camp found',
+			], REST_Controller::HTTP_OK);
+			
+			return;
+
+           // throw new Exception('No camp found', REST_Controller::HTTP_OK);
+        }
+
+    } catch (Exception $e) {
+        $this->response([
+            'status'  => false,
+            'message' => $e->getMessage()
+        ], $e->getCode() > 0 ? $e->getCode() : REST_Controller::HTTP_INTERNAL_SERVER_ERROR);
+    }
+}
+
+
+public function doctors_get()
+{
+    try {
+        $headers = $this->input->request_headers();
+		$ip_address = !empty($headers['X-Forwarded-For']) ? $headers['X-Forwarded-For'] : $this->input->ip_address();
+        if (!isset($headers['Authorization']) || empty($headers['Authorization'])) {
+			$logData = [
+				'end_point'  => 'doctor',   
+				'response'   => 'No token provided',
+				'ip_address' => $ip_address,
+				'source'     => 'salesforce',  
+				'error_code' => REST_Controller::HTTP_BAD_REQUEST
+			]; 
+			checkSfApiLogs($logData);
+			$this->response([
+				'status'  => false,
+				'message' => 'No token provided',
+			], REST_Controller::HTTP_BAD_REQUEST);
+			
+			return;
+             
+        }
+
+        $decodedToken = $this->authorization_token->validateToken($headers['Authorization']);
+        if (!$decodedToken['status']) {
+			$logData = [
+				'end_point'  => 'doctor',   
+				'response'   => 'Invalid Token',
+				'ip_address' => $ip_address,
+				'source'     => 'salesforce',  
+				'error_code' => REST_Controller::HTTP_BAD_REQUEST
+			]; 
+			checkSfApiLogs($logData);
+			$this->response([
+				'status'  => false,
+				'message' => 'Invalid Token',
+			], REST_Controller::HTTP_BAD_REQUEST);
+			
+			return;
+            
+        }
+
+        $doctors = $this->ApiV1_model->getDoctors();
+
+        if ($doctors) {
+            $this->response([
+                'status'  => true,
+                'message' => 'Doctor List',
+                'data'    => $doctors
+            ], REST_Controller::HTTP_OK);
+			$logData = [
+				'end_point'  => 'doctor',   
+				'response'   => 'OK',
+				'pay_load'   => json_encode($doctors, true),
+				'ip_address' => $ip_address,
+				'source'     => 'salesforce',  
+				'error_code' => REST_Controller::HTTP_OK
+			]; 
+			checkSfApiLogs($logData);
+        } else {
+			$logData = [
+				'end_point'  => 'doctor',   
+				'response'   => 'No doctor found',
+				'ip_address' => $ip_address,
+				'source'     => 'salesforce',  
+				'error_code' => REST_Controller::HTTP_OK
+			]; 
+			checkSfApiLogs($logData);
+			$this->response([
+				'status'  => false,
+				'message' => 'No doctor found',
+			], REST_Controller::HTTP_OK);
+			
+			return;
+             
+        }
+
+    } catch (Exception $e) {
+        $this->response([
+            'status'  => false,
+            'message' => $e->getMessage()
+        ],$e->getCode() > 0 ? $e->getCode() : REST_Controller::HTTP_INTERNAL_SERVER_ERROR);
+    }
+}
+
+
+	public function create_order_post() {
+		$headers = $this->input->request_headers();
+		$ip_address = !empty($headers['X-Forwarded-For']) ? $headers['X-Forwarded-For'] : $this->input->ip_address();
+		// Check for Authorization Token
+		if (!isset($headers['Authorization']) || empty($headers['Authorization'])) {
+			$this->response([
+				'status'  => false,
+				'message' => 'Unauthorized: No token provided'
+			], REST_Controller::HTTP_BAD_REQUEST);
+			$logData = [
+				'end_point'  => 'create_order',   
+				'response'   => 'Unauthorized: No token provided',
+				'ip_address' => $ip_address,
+				'source'     => 'salesforce',  
+				'error_code' => REST_Controller::HTTP_BAD_REQUEST
+			]; 
+			checkSfApiLogs($logData);
+			return;
+		}
+	
+		// Validate JWT Token
+		$decodedToken = $this->authorization_token->validateToken($headers['Authorization']);
+		if (!$decodedToken['status']) {
+			$this->response([
+				'status'  => false,
+				'message' => 'Invalid Token'
+			], REST_Controller::HTTP_BAD_REQUEST);
+			$logData = [
+				'end_point'  => 'create_order',   
+				'response'   => 'Invalid Token',
+				'ip_address' => $ip_address,
+				'source'     => 'salesforce',  
+				'error_code' => REST_Controller::HTTP_BAD_REQUEST
+			]; 
+			checkSfApiLogs($logData);
+			return;
+		}
+	
+		
+		// Decode JSON Input
+		$rawData 		 = json_decode(file_get_contents('php://input'), true);
+		$country 		 = $rawData['country'];
+		$alternate_phone = $rawData['alternate_phone'];
+		// Validation Rules
+		$validationRules = [
+			'branch_id' => [
+				'required' 	=> 'Branch Id is required',
+				'numeric' 	=> 'Branch ID must be a number',
+				'exists' 	=> ['table' => 'branch', 'column' => 'id', 'message' => 'Branch does not exist']
+			],
+			'order_type' => [
+				'required' => 'Order Type is required',
+				'in_list'  => [
+					'values' => ['cod', 'prepaid', 'advance_amount'],
+					'message' => 'Order Type must be one of: cod, prepaid, advance_amount'
+				]
+			],
+			'doctor_id' => [
+				'required' 	=> 'Doctor Id is required',
+				'numeric' 	=> 'Doctor ID must be a number',
+				'exists' 	=> ['table' => 'doctor', 'column' => 'id', 'message' => 'Doctor does not exist']
+			],
+		    'first_name' => [
+				'required' => 'First Name is required',
+			],
+			'last_name' => [
+				'required' => 'Last Name is required',
+			],
+			'email' => [
+				'email'	   => 'Email address is not valid',
+			],
+			'gender' => [
+				'required' => 'Gender is required',
+				'in_list' => [
+					'values' => ['M', 'F'],
+					'message' => 'Gender must be one of: M, F'
+				]
+			],
+			'dob' => [
+				'dob' => 'Date of birth must be a valid date and cannot be in the future', 
+			],
+			'age' => [
+				'numeric' 	=> 'Age must be a number',
+			],
+			'country' => [
+				'required' => 'Country is required',
+				'in_list'  => [
+					'values' => ['Nepal', 'India', 'Out of India','Pakistan'],
+					'message' => 'Country must be one of: Nepal, India, Out of India,Pakistan'
+				]
+			],
+
+			'pin_code' => [
+				'required' 	=> 'Pincode is required',
+				'numeric' 	=> 'Pincode must be a number',
+				'exists' 	=> ['table' => 'area', 'column' => 'pincode', 'message' => 'Pincode does not exist']
+			],
+			'state' => [
+				'required' 	=> 'State is required',
+			],
+			'district' => [
+				'required' 	=> 'District is required',
+			],
+			'tehsil' => [
+				'required' 	=> 'Tehsil is required',
+			],
+			'area_id' => [
+				'required' 	=> 'Area Id is required',
+				'numeric' 	=> 'Area Id must be a number',
+				'exists' 	=> ['table' => 'area', 'column' => 'id', 'message' => 'Area Id does not exist']
+			],
+			'address' => [
+				'required' 	=> 'Address is required',
+			],
+			'order_date' => [
+				'required' => 'Order Date is required',
+				'date' => [
+					'format' => 'Y-m-d',
+					'message' => 'Order Date must be a valid date (YYYY-MM-DD)',
+				],
+			],
+			'order_time' => [
+				'required' 	=> 'Order Time is required',
+				'time' 		=> 'Order Time must be a valid time in HH:MM:SS format'
+			],
+
+			'selected_medicine_id' => [
+				'required' => 'At least one medicine must be selected',
+				'selected_medicine' => true
+			],
+			'order_total' => [
+				'required' 	=> 'Order total is required',
+				'numeric' 	=> 'Order total must be a numeric',
+			],
+			
+			'discount' => [
+				'numeric' 	=> 'Order total must be a numeric',
+			],
+			'advance_amount' => [
+				'is_advance' => 'Advance amount must be a numeric'
+			],
+			'payable_amount' => [
+				'required' 	=> 'Payable amount is required',
+				'numeric' 	=> 'Payable amount must be a numeric',
+			],
+			'recieved_amount' => [
+				'required' 	=> 'Recieved amount is required',
+				'numeric' 	=> 'Recieved amount must be a numeric',
+			],
+			'due_amount' => [
+				'is_advance' => 'Advance amount must be a numeric'
+			],
+			
+			'payment' => [
+				'required' => 'Payment information is required.',
+				'payment'  => true  
+			]
+		];
+
+		if(!empty($alternate_phone) && $country === "India"){
+			$validationRules['alternate_phone'] = [
+				'required' 	 => 'Alternate Phone Number is required',
+				'numeric' 	 => 'Alternate Phone Number must be a number',
+				'min_length' => ['value' => 10, 'message' => 'Alternate Phone number must be at least 10 digits'],
+				'max_length' => ['value' => 10, 'message' => 'Alternate Phone number cannot exceed 10 digits']
+			];
+		}if(!empty($alternate_phone) && $country != "India"){
+			$validationRules['alternate_phone'] = [
+				'required' => 'Alternate Phone Number is required',
+				'numeric'  => 'Alternate Phone Number must be a number',
+			];
+		}
+
+		if ($country === "India") {
+			$validationRules['phone'] = [
+				'required' 	 => 'Phone Number is required',
+				'numeric' 	 => 'Phone Number must be a number',
+				'min_length' => ['value' => 10, 'message' => 'Phone number must be at least 10 digits'],
+				'max_length' => ['value' => 10, 'message' => 'Phone number cannot exceed 10 digits']
+			];
+		}else{
+
+			$validationRules['phone'] = [
+				'required' => 'Phone Number is required',
+				'numeric'  => 'Phone Number must be a number',
+			];
+		}
+		
+		// Run Validation
+		$this->load->library('ApiValidation');
+	
+		$this->apivalidation = new ApiValidation($this->db);
+		$this->apivalidation->validate($validationRules);
+
+		$sf_order_id 		=  $this->ApiV1_model->CheckSaleforceOrder($rawData['sf_order_id']);
+		if ($sf_order_id_count == 0) {
+
+			$branchId			=	$rawData['branch_id'];
+			$doctor_id			=	$rawData['doctor_id'];
+			$branchDeatil		=	$this->Branch_model->get_branch($branchId);
+
+			$doctorDetail		=	$this->Doctor_model->get_doctor($doctor_id);
+			$selectedMedicineID	=	$rawData['selected_medicine_id'];
+			if(is_array($selectedMedicineID) && isset($selectedMedicineID)){
+				$orderArr1	=	array();
+				$totalQty = $totalPrice = $totalPrice = $productPrice = 0;
+				foreach($selectedMedicineID as $key=>$item){
+					$medicineDetails=$this->Medicine_model->get_medicine($key);
+					$totalQty+=$item['qty'];
+					$totalPrice+=$item['qty']*$medicineDetails['price'];
+					$productPrice+=$item['qty']*$medicineDetails['price'];
+
+					$orderArr2		=	array('producT_ID'=>$medicineDetails['product_id'],'quantity'=>$item['qty'],'barcode'=>'');
+					$orderArray[]	=	array_merge($orderArr1, $orderArr2);
+				}
+
+				
+				$order 						   = array();
+				$order['branch_id']            = $branchId;
+				$order['patient_admit_type']   = "opd";
+				$order['doctor_name']          = $doctorDetail ? $doctorDetail['name'] : '';
+				$order['contact_no']           = $rawData['phone'];
+				$order['alternate_no']         = $rawData['alternate_phone'];
+				$order['customer_name']        = $rawData['first_name']." ".$rawData['last_name'];
+				$order['email_address']        = $rawData['email'];
+				$order['address']              = $rawData['address'];
+				$order['state']                = $rawData['state'];
+				$order['district']             = $rawData['district'];
+				$order['tehsil']               = $rawData['tehsil'];
+				$order['area']                 = $rawData['area'];
+				$order['area_id']              = $rawData['area_id'];
+				$order['pin_code']             = $rawData['pin_code'];
+				$order['gender']               = $rawData['gender'];
+				$order['dob']                  = $rawData['dob'];
+				$order['age']                  = $rawData['age'];
+				$order['landmark']             = $rawData['landmark'];
+				$order['remark']               = $rawData['remark'];
+				$order['disposition_remark']   = $rawData['disposition_remark'];
+				$order['symptoms']             = $rawData['symptoms'];
+				$order['problem']              = $rawData['problems'];
+				$order['discount']             = isset($rawData['discount']) ? $rawData['discount'] : 0;
+				$order['discount_approved_by'] = $rawData['discount_approved_by'];
+				$order['delivery_charges']     = isset($rawData['delivery_charge']) ? $rawData['delivery_charge'] : 0;
+				$order['warehouse_id']         = $branchDeatil['branch_id'];
+				$order['order_detail']         = serialize($orderArray);
+				$order['order_type']           = $rawData['order_type'];
+				$order['created_at']           = $rawData['order_date'] . ' ' . $rawData['order_time'];
+				$order['recieved_amount']      = $rawData['recieved_amount'];
+				$order['due_amount']           = $rawData['due_amount'];
+				$order['country']              = $rawData['country'];
+				$order['source']           	   = 'saleforce';
+				$order['sf_order_id']          = $rawData['sf_order_id'];
+				$order['agent_id ']            = $rawData['agent_id'];
+
+				if (!empty($rawData['advance_amount'])) {
+					$order['advance_amount'] = $rawData['advance_amount'];
+				}
+				if ($rawData['order_type'] == 'prepaid') {
+					$order['advance_amount'] = $rawData['recieved_amount'];
+				}
+
+				$areaName	=	$this->Order_model->get_area_name_by_areaid($order['area_id']);
+				if($areaName){
+				$order['area']=$areaName;
+				}
+
+				$order['transactionid']		=  $rawData['payment']['transaction_id']??'';
+				$order['payment_mode']		=  $rawData['payment']['payment_mode']??'';
+				$order['payment_method']	=  $rawData['payment']['payment_method']??'';
+				$order['payment_date']		=  (isset($rawData['payment']['transaction_date']))?date('Y-m-d', strtotime($rawData['payment']['transaction_date'])) :'';
+				$order['payment'] 			=  ($rawData['payment'])? json_encode($rawData['payment']):'';
+				$orderId 					= $this->Order_model->add_retail_order($order);
+
+				if($orderId){
+					$kansoftBranchId=$order['warehouse_id'];
+					$pushOrder = array(
+						"SALE_ID" => $orderId,
+						"H_AGENT_ID" => $order['agent_id '],
+						"Contact_No" => $order['contact_no'],
+						"Customer_FName" => $order['customer_name'],
+						"Address" => $order['address'],
+						"Gender" => $order['gender'],
+						"Age" => $order['age'],
+						"AREA_ID" => $order['area_id'],
+						"Landmark" => $order['landmark'],
+						"Disposition_Remark" => $order['disposition_remark'],
+						"ORDER_PRICE" => $productPrice,
+						"DISCOUNT" => $order['discount'] ? $order['discount'] : 0,
+						"DELIVERY_CHARGES" => $order['delivery_charges'] ? $order['delivery_charges'] : 0,
+						"AdvanceAmount" => $order['advance_amount'],
+						"ORDER_DATE" => $rawData['order_date'],
+						"Warehouse_id" => $kansoftBranchId,
+						"patientType"=>'O',
+						"orderScheme" => array(array("schemE_ID" => 598, "quantity" => $totalQty, "price" => $totalPrice)),
+						"orderProducts" => $orderArray,
+						);
+
+					$getRetail = $this->Kansoft_api_model->pushsaleforceOrderApi($rawData['order_type'],$pushOrder,$branchId);
+					$pushOrderData=json_encode($pushOrder);
+					$delivery_status='new'; 
+
+					if($getRetail->status==1){
+					$retailOrderStatus=array('payload_data'=>$pushOrderData,'reponse_message'=>$getRetail->message,'response_id'=>$getRetail->data->id,'status'=>$getRetail->status,'delivery_status'=>$delivery_status);
+					$this->Order_model->update_retail_order_status($orderId,$retailOrderStatus);
+					}else{
+						$retailOrderStatus=array('payload_data'=>$pushOrderData,'reponse_message'=>$getRetail->message,'status'=>0,'delivery_status'=>'pending');
+						$this->Order_model->update_retail_order_status($orderId,$retailOrderStatus);
+					}
+					$this->response([
+						'status'  => true,
+						'message' => $getRetail->message,
+						'order_status' => $delivery_status,
+						'orderId'	  => $orderId
+					], REST_Controller::HTTP_OK); 
+					$logData = [
+						'end_point'  => 'create_order', 
+						'pay_load'  => json_encode($orderId, true),
+						'response'   => 'Salesforce order already exists',
+						'ip_address' => $ip_address,
+						'source'     => 'salesforce',  
+						'error_code' => REST_Controller::HTTP_OK
+					]; 
+					checkSfApiLogs($logData);
+				}
+			}
+
+
+		}else{
+			$this->response([
+				'status'  => false,
+				'message' => 'Salesforce order already exists'
+			], REST_Controller::HTTP_OK);
+			$logData = [
+				'end_point'  => 'create_order',   
+				'response'   => 'Salesforce order already exists',
+				'ip_address' => $ip_address,
+				'source'     => 'salesforce',  
+				'error_code' => REST_Controller::HTTP_OK
+			]; 
+			checkSfApiLogs($logData);
+			return;
+		}
+
+	}
+
+	function GetCurrentStock_get() {
+		try {
+			$curl = curl_init();
+			if (!$curl) {
+				throw new Exception("cURL initialization failed.");
+			}
+	
+			curl_setopt_array($curl, array(
+				CURLOPT_URL => 'http://uatapi.jeenasikho.co.in/api/product/GetCurrentStock',
+				CURLOPT_RETURNTRANSFER => true,
+				CURLOPT_ENCODING => '',
+				CURLOPT_MAXREDIRS => 10,
+				CURLOPT_TIMEOUT => 0,
+				CURLOPT_FOLLOWLOCATION => true,
+				CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
+				CURLOPT_CUSTOMREQUEST => 'POST',
+				CURLOPT_POSTFIELDS => json_encode(["productId" => 0]), // Proper JSON encoding
+				CURLOPT_HTTPHEADER => array(
+					'Content-Type: application/json',
+					'Authorization: Basic QlJBTkNILkZBUklEQUJBRDoxMjM0NTY='
+				),
+			));
+	
+			$response = curl_exec($curl);
+	
+			// Check for cURL errors
+			if (curl_errno($curl)) {
+				throw new Exception("cURL Error: " . curl_error($curl));
+			}
+	
+			$httpCode = curl_getinfo($curl, CURLINFO_HTTP_CODE);
+			curl_close($curl);
+	
+			// Check HTTP response code
+			if ($httpCode !== 200) {
+				throw new Exception("API returned HTTP code " . $httpCode);
+			}
+	
+			echo $response;
+	
+		} catch (Exception $e) {
+			echo "Error: " . $e->getMessage();
+		}
+	}
+	
+	public function generatelink_post(){
+	    $headers = $this->input->request_headers();
+		if (isset($headers['Authorization']) && !empty($headers['Authorization'])) {
+            $decodedToken = $this->authorization_token->validateToken($headers['Authorization']);
+            if ($decodedToken['status']) {
+
+				$rawData 		 = json_decode(file_get_contents('php://input'), true);
+			    $url            = $rawData['url'];
+				$sender            = $rawData['sender'];
+				if (empty($url)) {
+                    $this->response([
+                        'status'  => false,
+                        'message' => 'URL is required',
+                    ], REST_Controller::HTTP_BAD_REQUEST);
+                    return;
+                }
+                
+                if (!filter_var($url, FILTER_VALIDATE_URL)) {
+                    $this->response([
+                        'status'  => false,
+                        'message' => 'Invalid URL format',
+                    ], REST_Controller::HTTP_BAD_REQUEST);
+                    return;
+                }
+                if (empty($sender)) {
+                    $this->response([
+                        'status'  => false,
+                        'message' => 'Sender name is required',
+                    ], REST_Controller::HTTP_BAD_REQUEST);
+                    return;
+                }
+				if($sender !== "SHUDHI"){
+				    	$this->response([
+						'status'  => false,
+						'message' => 'Sender name is incorrect',
+					], REST_Controller::HTTP_BAD_REQUEST); // 400 Bad Request
+					return;
+				}
+    			 $shortLink=$this->shorturl->generateShortUrl($url,$sender);
+    			 	$this->response([
+						'status'  => true,
+						'message' =>'Short url is successfully generated',
+						'shortLink' => $shortLink,
+					], REST_Controller::HTTP_OK); 
+
+			}
+			else {
+					$this->response([
+						'status'  => false,
+						'message' => 'Invalid Token',
+					], REST_Controller::HTTP_BAD_REQUEST); // 400 Bad Request
+					return;
+				}
+		}else {
+            $this->response([
+                'status'  => false,
+                'message' => 'Unauthorized: No token provided',
+            ], REST_Controller::HTTP_BAD_REQUEST); // 400 Bad Request
+            return;
+        }
+	}
+
+
+  
+}

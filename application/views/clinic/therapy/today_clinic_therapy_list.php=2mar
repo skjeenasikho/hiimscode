@@ -1,0 +1,98 @@
+<div class="padding_10">
+		   <a href="<?php echo site_url('clinicmain/therapy_list'); ?>" class="btn btn-success float_right">Refresh</a>	
+	</div>
+	<h5 class="font-20 mt-15 mb-1"><?php echo str_replace('_',' ','Clinic Therapy List'); ?></h5> 
+<div class="clearfix"></div>
+<!--Data display of branch-->       
+<table id="state-saving-datatable" class="table activate-select dt-responsive nowrap">
+<thead>
+    <tr>
+		<th>#</th>
+		<th>UHID</th>
+		<th>Patient</th>
+		<th>Contact</th>
+		<th>Branch</th>
+		<th>Patient Type</th>
+		<th>Therapy</th>
+		<th>Category</th>
+		<th>Therapy Date</th>
+		<th>Therapist</th>		
+		<th>Therapist Remark</th>
+		<th>Status</th>
+		<th>Created Date</th>
+		<th>Action</th>
+    </tr>
+</thead>
+<tbody>		
+	<?php  $srno=1;
+	  foreach($therapy as $c){ 
+	  ?>
+    <tr>
+	    <td><?php echo $srno; ?></td>
+		<td> <a href="<?php echo site_url('clinicmain/therapy_detail/'.$c['uhid'].'/'.$c['id']); ?>"><?php echo $c['uhid'];?></a> </td>
+		<td><?php echo $c['patient'];?> </td>
+		<td><?php echo  "XXXXX".substr($c['contact_number'], 5, 12); ?></td>
+		<td><?php echo $c['branch_name']; ?> </td>
+		<td><?php echo $c['patient_type']; ?> </td>
+		<td><?php echo $c['therapy_name'];?> </td>
+		<td><?php echo ucfirst($c['therapy_category']); ?></td>
+		<td><?php if(!empty($c['therapy_date'])){ echo date("d-m-Y", strtotime($c['therapy_date'])); }else{ echo "N\A"; } ?> </td>
+		<td><?php echo $c['therapist_name']; ?></td>				
+		<td><?php echo $c['therapist_remark']; ?></td>
+		<td><span class="btn  btn-sm <?php if($c['status']=='completed') echo 'btn-success'; else echo 'btn-danger'; ?>"><?php echo ucfirst($c['status']); ?></span></td>
+		<td><?php echo date("d-m-Y h:i A", strtotime($c['created_at']));  ?> </td>
+	    <td>
+		   <a href="<?php echo site_url('clinicmain/therapy_detail/'.$c['uhid'].'/'.$c['id']); ?>" class="action-icon"> <i class="zmdi zmdi-eye"></i></a>
+	    </td>		
+    </tr>
+	<?php $srno++; } ?>
+</thead>	
+</table>
+<!--End of Data display of branch//--> 
+<!--JQuery-->
+<script>
+	$( ".datepicker" ).datepicker({
+		dateFormat: "yy-mm-dd", 
+		changeYear: true,
+		changeMonth: true,
+		showOn: 'button',
+		buttonText: 'Show Date',
+		buttonImageOnly: true,
+		buttonImage: '<?php echo base_url(); ?>public/datepicker/images/calendar.gif',
+		onSelect: function(startDate, inst) 
+		 { 
+		  var endDate=$(".to_datepicker").val();
+		  if(new Date(startDate) > new Date(endDate))
+			{ 
+	        alert("Start Date must be less then end date"); 
+		    $(".datepicker").val('');
+		   }
+	    }
+	});
+	
+	$( ".to_datepicker" ).datepicker({	
+	dateFormat: "yy-mm-dd", 
+	changeYear: true,
+	changeMonth: true,
+	showOn: 'button',
+	buttonText: 'Show Date',
+	buttonImageOnly: true,
+	buttonImage: '<?php echo base_url(); ?>public/datepicker/images/calendar.gif',	
+    onSelect: function(endDate, inst) 
+	 { 
+	 var startDate=$(".datepicker").val();
+	  if(new Date(endDate) < new Date(startDate))
+		{ 
+	     alert("End Date must be greater then start date"); 
+		 $(".to_datepicker").val('');
+		}
+	var dtrange=new Date(startDate);
+	 dtrange.setMonth(dtrange.getMonth() + 1);	 
+	  if(new Date(dtrange) < new Date(endDate))
+		{ 
+	     alert("You can select maximun 1 month date range"); 
+		 $(".to_datepicker").val('');
+		}
+	 }		
+});
+</script>  

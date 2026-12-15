@@ -1,0 +1,186 @@
+<h5 class="font-20 mb-1">Locked Invoice Details</h5>
+<div class="padding_10 float_right">
+<?php   
+$UserGroupID=$this->session->userdata('group_id');
+if($invoice['status']!='cancelled'){ 
+if($UserGroupID==18){
+?>
+<div class="padding_10 float_right">
+<button type="button" href="<?php echo site_url('clinic/invoice/cancel_locked_invoice/'.$invoice['invoice_id']); ?>" onClick="therapy_cancel(this.id); return false;" class="btn btn-info text-white" id="cancel_invoice">Cancel Invoice</button>
+</div>
+<div class="float_right">
+<button type="button" class="btn btn-info text-white" id="show_hidden_form">Add Therapy</button>
+</div>
+<?php } }else{ echo '<span class="text-danger">Cancelled</span></div>'; } ?>
+</div>
+<div class="clearfix"></div>
+<div class="padding_10">
+<span><b>Patient:</b><?php echo $invoice['patient_name']; ?> <b class='ml-3'>Amount:</b> Rs.<?php echo $invoice['amount_with_tax']; ?> <b class='ml-3'>Invoice Date:</b> <?php echo $invoice['created']; ?></span>
+</div>
+<div class="hidden_form" style="display:none;">
+<?php echo form_open_multipart('clinic/patient/locked_therapy_add_bill/'.$invoice['patient_id'],array("class"=>"form-horizontal")); ?>
+<input type="hidden" name="patient_branch_id" id="patient_branch_id" value="<?php echo $invoice['branch_id']; ?>">
+<input type="hidden" name="invoice_id"  id="invoice_id"  class="form-control" value="<?php echo $invoice['invoice_id']; ?>">
+<input type="hidden" name="therapy_type"  id="therapy_type"  class="form-control" value="paid">
+<div class="card">
+ <div class="card-body">
+ <div class="row">
+  <div class="col-md-6">
+   <h5 class="font-20 mt-15 mb-1">Add Therapy</h5>
+         <div class="form-group">
+          <label for="doctor_id" class="col-md-8 control-label">Doctor</label>
+          <div class="col-md-10">
+		  <?php
+			   $this->CI->load->model('Doctor_model');
+			    $dataArr = $this->CI->Doctor_model->get_branch_doctors($invoice['branch_id']);
+			  ?>
+			  <select name="doctor_id"  id="doctor_id"  class="form-control" required>
+				<option value="">--Select--</option>
+				<?php
+				 for($i=0;$i<count($dataArr);$i++)
+				 {
+				?>
+				 <option value="<?=$dataArr[$i]['id']?>" <?php if($therapy['doctor_id']==$dataArr[$i]['id']){ echo "selected";} ?>><?=$dataArr[$i]['name']?></option>
+				<?php
+				 }
+				?>
+			  </select>
+           </div>
+          </div>
+        <div class="form-group">
+           <label for="therapy_category" class="col-md-8 control-label">Therapy Category</label>
+          <div class="col-md-10">
+          <select name="therapy_category"  id="therapy_category"  class="form-control" required>
+            <option value="">--Select--</option>
+            <option value="panchkarma">Panchkarma</option>
+            <option value="naturopathy" disabled>Naturopathy</option>
+          </select>
+         </div>
+           </div>
+		    <div class="form-group">
+           <label for="therapy_id" class="col-md-8 control-label">Therapy</label>
+          <div class="col-md-10">
+          <select name="therapy_id"  id="therapy_id"  class="form-control select2-selection__rendered select_search" required>
+            <option value="">--Select--</option>
+	      </select>
+         </div>
+           </div>
+		 <div class="form-group">
+           <label for="total_therapy" class="col-md-8 control-label">No of Therapy/Naturopathy</label>
+          <div class="col-md-10">
+          <select name="total_therapy"  id="total_therapy"  class="form-control" required>
+            <option value="">--Select--</option>
+            <?php
+			for($i=1;$i<=10;$i++){
+             echo '<option value="'.$i.'">'.$i.'</option>';
+			}
+           ?>
+          </select>
+         </div>
+           </div>
+		<div class="form-group">
+           <div class="row mt-5">
+		  <div class="col-md-3"><label for="reistration_date" class="control-label">Created Date<span class="text-danger">*</span></label></div>
+          <div class="col-md-6"><input type="text" name="registration_date"  id="registration_date"  value="<?php echo date('Y-m-d'); ?>" class="form-control-static datepicker" required readonly>  </div>
+		</div>
+       </div>
+  </div>
+       <div class="col-md-6 mt-5">
+	     <div class="form-group mt-18">
+          <label for="therapist_id" class="col-md-8 control-label">Therapist</label>
+          <div class="col-md-10">
+		   <?php
+		     $loginUserID=$this->session->userdata('id');
+             $this->CI->load->model('Users_model');
+             $therapistArr = $this->CI->Users_model->get_users_therapist();
+	      ?>
+		  <select name="therapist_id"  id="therapist_id"  class="form-control" required>
+            <option value="">--Select--</option>
+	        <?php
+             for($i=0;$i<count($therapistArr);$i++)
+             {
+            ?>
+            <option value="<?=$therapistArr[$i]['id']?>" <?php if($therapistArr[$i]['id']==$loginUserID) echo "selected";?>><?=ucfirst($therapistArr[$i]['name'])?></option>
+            <?php
+             }
+            ?>
+          </select>
+          </div>
+        </div>
+	   <div class="form-group">
+          <label for="remark" class="col-md-8 control-label">Remark</label>
+          <div class="col-md-10 mt-1">
+           <textarea name="remark" class="form-control" id="remark" rows="5"></textarea>
+          </div>
+           </div>
+	   </div>
+    </div>
+   <div class="form-group">
+    <div class="col-sm-offset-4 col-sm-8">
+        <button type="submit" class="btn btn-success">Save</button>
+    </div>
+  </div>
+</div>
+</div>
+<?php echo form_close(); ?>
+<!--End of Form to save data//-->
+</div>
+<div class="card">
+   <div class="card-body">    
+  <table class="table table-striped table-bordered" id="orderTherapyList">
+    <tr>
+		<th>#</th>
+		<th>Invoice ID</th>
+		<th>UHID</th>
+		<th>Therapy</th>
+		<th>Price</th>
+		<th>Product Code</th>
+		<th>Completed Date</th>
+		<th>Action</th>
+    </tr>
+    <?php  
+	  $srno=1;
+	  foreach($therapy as $c){ ?>
+    <tr>
+	    <td><?php echo $srno; ?></td>
+		<td><?php echo $c['invoice_id'];?> </td>
+		<td><?php echo $c['uhid'];?> </td>
+		<td><?php echo $c['therapy_name'];?> </td>
+		<td><?php echo $c['therapy_price']; ?></td>
+		<td><?php echo $c['prodcode']; ?></td>
+		<td><?php echo date("d-m-Y", strtotime($c['therapy_date']));  ?> </td>
+        <td>
+		   <?php if($invoice['status']!='cancelled' && $UserGroupID==18){ ?>
+	       <a id="therapy_del_<?=$c['id']?>" href="<?php echo site_url('clinic/invoice/delete_locked_therapy/'.$c['id']); ?>" onClick="therapy_delete(this.id); return false;" class="action-icon"> <i class="zmdi zmdi-delete"></i></a>
+		   <a href="<?php echo site_url('clinic/invoice/locked_therapy_edit/'.$c['id']); ?>" class="action-icon"> <i class="zmdi zmdi-edit"></i></a>
+		   <?php } ?>
+	    </td>		
+    </tr>
+	<?php $srno++; } ?>
+	
+   </div>
+</div>
+<!--End of Form to save data//-->	
+<?php include('confirm_delete_modal.php'); ?>
+
+<script>
+function therapy_cancel(id){
+	var href = $('#'+id).attr('href');
+	 $('#dataConfirmOK').attr('href', href);
+	 $('#dataConfirmModal').modal({show:true});
+	return true;		
+	}
+	
+function therapy_delete(id){
+	var rowCount = $('#orderTherapyList tr').length;
+	if(rowCount > 2){
+	var href = $('#'+id).attr('href');
+	 $('#dataConfirmOK').attr('href', href);
+	 $('#dataConfirmModal').modal({show:true});
+	return true;	
+	}else{
+     alert('Please cancel invoice Instead  of remove all service');
+	 return false;
+	}		
+ }
+</script>			

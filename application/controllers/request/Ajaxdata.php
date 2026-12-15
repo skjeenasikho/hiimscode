@@ -1,0 +1,58 @@
+<?php
+
+ /**
+ * Desc:AjaxData Controller
+ *
+ */
+class Ajaxdata extends CI_Controller{
+    function __construct(){
+        parent::__construct();
+        $this->load->helper('url');
+		$this->load->helper('form');
+		$this->load->library('session');
+		$this->load->library('pagination');
+		$this->load->library('Customlib');
+		$this->load->helper(array('cookie', 'url'));
+		$this->load->database();
+    }
+
+    /**
+	 * get branch doctor
+	 */
+
+	public function get_state_clinic_branch(){
+		$state_name =$this->input->get('state_name');
+        //$this->db->where('type', 'clinic');
+		$this->db->where('state',$state_name);
+		$this->db->order_by('id', 'desc');
+		$result = $this->db->get('branch')->result_array();
+		echo json_encode($result);
+	}
+
+		/**
+	 * check register patient already exist or not
+	 */
+
+	public function check_clinic_lead_exist(){
+	    $addeBy=$this->session->userdata('id');
+		$contact_number =$this->input->get('contact_number');
+		$this->db->order_by('id', 'desc');
+        $this->db->where('contact_number',$contact_number);
+        $result = $this->db->get('user_leads')->row_array();
+		// $result = $this->db->from('user_leads')->count_all_results();
+    if(empty($result)){
+        $this->db->order_by('id', 'desc');
+        $this->db->where('contact_number',$contact_number);
+        // $this->db->where('status','active');
+        $result = $this->db->get('registration')->row_array();
+        // $result = $this->db->from('user_leads')->count_all_results();
+    }
+	    //echo $this->db->last_query();
+		echo json_encode($result);
+	}
+
+}
+
+
+
+//End of Branch controller

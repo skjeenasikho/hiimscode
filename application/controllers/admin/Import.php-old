@@ -1,0 +1,127 @@
+<?php
+defined('BASEPATH') OR exit('No direct script access allowed');
+class Import extends CI_Controller {
+// construct
+public function __construct() {
+parent::__construct();
+
+ $this->load->helper('url'); 
+		$this->load->helper('form');
+		$this->load->library('session');
+		$this->load->library('pagination');
+		$this->load->library('Customlib');
+		//$this->load->library('curl');
+		$this->load->helper(array('cookie', 'url')); 
+		$this->load->database();  
+		$this->load->model('Import_model');
+		$this->load->model('Appointment_model');
+		if(! $this->session->userdata('validated')){
+				redirect('admin/login/index');
+		}  
+
+//$this->load->helper(array('url','html','form'));
+} 
+
+
+
+   
+public function index() {
+	  
+  $data=array();
+  $data['_view'] = 'admin/import/index';
+  $this->load->view('layouts/admin/body',$data);	
+}
+public function importFile(){
+if ($this->input->post('submit')) { 
+$path = "./public/uploads/images/";
+require_once APPPATH . "/third_party/PHPExcel.php";
+$config['upload_path'] = $path;
+$config['allowed_types'] = 'xlsx|xls|csv';
+$config['remove_spaces'] = TRUE;
+$this->load->library('upload', $config);
+$this->upload->initialize($config);            
+if (!$this->upload->do_upload('uploadFile')) {
+$error = array('error' => $this->upload->display_errors());
+} else {
+$data = array('upload_data' => $this->upload->data());
+}
+if(empty($error)){
+if (!empty($data['upload_data']['file_name'])) {
+$import_xls_file = $data['upload_data']['file_name'];
+} else {
+$import_xls_file = 0;
+}
+$inputFileName = $path . $import_xls_file;
+try {
+$inputFileType = PHPExcel_IOFactory::identify($inputFileName);
+$objReader = PHPExcel_IOFactory::createReader($inputFileType);
+$objPHPExcel = $objReader->load($inputFileName);
+$allDataInSheet = $objPHPExcel->getActiveSheet()->toArray(null, true, true, true);
+//echo "<pre>";
+//print_r($allDataInSheet); die;
+$flag = true;
+
+foreach ($allDataInSheet as $value) {
+if($flag){
+$flag =false;
+continue;
+}
+ if(!empty($value['C'])){
+	$uhid=trim($value['C']);
+	$inserdata['UHID'] = $uhid;
+	$inserdata['branch_id'] = 3;
+	$inserdata['doctor_id'] = trim($value['P']);
+	$inserdata['patient'] = ucwords(strtolower($value['F']));
+	$inserdata['parent_name'] = trim($value['I']);
+	$inserdata['gender'] = trim($value['H']);
+	$inserdata['age'] = trim($value['G']);
+	$inserdata['address'] = trim($value['J']);
+	$inserdata['pin_code'] = trim($value['K']);
+	$inserdata['state'] = ucfirst(strtolower($value['L']));
+	$inserdata['country'] = 'India';
+	$inserdata['contact_number'] = trim($value['M']);
+	$inserdata['added_by'] = 11;
+	$inserdata['created_at'] = date("Y-m-d h:i A", strtotime($value['B']));	
+	$date_app=date("Y-m-d", strtotime($value['B']));	
+	$date_time = date("h:i A");
+ 
+	//echo "<pre>";	
+    //print_r($inserdata); die;
+   $result = $this->Import_model->insert($inserdata); 
+   if($result){
+	$created= $date_app." ".$date_time; 
+    $opddata=array('opd_id'=>$value['D'],'UHID'=>$uhid,'branch_id'=>3,'patient_id'=>$result,'doctor_id'=>$value['P'],'date_app'=>$date_app,'time_slot'=>$date_time,'added_by'=>11,'created_at'=>$created);
+	$resultOPD = $this->Import_model->insert_opd($opddata);
+	if($resultOPD){
+	 if($value['E']!=''){	
+	 $ipddata=array('ipd_id'=>$value['E'],'UHID'=>$uhid,'branch_id'=>3,'patient_id'=>$result,'doctor_id'=>$value['P'],'added_by'=>11,'created_at'=>$created);
+     $resultIPD = $this->Import_model->insert_ipd($ipddata);	
+	 }
+	}	
+	
+	unset($inserdata); 
+	unset($opddata);
+	unset($ipddata);
+   }
+  
+
+  
+ }
+}
+
+          
+             
+} catch (Exception $e) {
+die('Error loading file "' . pathinfo($inputFileName, PATHINFO_BASENAME)
+. '": ' .$e->getMessage());
+}
+}else{
+echo $error['error'];
+}
+}
+$data=array();
+$data['_view'] = 'admin/import/index';
+$this->load->view('layouts/admin/body',$data);
+}
+}
+?>

@@ -1,0 +1,324 @@
+.shell {
+    max-width: 1450px;
+    margin: auto
+}
+
+.nav-tabs {
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto
+}
+
+.nav-tabs .nav-item {
+    flex: 1;
+    min-width: 112px;
+    text-align: center
+}
+
+.nav-tabs .nav-link {
+    color: #526174;
+    padding: 12px 5px
+}
+
+.nav-tabs .nav-link.active {
+    color: #087c56;
+    border-top: 3px solid #087c56
+}
+
+.step {
+    display: block;
+    margin: 0 auto 8px;
+    width: 30px;
+    height: 30px;
+    line-height: 30px;
+    border-radius: 50%;
+    background: #e9ecef;
+    font-weight: bold
+}
+
+.active .step {
+    outline: 2px solid #087c56
+}
+
+.done .step {
+    background: #087c56;
+    color: white
+}
+
+.step-label {
+    display: block;
+    min-height: 42px;
+    font-size: 12px;
+    font-weight: 600
+}
+
+.nav-tabs .progress {
+    height: 5px;
+    margin: 5px 12px
+}
+
+.pct {
+    font-size: 11px
+}
+
+.form-group label {
+    font-weight: 600;
+    font-size: 14px
+}
+
+textarea.form-control {
+    min-height: 85px
+}
+
+.pill {
+    margin: 3px
+}
+
+.pill.selected {
+    background: #087c56;
+    color: white;
+    border-color: #087c56
+}
+
+.ai-filled {
+    border-color: #d69e25 !important;
+    background: #fff9e8 !important
+}
+
+.subsection-title {
+    font-size: 16px;
+    border-bottom: 1px solid #ddd;
+    padding: 10px 0
+}
+
+.gynaec-fields,
+.ayur-grid,
+.balance-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 12px
+}
+
+.pain-layout,
+.pain-diagram-container,
+.pain-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px
+}
+
+.pain-svg-wrapper svg {
+    width: 150px;
+    cursor: crosshair
+}
+
+.pain-mark-type {
+    cursor: pointer;
+    padding: 6px;
+    border: 1px solid #ddd
+}
+
+.pain-mark-type.active {
+    border-color: #087c56
+}
+
+.pain-note {
+    flex: 1;
+    min-width: 200px
+}
+
+.medicine-table input {
+    min-width: 100px
+}
+
+.hidden {
+    display: none
+}
+
+.tab-pane {
+    padding: 22px
+}
+
+.form-footer {
+    position: sticky;
+    bottom: 0;
+    background: white;
+    padding: 14px;
+    border-top: 1px solid #ddd;
+    z-index: 5
+}
+
+.progress {
+    height: 8px
+}
+
+/* Jatayu Floating Widget */
+
+.jatayu-voice-widget {
+    position: fixed;
+    right: 25px;
+    bottom: 90px;
+    width: 310px;
+    max-width: calc(100vw - 30px);
+    background: #fff;
+    border: 1px solid #dee2e6;
+    border-radius: 12px;
+    box-shadow: 0 8px 30px rgba(0,0,0,.15);
+    z-index: 1050;
+    overflow: hidden;
+}
+
+.jatayu-widget-header {
+    background: #087c56;
+    color: #fff;
+    padding: 12px 15px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    cursor: move;
+    font-weight: 600;
+    touch-action: none;
+}
+
+.jatayu-minimize-btn {
+    border: 0;
+    background: transparent;
+    color: #fff;
+    cursor: pointer;
+}
+
+.jatayu-widget-body {
+    padding: 18px;
+}
+
+.jatayu-timer-section {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 18px;
+    font-size: 25px;
+    font-weight: 600;
+}
+
+.recorder-ui {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+}
+
+.round-btn {
+    width: 45px;
+    height: 45px;
+    border: 1px solid #dee2e6;
+    border-radius: 50%;
+    background: #f8f9fa;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.round-btn svg {
+    width: 25px;
+    height: 25px;
+}
+
+.round-btn:disabled {
+    opacity: .4;
+    cursor: not-allowed;
+}
+
+.jatayu-recording-status {
+    text-align: center;
+    margin-top: 15px;
+    font-size: 13px;
+    color: #6c757d;
+}
+
+.jatayu-widget-footer {
+    font-size: 11px;
+    color: #6c757d;
+    border-top: 1px solid #eee;
+    margin-top: 15px;
+    padding-top: 10px;
+}
+
+.widget-disabled {
+    display: none !important;
+}
+
+/* Pain images */
+.pain-image-container {
+    position: relative;
+    width: 100%;
+    max-width: 200px;
+    margin: 0 auto;
+    cursor: crosshair;
+    user-select: none;
+}
+
+.pain-image-container img {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin: 0;
+    padding: 0;
+    pointer-events: none;
+}
+
+.pain-image-container .pain-overlay {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    cursor: crosshair;
+}
+
+.pain-overlay .mark {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    min-width: 10px;
+    min-height: 10px;
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    border: 1px solid #fff;
+    box-sizing: border-box;
+    cursor: pointer;
+    padding: 0;
+    margin: 0;
+    z-index: 2;
+}
+
+.pain-overlay .mark.ai-mark {
+    border: 1px solid #fff;
+}
+
+.pain-overlay .mark:hover {
+    outline: 1px solid #333;
+    z-index: 3;
+}
+
+#clinicalForm .is-invalid {
+    border: 1px solid #dc3545 !important;
+}
+
+#clinicalForm .pills-container.is-invalid {
+    border: 1px solid #dc3545 !important;
+    border-radius: 5px;
+    padding: 5px;
+}
+
+#clinicalForm .is-invalid + .select2-container .select2-selection {
+    border-color: #dc3545 !important;
+}
+
+#clinicalForm .nav-link.section-invalid .step {
+    background: #dc3545 !important;
+    color: #fff !important;
+}
+
+#clinicalForm .nav-link.section-invalid .step-label {
+    color: #dc3545 !important;
+}

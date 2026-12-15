@@ -1,0 +1,528 @@
+@import url('https://fonts.googleapis.com/css2?family=Exo:ital,wght@0,100..900;1,100..900&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap');
+body {
+      background-image: url(../images/bg.png);
+      background-repeat: no-repeat;
+      background-size: cover;
+      min-height: 100vh;
+      font-family: "Montserrat", sans-serif;
+      position: relative;
+      overflow-y: auto;
+      padding-bottom: 50px;
+    }
+.form_wrapper {
+    min-height: 100vh;
+    height: 100%;
+    /* display: flex; */
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+}
+.page_head {
+    color: #000000;
+    text-align: center;
+    font-size: 30px;
+    font-weight: bold;
+    padding-top: 0px;
+    padding-bottom: 23px;
+    flex-basis: 50%;
+}
+    .form-card {
+
+      background: #fff;
+
+      border-radius: 12px;
+
+      padding: 30px 25px;
+
+      max-width: 400px;
+
+      width: 100%;
+
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+
+    }
+ 
+    .form-card img {
+
+      width: 60px;
+
+      margin-bottom: 20px;
+
+      display: block;
+
+      margin-left: auto;
+
+      margin-right: auto;
+
+    }
+ 
+    .radio-option {
+
+      border: 1px solid #ddd;
+
+      border-radius: 6px;
+
+      padding: 10px 15px;
+
+      margin-bottom: 10px;
+
+      display: flex;
+
+      justify-content: space-between;
+
+      align-items: center;
+
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+
+      transition: background-color 0.2s ease;
+
+      cursor: pointer;
+
+    }
+ 
+    .radio-option:hover {
+
+      background-color: #f8f9fa;
+
+    }
+ 
+    /* Hide default radio */
+
+    .radio-option input[type="radio"] {
+
+      appearance: none;
+
+      -webkit-appearance: none;
+
+      width: 20px;
+
+      height: 20px;
+
+      border: 2px solid #ccc;
+
+      border-radius: 50%;
+
+      position: relative;
+
+      outline: none;
+
+      cursor: pointer;
+
+      transition: 0.3s ease;
+
+    }
+ 
+    .radio-option input[type="radio"]:checked {
+
+      border-color: #176c49;
+
+      background-color: #176c49;
+
+    }
+ 
+    .radio-option input[type="radio"]::before {
+
+      content: "";
+
+      position: absolute;
+
+      top: 4px;
+
+      left: 4px;
+
+      width: 8px;
+
+      height: 8px;
+
+      border-radius: 50%;
+
+      background-color: white;
+
+      opacity: 0;
+
+      transition: 0.2s;
+
+    }
+ 
+    .radio-option input[type="radio"]:checked::before {
+
+      opacity: 1;
+
+    }
+ 
+    .photo-box {
+
+      border: 1px solid #ddd;
+
+      border-radius: 6px;
+
+      padding: 10px 15px;
+
+      box-shadow: 0 4px 4px 0 rgb(0 0 0 / 10%);
+
+      margin-bottom: 15px;
+
+      cursor: pointer;
+
+      display: flex;
+
+      align-items: center;
+
+      justify-content: space-between;
+
+    }
+ 
+    .photo-box i {
+
+      font-size: 18px;
+
+      color: #176c49;
+
+    }
+ 
+    input[type="file"] {
+
+      display: none;
+
+    }
+ 
+    .submit-btn {
+    background-color: #176c49;
+    color: white;
+    border-radius: 6px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+    padding: 10px 0;
+    font-weight: 600;
+    max-width: 304px;
+    display: block;
+    margin: auto;
+}
+ 
+    .submit-btn:hover {
+      background-color: #0f5a3d;
+    }
+ .form-card .form-row span {
+    font-weight: 500;
+    font-size: 16px;
+}
+a.view_reports {
+    font-size: 16px;
+    border: 1px #FFF solid;
+    padding: 10px 30px;
+    margin: 0 auto;
+    display: block;
+    text-align: center;
+}
+a.view_reports {
+    border: 1px #FFF solid;
+    margin: 0 auto;
+    display: block;
+    text-align: center;
+    max-width: 304px;
+    min-height: 35px;
+    line-height: 35px;
+    margin-top: 30px;
+    color: #FFF;
+    font-size: 16px;
+    font-weight: 700;
+    border-radius: 5px;
+}
+.patient_wraper .form-row .form-control, .patient_wraper .custom-select {
+    border-color: #F1F1F1;
+    box-shadow: 0 4px 4px 0 rgb(0 0 0 / 10%);
+}
+/* Patient Page starts here */
+.patient_wraper{
+    background: #fff;
+    border-radius: 12px;
+    padding: 30px 25px;
+    max-width: 1054px;
+    width: 100%;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+    margin: 0 auto;
+}
+.patient_wraper .form-row label {
+    font-size: 16px;
+    font-weight: 600;
+}
+.photo-box2 {
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    padding: 7px 15px;
+    box-shadow: 0 4px 4px 0 rgb(0 0 0 / 10%);
+    margin-bottom: 15px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+.photo-box2 i {
+    font-size: 18px;
+    color: #176c49;
+}
+span.grey_text {
+    color: #495057;
+    font-weight: 400;
+}
+.form_wrapper .form_header {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    padding: 20px;
+    align-items: center;
+}
+.form_wrapper .form_header .back_btn a {
+    background-color: #FFF;
+    text-align: center;
+    line-height: 30px;
+    padding: 6px 27px;
+    border-radius: 10px;
+    color: #000;
+    font-size: 15px;
+    box-shadow: 0 6px 20px rgb(251 246 246 / 15%);
+}
+.form_wrapper .form_header .logout_wrap h3 {
+    color: #FFF;
+    font-size: 17px;
+    margin-bottom: 0;
+}
+.form_wrapper .form_header .logout_wrap .logout_btn a {
+    background-color: #FFF;
+    text-align: center;
+    line-height: 30px;
+    padding: 6px 20px;
+    border-radius: 10px;
+    color: #000;
+    font-size: 15px;
+    box-shadow: 0 6px 20px rgb(251 246 246 / 15%);
+}
+.form_wrapper .form_header .logout_wrap .logout_btn a:hover, .form_wrapper .form_header .back_btn a:hover{
+    text-decoration: none;
+}
+.form_wrapper .form_header .logout_wrap {
+    display: flex;
+    gap: 30px;
+    align-items: center;
+    flex-basis: 40%;
+    justify-content: flex-end;
+}
+/*.form_wrapper .form_header .back_btn {
+    flex-basis: 25%;
+}*/
+.form_wrapper .form_header .logout_wrap h3 span.user_name {
+    font-weight: 600;
+}
+/* Patient Page ends here */
+
+/* Old patient CSS starts here */
+.sub_heading {
+    color: #000;
+    font-size: 20px;
+    font-weight: 600;
+    text-align: center;
+    padding-bottom: 20px;
+}
+.old_patient_wrap .form-control {
+    border-color: #F1F1F1;
+    box-shadow: 0 4px 4px 0 rgb(0 0 0 / 10%);
+}
+.old_patient_wrap label {
+    font-size: 16px;
+    font-weight: 600;
+}
+/* Old patient CSS ends here */
+/* Daily Reports CSS starts here */
+.patient_wraper ul#pills-tab li.nav-item {
+    margin: 0 auto;
+}
+.patient_wraper ul#pills-tab li.nav-item .active {
+    background-color: #065639;
+    color:#FFF;
+}
+.patient_wraper ul#all-sub-tab li.nav-item .active {
+    background-color: #065639;
+    color:#FFF;
+}
+.patient_wraper ul#all-sub-tab li.nav-item a {
+    background-color: #F1F1F1;
+    margin: 0 5px;
+    border-radius: 10px;
+    font-size: 16px;
+    color: #434343;
+    font-weight: 600;
+    width: 162px;
+    text-align: center;
+}
+
+.patient_wraper ul#pills-tab li.nav-item a {
+    background-color: #F1F1F1;
+    margin: 0 5px;
+    border-radius: 10px;
+    font-size: 16px;
+    color: #434343;
+    font-weight: 600;
+    width: 162px;
+    text-align: center;
+}
+.search_filter_wrapper {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.sub_head {
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 5px;
+}
+.filter_box {
+    background-color: #FFF;
+    box-shadow: 0 4px 4px 0 hsl(0deg 0% 0% / 10%);
+    padding: 10px 35px;
+    border: 1px #F1F1F1 solid;
+    border-radius: 4px;
+    display: flex;
+    /*gap: 30px;*/
+    font-weight: 500;
+    font-size: 16px;
+}
+.search_input {
+    box-shadow: 0 4px 4px 0 hsl(0deg 0% 0% / 10%);
+    border-color: #F1F1F1;
+    border-radius: 4px;
+    font-size: 16px;
+    color: #888888;
+}
+.date_picker {
+    padding-top: 5px;
+}
+.search_filter_wrapper form {
+    width: 315px;
+}
+.reports_wrap {
+    margin-top: 30px;
+}
+.reports_wrap thead {
+    background-color: #076243;
+    color: #FFF;
+}
+.reports_wrap thead th {
+    font-size: 15px;
+    font-weight: 600;
+}
+.reports_wrap td .pen_icon, .reports_wrap td .eye_icon {
+    padding: 8px 8px;
+    border-radius: 4px;
+    color: #FFF;
+    font-size: 14px;
+}
+.reports_wrap td .pen_icon{
+    background-color: #4869EB;
+}
+.reports_wrap td .eye_icon{
+    background-color: #CE9418;
+}
+.row-grey>td, .row-grey>th{
+    background-color:#EEEEEE;
+}
+.reports_wrap tbody th {
+    color: #4D4D4D;
+    font-weight: 600;
+}
+.pagination_wrapper {
+    padding-top: 30px;
+}
+.pagination_wrapper a.page-link {
+    color: #4D4D4D;
+}
+/* Daily Reports CSS ends here */
+
+/* Patient Details CSS starts here */
+.patient_details h3 {
+    color: #888888;
+    font-size: 16px;
+}
+.patient_details h4 {
+    font-size: 16px;
+    color: #000;
+    font-weight: 500;
+}
+.patient_details .row h4 {
+    margin-bottom: 0;
+}
+.patient_details .row:nth-child(8) {
+    border-bottom: 0;
+}
+.patient_details .row {
+    border-bottom: 1px #EAEAEA solid;
+    padding-top: 15px;
+    padding-bottom: 15px;
+}
+/* Patient Details CSS ends here */
+
+@media screen and (max-width:1024px){
+    .form_wrapper .form_header .logout_wrap {
+    gap: 15px;
+    flex-basis: 38%;
+}
+}
+@media screen and (max-width:824px){
+    .patient_wraper ul#pills-tab li.nav-item a{
+        width:auto;
+    }
+    .patient_wraper ul#pills-tab li.nav-item {
+    margin: 0;
+}
+}
+@media screen and (max-width:767px){
+    .patient_wraper ul#pills-tab li.nav-item {
+    margin: 10px;
+}
+.patient_wraper ul#pills-tab li.nav-item a {
+    width: 100%;
+}
+.reports_wrap td .pen_icon {
+    margin-bottom: 10px;
+}
+.search_filter_wrapper {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 20px;
+}
+.patient_details .col-lg-4 h4 {
+    border-bottom: 1px #EAEAEA solid;
+    padding: 12px 0;
+}
+.patient_details .row h4 {
+    margin-bottom: 10px;
+}
+.patient_details .row {
+    border-bottom: 0;
+}
+.form_wrapper .form_header .back_btn {
+    flex-basis: 33%;
+}
+.page_head {
+    display: none;
+}
+.form_wrapper .form_header .logout_wrap {
+    flex-basis: 100%;
+    justify-content: space-between;
+    gap: 0;
+}
+.form_wrapper .form_header {
+    padding: 20px 10px;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+.form_wrapper .form_header .back_btn a, .form_wrapper .form_header .logout_wrap .logout_btn a {
+    padding: 6px 18px;
+    font-size: 14px;
+}
+.form_wrapper .form_header .logout_wrap h3 {
+    font-size: 14px;
+    text-align: center;
+}
+}
+
+.action_links{display: inline-flex;}
+.action_links a{margin-right:6px;}

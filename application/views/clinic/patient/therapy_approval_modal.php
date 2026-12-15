@@ -1,0 +1,52 @@
+<!-- Modal DELETE CONFIRM START -->
+<div id="clickConfirmTherapyModal" class="modal fade">
+	<div class="modal-dialog modal-confirm">
+		<div class="modal-content">
+		<?php echo form_open_multipart('clinic/patient/therapy_approval',array("class"=>"form-horizontal")); ?>
+		    <input type="hidden" name="patient_id" class="form-control" value="<?php echo $patient['id']; ?>">
+			<div class="modal-header flex-column">
+				<h4 class="modal-title w-100">Are you sure?</h4>
+                 <h5 class="mt-20">Want to approve therapy for this panel patients</h5>				
+        	</div>
+			<div class="modal-body">
+				<p id="modal_text"></p>
+			</div>
+			<div class="modal-footer justify-content-center">
+				<button type="button" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
+				<a id="modal_shift" href=""><button type="submit" class="btn btn-danger">Confirm</button></a>
+			</div>
+			 <?php echo form_close(); ?>	
+		</div>
+	</div>
+</div> 
+<script>
+	$( ".datepicker" ).datepicker({
+		dateFormat: "yy-mm-dd", 
+		changeYear: true,
+		changeMonth: true,
+		maxDate: 0,
+		showOn: 'button',
+		buttonText: 'Show Date',
+		buttonImageOnly: true,
+		buttonImage: '<?php echo base_url(); ?>public/datepicker/images/calendar.gif',
+	});
+	$( ".reg_datepicker" ).datepicker({
+		dateFormat: "yy-mm-dd", 
+		changeYear: true,
+		changeMonth: true,
+		showOn: 'button',
+		buttonText: 'Show Date',
+		buttonImageOnly: true,
+		buttonImage: '<?php echo base_url(); ?>public/datepicker/images/calendar.gif',
+		onSelect: function(registration_date, inst) 
+		 { 
+		  var appt_date=$(".datepicker").val();
+		  if(new Date(appt_date) < new Date(registration_date))
+			{ 
+	        alert("Registration Date must be less or equal then appontment date"); 
+		    $(".reg_datepicker").val('');
+		   }
+	    }
+	});
+</script>
+<!-- Modal END -->

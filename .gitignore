@@ -1,0 +1,68 @@
+# Node.js dependencies
+node_modules/
+# Build outputs
+build/
+# Log files
+*.log
+# Temporary files
+*.tmp
+# System-specific files
+.DS_Store
+Thumbs.db
+phpmyadmin/
+phpmail/
+.well-know/
+# Environment files
+.env
+.env.*
+# Specific files
+.htaccess
+CRT_key.txt
+error_log
+index_down.php
+private_key.txt
+README.md
+readme.rst
+php.ini
+info.php
+# Backup files
+*.zip
+application/backup/*
+application/*.zip
+public/*.zip
+public/riktheme/*.html
+# Ignored folders
+application/config/*
+application/logs/*
+cache/
+uploads/*
+public/sheetsForUpload/
+public/patientPhoto/
+public/uploads/report_queue/*
+public/entry/*
+public/uploads/*.xlsx
+public/import/
+public/uploads/images/*.xlsx
+public/uploads/images/*.csv
+public/uploads/images/patient/
+public/uploads/images/initail_assesment/
+public/uploads/images/doctor/
+public/uploads/images/patient_form/
+public/uploads/images/payment_images/
+public/uploads/images/payment_reciept/
+public/uploads/images/patient_report/
+public/uploads/images/review_screenshot/*
+public/uploads/images/room/
+public/th/*
+helpdesk.hiims.in/
+hiims/
+stock.hiims.in/
+reviews.hiims.in/
+web.hiims.in/
+application/controllers/api_hit_timestamps.json
+application/views/diagnosticServices/logs/*
+vendor/*
+# Explicitly ignore specific deployment folders"composer.lock" 
+composer.lock
+package.json
+package-lock.json

@@ -1,0 +1,251 @@
+{
+  "metadata": {
+    "visitId": "string (UUID)",
+    "visitType": "string enum: first/follow-up/other",
+    "timestamp": "ISO 8601 datetime",
+    "timezone": "string (optional, e.g., 'Asia/Kolkata')",
+    "provider": "object or string (backward compatible) { doctorName: string, doctorId: string (optional) }",
+    "language": "string (e.g., 'en', 'hi')",
+    "source": "string (e.g., 'VoiceDocAI', 'manual', 'integration')",
+    "version": "string (schema version)",
+    "transcriptKey": "string (reference to original voice transcript, optional)"
+  },
+  "vitals": {
+            "bloodPressure": "",
+            "sugarLevel": "",
+            "temperature": "",
+            "heartRate": ""
+        },
+  "doctorInfo": {
+    "emailID": "string (min 10 chars, max 2000 chars)",
+    "doctorID": "string (max 300 chars)",
+    "BranchID": "string (max 100 chars)",
+    "firstName": "string (min 1 chars, max 2000 chars)",
+    "lastName": "string (min 1 chars, max 2000 chars)",
+    "clinicName": "string (min 1 chars, max 2000 chars)",
+    "clinicLocation": "string (min 1 chars, max 2000 chars)",
+    "doctorSpecialization": "string (min 1 chars, max 2000 chars)",
+    "clinicPincode": "string (max 10 chars)",
+    "remarks": "string (additional notes, max 500 chars)"
+  },
+  "patientInfo": {
+    "patientID": "string (min 10 chars, max 2000 chars)",
+    "firstName": "string (min 1 chars, max 2000 chars)",
+    "lastName": "string (min 1 chars, max 2000 chars)",
+    "gender": "enum: ['Male', 'Female', 'Other']",
+    "age": "number (years)",
+    "language": "string (max 200 chars)",
+    "remarks": "string (additional notes, max 500 chars)"
+  },
+  "patientPresentation": {
+    "chiefComplaint": "array of string (each complaint text, max 500 chars)",
+    "symptoms": "array of string (each symptom, max 500 chars)",
+    "hpi": "array of string (each event/point in history, max 500 chars)",
+    "socialHistory": "array of string (each item: occupation, lifestyle, habits, max 500 chars)",
+    "pastMedicalHistory": "array of string (each previous condition, max 500 chars)",
+    "familyHistory": "array of string (each hereditary condition, max 500 chars)",
+    "remarks": "string (additional notes, max 500 chars)"
+  },
+  "medications": {
+    "currentMedication": "enum: ['YES', 'NO', ''] - default empty string if not mentioned",
+    "remarks": "array of string (remarks on current medications, max 1000 chars each)",
+    "surgeryHistory": "array of string (previous hospitalizations, max 1000 chars each)"
+  },
+  "systemicReview": {
+    "diabetes": {
+      "status": "enum: ['YES', 'NO', ''] - default empty string if not mentioned",
+      "yearsIfDiabetic": "number (years, if applicable), or empty string '' if not mentioned",
+      "notes": "string (type, medication, HbA1c, max 500 chars)"
+    },
+    "bloodPressure": {
+      "status": "enum: ['High BP', 'Low BP', 'No', ''] - default empty string if not mentioned",
+      "remarks": "string (max 500 chars)"
+    },
+    "thyroid": {
+      "status": "enum: ['Hypothyroid', 'Hyperthyroid', 'No', ''] - default empty string if not mentioned",
+      "remarks": "string (max 500 chars)"
+    },
+    "allergy": {
+      "types": "array of enum: ['Food', 'Drug', 'Others', 'No']",
+      "details": "string (describe allergic reactions, max 500 chars)"
+    }
+  },
+  "specializedHistory": {
+    "gynaecHistory": {
+      "cycle": "enum: ['Regular', 'Irregular']",
+      "flow": "enum: ['Normal', 'Heavy', 'Scanty']",
+      "pain": "string (max 500 chars)",
+      "discharge": "string (max 500 chars)",
+      "pregnancy": "string (G_P_A_L format, max 100 chars)",
+      "miscarriage": "string (max 500 chars)",
+      "remarks": "string (additional notes, max 500 chars)"
+    },
+    "mentalHealth": {
+      "anxietyDetails": "enum: ['Mild', 'Moderate', 'Severe', 'None']",
+      "depressionDetails": "enum: ['Mild', 'Moderate', 'Severe', 'None']",
+      "sleepDetails": "enum: ['Good', 'Fair', 'Poor', 'Insomnia']",
+      "stressLevel": "enum: ['Mild', 'Moderate', 'Severe', 'None']",
+      "doctorNotes": "string (max 500 chars)"
+    },
+    "systemicNotes": {
+      "gastro": {
+        "symptoms": "array of enum: ['Acidity', 'GERD', 'Gas', 'Abdominal Pain', 'Constipation', 'Loose Stool', 'Nausea', 'Others', 'None']",
+        "remarks": "string (max 500 chars)"
+      },
+      "respiratory": {
+        "symptoms": "array of enum: ['SOB', 'Cough', 'Fever', 'Asthma', 'Wheeze', 'Others', 'None']",
+        "remarks": "string (max 500 chars)"
+      },
+      "cardiac": {
+        "symptoms": "array of enum: ['Chest Pain', 'Palpitation', 'Sweating', 'Dizziness', 'Others', 'None']",
+        "remarks": "string (max 500 chars)"
+      },
+      "nervous": {
+        "symptoms": "array of enum: ['Headache', 'Sensory Loss', 'Weakness', 'Others', 'None']",
+        "remarks": "string (max 500 chars)"
+      },
+      "urinary": {
+        "symptoms": "array of enum: ['Burning', 'Frequency', 'Blood', 'Low Output', 'Stones', 'Others', 'None']",
+        "remarks": "string (max 500 chars)"
+      }
+    }
+  },
+  "physicalExamination": {
+    "balanceMobility": {
+      "sitting": "enum: ['Normal', 'Abnormal']",
+      "standing": "enum: ['Normal', 'Abnormal']",
+      "walking": "enum: ['Normal', 'Abnormal']",
+      "remarks": "string (max 500 chars)"
+    },
+    "pain": {
+      "site": "string (location of pain), or empty string '' if not mentioned",
+      "scale": "number (0-10, where 10 is worst possible pain), or empty string '' if not mentioned",
+      "characteristics": "array of enum: ['Pain', 'Tenderness', 'Swelling', 'Numbness']",
+      "locationNotes": "string (describe pain characteristics, max 1000 chars)",
+      "remarks": "string (additional pain remarks, max 500 chars)"
+    },
+    "painMapping": [
+                      {
+                    "id": "string (UUID)",
+                    "view": "front or back View",
+                    "markerType": "pain",
+                    "bodyZone": "14 zones already discussed",
+                    "bodyHalf": "right or left",
+                    "bilateralSymmetry": false,        
+                    "intensity": 0-10,
+                    "notes": "string -- info about the pain (remarks)",
+                    "bodyCode": "32 -- body code for the pain zone",        
+                      }
+                  ],
+    "asthaVidhaPariksha": {
+      "tongue": "string (Jihwa observations, max 500 chars)",
+      "pulse": "string (Nadi characteristics, max 500 chars)",
+      "eyes": "string (Drishthi observations, max 500 chars)",
+      "nails": "string (Nakha observations, max 500 chars)",
+      "vataNotes": "string (Vata assessment notes, max 500 chars)",
+      "pittaNotes": "string (Pitta assessment notes, max 500 chars)",
+      "kaphaNotes": "string (Kapha assessment notes, max 500 chars)",
+      "overallPrakriti": "string (constitutional type assessment, max 1000 chars)",
+      "remarks": "string (additional examination notes, max 500 chars)"
+    }
+  },
+  "investigations": {
+    "radiology": {
+      "findings": "array of enum: ['X-Ray', 'MRI', 'Ultrasound', 'None']",
+      "remarks": "string (findings and observations, max 1000 chars)"
+    },
+    "laboratory": {
+      "tests": "array of enum: ['Blood', 'Urine', 'Culture', 'None']",
+      "testsPrescribed": "string (e.g., 'CBC, LFT, RFT, HbA1c', max 500 chars)",
+      "remarks": "string (lab result notes, max 500 chars)"
+    },
+    "diagnosis": {
+      "provisional": "string (working diagnosis, max 500 chars)",
+      "provisionalConfidence": "number (0-1, optional, VoiceDocAI extraction confidence)",
+      "final": "string (confirmed diagnosis after investigations, max 500 chars)",
+      "finalConfidence": "number (0-1, optional, VoiceDocAI extraction confidence)",
+      "remarks": "string (additional diagnostic notes, max 500 chars)",
+      "stamp": {
+        "Std_Code": "string (standard code, e.g., ICD-10 diagnosis code)",
+        "Std_Name": "string (standard diagnosis name)"
+      }
+    }
+  },
+  "treatmentPlan": {
+    "patientEducation": "string (education and advice, max 1000 chars)",
+    "prescribedMedicines": {
+      "type": "array",
+      "items": {
+        "medicineName": "string",
+        "medicineDosage": "string",
+        "medicineFrequency": "string",
+        "medicineTiming": "string",
+        "medicineDuration": "string",
+        "remarks": "string (notes specific to this medicine, max 500 chars)",
+        "confidence": "number (0-1, optional, VoiceDocAI extraction confidence)",
+        "stamp": {
+          "Std_Code": "string (standard code, e.g., NRCeS drug code)",
+          "Std_Name": "string (standard medicine name)"
+        }
+      }
+    },
+    "prescribedTherapies": {
+      "type": "array",
+      "items": {
+        "therapyName": "string",
+        "session": "string (number of sessions, e.g. '2')",
+        "days": "string (duration, e.g. '4 weeks')",
+        "remarks": "string (notes specific to this therapy, max 500 chars)",
+        "match_source": "string: 'exact' | 'fuzzy' | 'none' (VoiceDocAI catalogue match type)",
+        "confidence": "number (0-1, optional, only present for 'fuzzy' matches)",
+        "stamp": {
+          "Id": "string (catalogue row ID)",
+          "Branch_Id": "string",
+          "Product_ID": "string",
+          "Std_Name": "string (standard therapy name)",
+          "Prodcode": "string",
+          "Category": "string",
+          "Sub_Category": "string",
+          "Jatayu_Codes": "string"
+        }
+      }
+    },
+    "diet": "string (dietary recommendations, max 1000 chars)",
+    "lifestyle": "string (lifestyle modifications, max 1000 chars)",
+    "yogaPranayama": "string (yoga and breathing exercises, max 1000 chars)",
+    "treatmentNotes": "string (additional notes, max 1000 chars)"
+  },
+  "therapies": "array of string - top-level mirror of treatmentPlan.prescribedTherapies (matched Std_Name, or raw therapyName if unmatched) for display convenience",
+  "progressMonitoring": {
+    "visitNumber": "number (current visit count, e.g., 0, 1, 2, 3...) - defaults to 0 if not mentioned",
+    "followUpRequired": "enum: ['YES', 'NO', ''] - default empty string if not mentioned",
+    "followUpDate": "string (ISO 8601, optional)",
+    "progressNotes": "string (max 1000 chars)",
+    "comparisonWithPreviousVisit": "string (max 1000 chars)",
+    "overallImprovement": "enum: ['Improved', 'Stable', 'Worsened', 'First Visit', ''] - default empty string if not mentioned"
+  },
+  "progressTracking": {
+    "overallCompletion": "Handled by Dikonia Team",
+    "sectionCompletion": {
+      "patientPresentation": "number (0-100)",
+      "medications": "number (0-100)",
+      "systemicReview": "number (0-100)",
+      "specializedHistory": "number (0-100)",
+      "physicalExamination": "number (0-100)",
+      "investigations": "number (0-100)",
+      "treatmentPlan": "number (0-100)",
+      "progressMonitoring": "number (0-100)"
+    },
+    "completedSections": "Handled by Dikonia Team",
+    "sectionStatus": {
+      "patientPresentation": "enum: ['Not Started', 'In Progress', 'Completed']",
+      "medications": "enum: ['Not Started', 'In Progress', 'Completed']",
+      "systemicReview": "enum: ['Not Started', 'In Progress', 'Completed']",
+      "specializedHistory": "enum: ['Not Started', 'In Progress', 'Completed']",
+      "physicalExamination": "enum: ['Not Started', 'In Progress', 'Completed']",
+      "investigations": "enum: ['Not Started', 'In Progress', 'Completed']",
+      "treatmentPlan": "enum: ['Not Started', 'In Progress', 'Completed']",
+      "progressMonitoring": "enum: ['Not Started', 'In Progress', 'Completed']"
+    }
+  }
+}

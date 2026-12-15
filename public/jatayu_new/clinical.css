@@ -1,0 +1,1278 @@
+.shell {
+    max-width: 1450px;
+    margin: auto
+}
+
+.nav-tabs {
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    overflow-y: hidden;
+}
+
+.nav-tabs .nav-item {
+    flex: 1;
+    min-width: 112px;
+    text-align: center
+}
+
+.nav-tabs .nav-link {
+    color: #526174;
+    padding: 12px 5px
+}
+
+.nav-tabs .nav-link.active {
+    color: #087c56;
+    border-top: 3px solid #087c56
+}
+
+.step {
+    display: block;
+    margin: 0 auto 8px;
+    width: 30px;
+    height: 30px;
+    line-height: 30px;
+    border-radius: 50%;
+    background: #e9ecef;
+    font-weight: bold
+}
+
+.active .step {
+    outline: 2px solid #087c56
+}
+
+.done .step {
+    background: #087c56;
+    color: white
+}
+
+.step-label {
+    display: block;
+    min-height: 42px;
+    font-size: 12px;
+    font-weight: 600
+}
+
+.nav-tabs .progress {
+    height: 5px;
+    margin: 5px 12px
+}
+
+.pct {
+    font-size: 11px
+}
+
+.form-group label {
+    font-weight: 600;
+    font-size: 14px
+}
+
+textarea.form-control {
+    min-height: 85px
+}
+
+.pill {
+    margin: 3px
+}
+
+.pill.selected {
+    background: #087c56;
+    color: white;
+    border-color: #087c56
+}
+
+.ai-filled {
+    border-color: #d69e25 !important;
+    background: #fff9e8 !important
+}
+
+.subsection-title {
+    font-size: 16px;
+    border-bottom: 1px solid #ddd;
+    padding: 10px 0
+}
+
+.gynaec-fields,
+.ayur-grid,
+.balance-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 12px
+}
+
+.pain-layout,
+.pain-diagram-container,
+.pain-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px
+}
+
+.pain-svg-wrapper svg {
+    width: 150px;
+    cursor: crosshair
+}
+
+.pain-mark-type {
+    cursor: pointer;
+    padding: 6px;
+    border: 1px solid #ddd
+}
+
+.pain-mark-type.active {
+    border-color: #087c56
+}
+
+.pain-note {
+    flex: 1;
+    min-width: 200px
+}
+
+.medicine-table input {
+    min-width: 100px
+}
+
+.hidden {
+    display: none
+}
+
+.tab-pane {
+    padding: 22px
+}
+
+.form-footer {
+    position: sticky;
+    bottom: 0;
+    background: white;
+    padding: 14px;
+    border-top: 1px solid #ddd;
+    z-index: 5
+}
+
+.progress {
+    height: 8px
+}
+
+.pain-legend {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    font-size: 12px;
+    font-weight: 500;
+    color: #495057;
+}
+
+.pain-legend span {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.pain-legend i {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+
+.disease-form * {
+    box-sizing: border-box
+}
+
+.disease-form .top {
+    background: #fff;
+    border-bottom: 1px solid #e3e3e3;
+    padding: 10px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap
+}
+
+.disease-form .brand {
+    font-weight: 700;
+    font-size: 20px;
+    color: #13163d
+}
+
+.disease-form .brand small {
+    color: #2e9e3e;
+    font-size: 13px;
+    margin-left: 4px
+}
+
+.disease-form .pt {
+    font-size: 14px;
+    color: #555
+}
+
+.disease-form .wrap {
+    max-width: 1400px;
+    margin: 18px auto;
+    background: #fff;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, .12);
+    padding: 0 0 20px
+}
+
+.disease-form .viewbar {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    padding: 14px 16px;
+    border-bottom: 1px solid #eee;
+    flex-wrap: wrap
+}
+
+.disease-form .vbtn {
+    border: 1px solid #13163d;
+    background: #fff;
+    color: #13163d;
+    padding: 8px 16px;
+    border-radius: 4px;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer
+}
+
+.disease-form .vbtn.on {
+    background: #13163d;
+    color: #fff
+}
+
+.disease-form .saved {
+    margin-left: auto;
+    font-size: 13px;
+    color: #2e7d32
+}
+
+.disease-form .alert {
+    margin: 12px 16px 0;
+    padding: 10px 14px;
+    background: #fdecea;
+    border: 1px solid #e57373;
+    color: #b71c1c;
+    border-radius: 4px;
+    font-size: 14px
+}
+
+.disease-form .stepnav {
+    list-style: none;
+    margin: 0;
+    padding: 12px 16px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    border-bottom: 1px solid #eee
+}
+
+.disease-form .stepnav li {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 10px;
+    border-radius: 4px;
+    font-size: 13px;
+    color: #777;
+    cursor: pointer;
+    border: 1px solid #e3e3e3
+}
+
+.disease-form .stepnav li span {
+    display: inline-flex;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: #e3e3e3;
+    color: #555;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 700
+}
+
+.disease-form .stepnav li.cur {
+    border-color: #13163d;
+    color: #13163d;
+    font-weight: 700
+}
+
+.disease-form .stepnav li.cur span {
+    background: #13163d;
+    color: #fff
+}
+
+.disease-form .stepnav li.done span {
+    background: #2e9e3e;
+    color: #fff
+}
+
+.disease-form .stepnav li.err span {
+    background: #d32f2f;
+    color: #fff
+}
+
+.disease-form .bar {
+    background: #13163d;
+    color: #fff;
+    font-weight: 700;
+    font-size: 19px;
+    padding: 9px 15px;
+    margin-top: 16px
+}
+
+.disease-form .sbody {
+    padding: 6px 22px 4px
+}
+
+.disease-form .step {
+    display: none
+}
+
+.disease-form .step.cur {
+    display: block
+}
+
+.disease-form .row {
+    display: grid;
+    gap: 14px 22px
+}
+
+.disease-form .g2 {
+    grid-template-columns: repeat(2, 1fr)
+}
+
+.disease-form .g3 {
+    grid-template-columns: repeat(3, 1fr)
+}
+
+.disease-form .g4 {
+    grid-template-columns: repeat(4, 1fr)
+}
+
+.disease-form .fld {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin: 12px 0
+}
+
+.disease-form .s2 {
+    grid-column: span 2
+}
+
+.disease-form .s3 {
+    grid-column: span 3
+}
+
+.disease-form .lbl {
+    color: #7468a8;
+    font-size: 18px;
+    font-weight: 600
+}
+
+.disease-form .lbl.q {
+    color: #333;
+    font-size: 17px
+}
+
+.disease-form .lbl small {
+    color: #888;
+    font-size: 13px;
+    font-weight: 500
+}
+
+.disease-form .req {
+    color: #e53935;
+    margin-left: 2px
+}
+
+.disease-form input[type=text],
+.disease-form input[type=number],
+.disease-form input[type=date],
+.disease-form input[type=tel],
+.disease-form select,
+.disease-form textarea {
+    width: 100%;
+    font: inherit;
+    font-size: 16px;
+    color: #333;
+    border: 1px solid #d6d6d6;
+    border-radius: 4px;
+    padding: 9px 18px;
+    background: #fff
+}
+
+.disease-form input[readonly] {
+    background: #f7f7f7
+}
+
+.disease-form select {
+    appearance: auto;
+    padding: 9px 18px
+}
+
+.disease-form textarea {
+    resize: vertical
+}
+
+.disease-form input:focus,
+.disease-form select:focus,
+.disease-form textarea:focus {
+    outline: none;
+    border-color: #7468a8;
+    box-shadow: 0 0 0 2px rgba(116, 104, 168, .15)
+}
+
+.disease-form .invalid {
+    border-color: #e53935 !important;
+    background: #fff8f8 !important
+}
+
+.disease-form .checks.invalid {
+    border: 1px solid #e53935;
+    border-radius: 4px;
+    padding: 6px
+}
+
+.disease-form .sub {
+    color: #13163d;
+    font-size: 17px;
+    font-weight: 700;
+    margin: 22px 0 4px;
+    padding-bottom: 6px;
+    border-bottom: 2px solid #e8e6f3
+}
+
+.disease-form .checks {
+    display: grid;
+    gap: 6px 16px
+}
+
+.disease-form .c1 {
+    grid-template-columns: 1fr
+}
+
+.disease-form .c2 {
+    grid-template-columns: repeat(2, 1fr)
+}
+
+.disease-form .c3 {
+    grid-template-columns: repeat(3, 1fr)
+}
+
+.disease-form .c4 {
+    grid-template-columns: repeat(4, 1fr)
+}
+
+.disease-form .c5 {
+    grid-template-columns: repeat(5, 1fr)
+}
+
+.disease-form .c6 {
+    grid-template-columns: repeat(6, 1fr)
+}
+
+.disease-form .chk {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 15px;
+    padding: 5px 0;
+    cursor: pointer
+}
+
+.disease-form .chk input {
+    width: 17px;
+    height: 17px;
+    accent-color: #087c56
+}
+
+.disease-form .conds {
+    margin: 10px 0
+}
+
+.disease-form .chead,
+.disease-form .cbody {
+    display: grid;
+    grid-template-columns: repeat(var(--n), 1fr);
+    gap: 16px
+}
+
+.disease-form .chead {
+    border-bottom: 1px solid #ddd;
+    padding: 10px 6px 10px;
+    align-items: end
+}
+
+.disease-form .ch {
+    color: #7468a8;
+    font-size: 17px;
+    font-weight: 600
+}
+
+.disease-form .cbody {
+    padding: 8px 6px 0
+}
+
+.disease-form .cbody>div {
+    display: flex;
+    flex-direction: column;
+    gap: 12px
+}
+
+.disease-form .panel {
+    border: 1px solid #eee;
+    border-radius: 4px;
+    padding: 0 16px 8px;
+    background: #fcfcfe
+}
+
+.disease-form .grid-t {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 8px 0
+}
+
+.disease-form .grid-t th {
+    background: #f1f0f8;
+    color: #13163d;
+    font-size: 14px;
+    padding: 8px;
+    border: 1px solid #e3e3e3;
+    text-align: left
+}
+
+.disease-form .grid-t td {
+    border: 1px solid #e3e3e3;
+    padding: 5px 8px;
+    font-size: 14px
+}
+
+.disease-form .grid-t td input {
+    padding: 6px 10px;
+    font-size: 14px
+}
+
+.disease-form .das-t td {
+    text-align: center
+}
+
+.disease-form .das-t td:first-child {
+    text-align: left
+}
+
+.disease-form .das-t input {
+    width: 18px;
+    height: 18px;
+    accent-color: #d32f2f
+}
+
+.disease-form .das-t input[data-k=S] {
+    accent-color: #f57c00
+}
+
+.disease-form .flag {
+    font-weight: 700;
+    font-size: 13px
+}
+
+.disease-form .flag.hi {
+    color: #d32f2f
+}
+
+.disease-form .flag.lo {
+    color: #ef6c00
+}
+
+.disease-form .flag.ok {
+    color: #2e7d32
+}
+
+.disease-form .ds-pill {
+    display: inline-block;
+    margin-top: 6px;
+    padding: 3px 10px;
+    border-radius: 12px;
+    font-size: 13px;
+    font-weight: 700;
+    background: #eee;
+    color: #666
+}
+
+.disease-form .range {
+    display: flex;
+    gap: 12px;
+    align-items: center
+}
+
+.disease-form .range input {
+    flex: 1;
+    accent-color: #13163d
+}
+
+.disease-form .hint {
+    font-size: 13px;
+    color: #777;
+    margin: 4px 0
+}
+
+.disease-form .note {
+    background: #f6f5fb;
+    border: 1px dashed #7468a8;
+    border-radius: 4px;
+    padding: 10px 14px;
+    font-size: 14px;
+    margin: 12px 0
+}
+
+.disease-form .warn {
+    color: #ef6c00;
+    font-weight: 700;
+    font-size: 14px
+}
+
+.disease-form .tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 10px 0
+}
+
+.disease-form .tabs button {
+    font: inherit;
+    font-weight: 600;
+    padding: 8px 16px;
+    border: 1px solid #13163d;
+    background: #fff;
+    color: #13163d;
+    border-radius: 4px 4px 0 0;
+    cursor: pointer
+}
+
+.disease-form .tabs button.on {
+    background: #13163d;
+    color: #fff
+}
+
+.disease-form .actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 18px
+}
+
+.disease-form .btn-next {
+    background: #d4edda;
+    border: 1px solid #c3e6cb;
+    color: #155724;
+    font: inherit;
+    font-size: 17px;
+    font-weight: 600;
+    padding: 9px 22px;
+    border-radius: 3px;
+    cursor: pointer
+}
+
+.disease-form .btn-next:hover {
+    background: #c3e6cb
+}
+
+.disease-form .btn-prev {
+    background: #fff;
+    border: 1px solid #ccc;
+    color: #555;
+    font: inherit;
+    font-size: 17px;
+    padding: 9px 22px;
+    border-radius: 3px;
+    cursor: pointer
+}
+
+.disease-form .hidden {
+    display: none !important
+}
+
+.disease-form .pt-tag {
+    font-size: 11px;
+    background: #e8f5e9;
+    color: #2e7d32;
+    padding: 1px 6px;
+    border-radius: 3px;
+    margin-left: 6px;
+    font-weight: 700
+}
+
+.disease-form #toast {
+    position: fixed;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #13163d;
+    color: #fff;
+    padding: 10px 20px;
+    border-radius: 4px;
+    font-size: 14px;
+    opacity: 0;
+    transition: opacity .2s;
+    pointer-events: none;
+    z-index: 50
+}
+
+.disease-form #toast.show {
+    opacity: 1
+}
+
+.disease-form .modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, .45);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    z-index: 40
+}
+
+.disease-form .modal .box {
+    background: #fff;
+    max-width: 760px;
+    width: 100%;
+    max-height: 86vh;
+    overflow: auto;
+    border-radius: 4px
+}
+
+.disease-form .modal table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 0
+}
+
+.disease-form .modal td {
+    padding: 7px 14px;
+    border-bottom: 1px solid #eee;
+    font-size: 14px;
+    vertical-align: top
+}
+
+.disease-form .modal td:first-child {
+    color: #7468a8;
+    font-weight: 600;
+    white-space: nowrap
+}
+
+@media (max-width:900px) {
+
+    .disease-form .g3,
+    .disease-form .g4,
+    .disease-form .c4,
+    .disease-form .c5,
+    .disease-form .c6 {
+        grid-template-columns: repeat(2, 1fr)
+    }
+
+    .disease-form .chead {
+        display: none
+    }
+
+    .disease-form .cbody {
+        grid-template-columns: 1fr
+    }
+
+    .disease-form .cbody>div::before {
+        content: attr(data-h);
+        color: #7468a8;
+        font-weight: 600
+    }
+}
+
+@media (max-width:560px) {
+
+    .disease-form .g2,
+    .disease-form .g3,
+    .disease-form .g4,
+    .disease-form .c2,
+    .disease-form .c3,
+    .disease-form .c4,
+    .disease-form .c5,
+    .disease-form .c6 {
+        grid-template-columns: 1fr
+    }
+
+    .disease-form .s2,
+    .disease-form .s3 {
+        grid-column: auto
+    }
+}
+
+@media print {
+
+    .disease-form .viewbar,
+    .disease-form .stepnav,
+    .disease-form .actions,
+    .disease-form .top {
+        display: none
+    }
+
+    .disease-form .step {
+        display: block !important
+    }
+
+    .disease-form #patient-form {
+        display: none !important
+    }
+}
+
+.disease-form .big-remarks {
+    min-height: 220px;
+    font-size: 16px;
+    line-height: 1.5
+}
+
+.disease-form .vt {
+    color: #13163d;
+    font-size: 17px
+}
+
+.disease-form .vitals {
+    max-width: 1400px;
+    margin: 12px auto 0;
+    background: #f1f0f8;
+    border: 1px solid #e3e1f0;
+    padding: 8px 16px;
+    font-size: 14px;
+    color: #444;
+    display: flex;
+    gap: 6px 14px;
+    flex-wrap: wrap
+}
+
+.disease-form .vitals span {
+    color: #7468a8;
+    font-weight: 700
+}
+
+.disease-form .vitals b {
+    color: #13163d;
+    margin-left: 6px
+}
+
+.disease-form .dpick {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-left: 24px;
+    flex-wrap: wrap
+}
+
+.disease-form .dpick label {
+    color: #7468a8;
+    font-weight: 700;
+    font-size: 15px
+}
+
+.disease-form .dpick select {
+    width: auto;
+    min-width: 240px;
+    border: 2px solid #13163d;
+    font-weight: 600;
+    padding: 7px 14px
+}
+
+.disease-form .tag {
+    margin-left: 10px;
+    background: #2e9e3e;
+    color: #fff;
+    font-size: 11px;
+    padding: 2px 8px;
+    border-radius: 3px;
+    vertical-align: middle;
+    letter-spacing: .5px
+}
+
+.disease-form .stepnav li.joint {
+    border-color: #2e9e3e;
+    background: #f1f8f2
+}
+
+.disease-form .stepnav li.joint span {
+    background: #c8e6c9;
+    color: #1b5e20
+}
+
+.disease-form .stepnav li.joint.cur {
+    border-color: #13163d
+}
+
+.disease-form .boxed {
+    border: 1px solid #d6d6d6;
+    border-radius: 4px;
+    padding: 6px 12px;
+    background: #fff
+}
+
+.disease-form .dyn td {
+    vertical-align: middle
+}
+
+.disease-form .dyn input,
+.disease-form .dyn select {
+    padding: 7px 10px;
+    font-size: 14px
+}
+
+.disease-form .rm {
+    border: 1px solid #e0b4b4;
+    background: #fff5f5;
+    color: #c62828;
+    border-radius: 3px;
+    cursor: pointer;
+    padding: 5px 9px;
+    font: inherit
+}
+
+.disease-form .btn-add {
+    margin: 6px 0 10px;
+    background: #fff;
+    border: 1px dashed #13163d;
+    color: #13163d;
+    font: inherit;
+    font-weight: 700;
+    padding: 8px 16px;
+    border-radius: 3px;
+    cursor: pointer
+}
+
+.disease-form .btn-add:hover {
+    background: #f1f0f8
+}
+
+.disease-form .dyn .empty td {
+    color: #999;
+    text-align: center;
+    font-size: 14px;
+    padding: 12px
+}
+
+.disease-form .stepnav li.joint.done span {
+    background: #2e9e3e;
+    color: #fff
+}
+
+.disease-form .stepnav li.joint.err span {
+    background: #d32f2f;
+    color: #fff
+}
+
+.disease-form .modal td.sh {
+    background: #13163d;
+    color: #fff !important;
+    font-weight: 700
+}
+
+.disease-form .dims {
+    display: flex;
+    align-items: center;
+    gap: 6px
+}
+
+.disease-form .dims input {
+    flex: 1;
+    min-width: 0
+}
+
+.disease-form .dims span {
+    color: #7468a8;
+    font-weight: 700
+}
+
+.disease-form .lab-t td.lab-multi {
+    display: flex;
+    gap: 6px
+}
+
+.disease-form .lab-t td.lab-multi input {
+    flex: 1;
+    min-width: 0
+}
+
+.disease-form .row.g2>.panel {
+    margin-top: 8px
+}
+
+.disease-form .row {
+    margin-left: 0;
+    margin-right: 0;
+}
+
+.disease-form .ds-subsection {
+    display: block;
+}
+
+.disease-form [hidden] {
+    display: none !important;
+}
+
+.disease-form .bar {
+    background: #f4f7f5;
+    color: #234b35;
+    font-size: 16px;
+    border: 1px solid #dce5df;
+    border-radius: 4px;
+}
+
+.disease-form .lbl {
+    font-size: 14px;
+    color: #333;
+}
+
+.disease-form .sbody {
+    padding: 8px 12px;
+}
+
+.disease-form .ds-subsection {
+    margin-bottom: 16px;
+}
+
+.disease-form .ds-pill {
+    display: inline-block;
+}
+
+.disease-form .form-control {
+    font-size: 14px;
+    padding: 0 12px;
+}
+
+.disease-form .ds-panel {
+    overflow-x: auto;
+}
+
+.disease-form .ds-stepnav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 10px 0 16px;
+}
+
+.disease-form .ds-stepnav button {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    white-space: normal;
+    text-align: left;
+}
+
+.disease-form .ds-stepnav .ds-number {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    width: 23px;
+    height: 23px;
+    background: rgba(128, 128, 128, .15);
+    flex-shrink: 0;
+}
+
+.disease-form .fld {
+    margin-bottom: 16px
+}
+
+.disease-form .lbl {
+    font-weight: 600
+}
+
+.disease-form .chk {
+    cursor: pointer
+}
+
+/* .disease-form .chk:has(input:checked) {
+    background: #087c56;
+    color: white
+} */
+
+.disease-form .sbody {
+    padding: 0
+}
+
+.disease-form .row {
+    margin: 0
+}
+
+.disease-form .ai-filled {
+    color: #333 !important
+}
+
+/* Jatayu Floating Widget */
+
+.jatayu-voice-widget {
+    position: fixed;
+    right: 25px;
+    bottom: 90px;
+    width: 310px;
+    max-width: calc(100vw - 30px);
+    background: #fff;
+    border: 1px solid #dee2e6;
+    border-radius: 12px;
+    box-shadow: 0 8px 30px rgba(0,0,0,.15);
+    z-index: 1050;
+    overflow: hidden;
+}
+
+.jatayu-widget-header {
+    background: #087c56;
+    color: #fff;
+    padding: 12px 15px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    cursor: move;
+    font-weight: 600;
+    touch-action: none;
+}
+
+.jatayu-minimize-btn {
+    border: 0;
+    background: transparent;
+    color: #fff;
+    cursor: pointer;
+}
+
+.jatayu-widget-body {
+    padding: 18px;
+}
+
+.jatayu-timer-section {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 18px;
+    font-size: 25px;
+    font-weight: 600;
+}
+
+.recorder-ui {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+}
+
+.round-btn {
+    width: 45px;
+    height: 45px;
+    border: 1px solid #dee2e6;
+    border-radius: 50%;
+    background: #f8f9fa;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.round-btn svg {
+    width: 25px;
+    height: 25px;
+}
+
+.round-btn:disabled {
+    opacity: .4;
+    cursor: not-allowed;
+}
+
+.jatayu-recording-status {
+    text-align: center;
+    margin-top: 15px;
+    font-size: 13px;
+    color: #6c757d;
+}
+
+.jatayu-widget-footer {
+    font-size: 11px;
+    color: #6c757d;
+    border-top: 1px solid #eee;
+    margin-top: 15px;
+    padding-top: 10px;
+}
+
+.widget-disabled {
+    display: none !important;
+}
+
+/* Pain images */
+.pain-image-container {
+    position: relative;
+    width: 100%;
+    max-width: 200px;
+    margin: 0 auto;
+    cursor: crosshair;
+    user-select: none;
+}
+
+.pain-image-container img {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin: 0;
+    padding: 0;
+    pointer-events: none;
+}
+
+.pain-image-container .pain-overlay {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    cursor: crosshair;
+}
+
+.pain-overlay .mark {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    min-width: 10px;
+    min-height: 10px;
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    border: 1px solid #fff;
+    box-sizing: border-box;
+    cursor: pointer;
+    padding: 0;
+    margin: 0;
+    z-index: 2;
+}
+
+.pain-overlay .mark.ai-mark {
+    border: 1px solid #fff;
+}
+
+.pain-overlay .mark:hover {
+    outline: 1px solid #333;
+    z-index: 3;
+}
+
+#clinicalForm .is-invalid {
+    border: 1px solid #dc3545 !important;
+}
+
+#clinicalForm .pills-container.is-invalid {
+    border: 1px solid #dc3545 !important;
+    border-radius: 5px;
+    padding: 5px;
+}
+
+#clinicalForm .is-invalid + .select2-container .select2-selection {
+    border-color: #dc3545 !important;
+}
+
+#clinicalForm .nav-link.section-invalid .step {
+    background: #dc3545 !important;
+    color: #fff !important;
+}
+
+#clinicalForm .nav-link.section-invalid .step-label {
+    color: #dc3545 !important;
+}

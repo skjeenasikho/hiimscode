@@ -1,0 +1,48 @@
+<h5 class="font-20 mt-15 mb-1"><?php echo str_replace('_',' ','Team'); ?></h5>
+<!--Action-->
+<div>
+	<div class="float_left padding_10">
+	</div>
+</div>
+<!--End of Action//-->
+    <div style="clear:both;"></div>
+<!--Data display of users-->
+<table id="state-saving-datatable" class="table activate-select dt-responsive nowrap">
+<thead>
+    <tr>
+	    <th>#</th>
+		<th>Branch</th>
+		<th>Username</th>
+		<th>Address</th>
+		<th>Phone</th>
+		<th>Group/Role</th>
+		<th>Created At</th>
+		<!-- <th>Status</th> -->
+		<th>Actions</th>
+    </tr>
+</thead>
+<tbody>
+	<?php
+					// print('<pre>');
+					// print_r($users);
+					// print('</pre>');
+	 				$sr=1; foreach($users as $c){
+          $this->CI->load->model('Doctor_model');
+          $getBranchName = $this->CI->Doctor_model->get_branch_by_id($c['branch_id']);
+     ?>
+        <tr><td><?php echo $sr; ?></td>
+		<td><?php echo ucfirst($getBranchName[0]['name']); ?></td>
+		<td><?php echo $c['name']; ?></td>
+		<td><?php echo ucfirst($c['address']); ?></td>
+		<td><?php echo $c['phone']; ?></td>
+		<td><?php echo 'Doctor'; ?></td>
+	    <td><?php echo date("d-m-Y h:i A", strtotime($c['created_at'])); ?></td>
+        <!-- <td><span class="btn <?php //if($c['status']=='active') echo 'btn-success'; else echo 'btn-danger'; ?>"><?php //echo ucfirst($c['status']); ?></span></td> -->
+		<td>
+      <a href="<?php echo site_url('doctor/team/details/'.$c['id']); ?>"  class="action-icon"> <i class="zmdi zmdi-eye"></i></a>
+        </td>
+    </tr>
+	<?php $sr++; } ?>
+</thead>
+</table>
+<!--End of Data display of users//-->

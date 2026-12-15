@@ -1,0 +1,49 @@
+<a  href="<?php echo site_url('admin/expense_category/index'); ?>" class="btn btn-info"><i class="arrow_left"></i> List</a>
+<h5 class="font-20 mt-15 mb-1"><?php if($id<0){echo "Save";}else { echo "Update";} echo " "; echo str_replace('_',' ','Expense_category'); ?></h5>
+<!--Form to save data-->
+<?php echo form_open_multipart('admin/expense_category/save/'.$expense_category['id'],array("class"=>"form-horizontal")); ?>
+<div class="card">
+   <div class="card-body">    
+        <div class="form-group"> 
+          <label for="Category" class="col-md-4 control-label">Category</label> 
+          <div class="col-md-8"> 
+           <input type="text" name="category" value="<?php echo ($this->input->post('category') ? $this->input->post('category') : $expense_category['category']); ?>" class="form-control" id="category" /> 
+          </div> 
+           </div>
+		 <div class="form-group"> 
+          <label for="parent_category" class="col-md-4 control-label">Parent Category</label> 
+          <div class="col-md-8"> 
+           <?php 							
+			    $this->CI->load->model('Expense_category_model');
+			    $dataArr = $this->CI->Expense_category_model->get_parent_category_list();
+			  ?>
+			  <select name="parent_category"  id="parent_category"  class="form-control"> 
+				<option value="">--Select--</option> 
+				<?php 
+				 for($i=0;$i<count($dataArr);$i++) 
+				 {  
+				?> 
+				 <option value="<?=$dataArr[$i]['id']?>" <?php if($expense_category['parent_category']==$dataArr[$i]['id']) echo 'selected'; ?>><?=$dataArr[$i]['category']?></option> 
+				<?php 
+				 } 
+				?> 
+			  </select> 
+          </div> 
+           </div>   
+    <div class="form-group"> 
+          <label for="Description" class="col-md-4 control-label">Description</label> 
+          <div class="col-md-8"> 
+           <input type="text" name="description" value="<?php echo ($this->input->post('description') ? $this->input->post('description') : $expense_category['description']); ?>" class="form-control" id="description" /> 
+          </div> 
+           </div>
+
+   </div>
+</div>
+<div class="form-group">
+    <div class="col-sm-offset-4 col-sm-8">
+        <button type="submit" class="btn btn-success"><?php if(empty($expense_category['id'])){?>Save<?php }else{?>Update<?php } ?></button>
+    </div>
+</div>
+<?php echo form_close(); ?>
+<!--End of Form to save data//-->	
+

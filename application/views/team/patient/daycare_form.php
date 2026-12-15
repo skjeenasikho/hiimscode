@@ -1,0 +1,300 @@
+<div class="row">	
+  <div class="col-md-4"> 
+   <a  href="<?php echo site_url('doctor/patient/daycare'); ?>" class="btn btn-info"><i class="arrow_left"></i> List</a>
+  </div>
+  <div class="col-md-8"> 
+  <div class="padding_10 float_right">
+    <a href="<?php echo site_url('doctor/patient/revisit/'.$patient['id']); ?>" class="btn btn-info">Revisit</a>
+    <a href="<?php echo site_url('doctor/patient/package/'.$patient['id']); ?>" class="btn btn-info">Package</a>
+	<a href="<?php echo site_url('doctor/patient/medicine/'.$patient['id']); ?>" class="btn btn-info">Medicine</a>
+	<a href="<?php echo site_url('doctor/patient/report/'.$patient['id']); ?>" class="btn btn-info">Report</a>
+	<a href="<?php echo site_url('doctor/patient/bill/'.$patient['id']); ?>" class="btn btn-info">Bill Detail</a>
+   </div>
+  </div>
+ </div>
+<div class="clearfix"></div>
+<!--Form to save data-->
+<?php echo form_open_multipart('doctor/patient/save/'.$patient['id'],array("class"=>"form-horizontal")); ?>
+<input type="hidden" name="branch_id"  value="<?php echo $patient['branch_id']; ?>" class="form-control"/> 
+<div class="card">
+   <div class="card-body">  
+ <div class="row">		
+<div class="col-md-4"> 
+<h5 class="font-20 mt-15 mb-1"><?php if($id<0){echo "Save";}else { echo "Update";} echo " "; echo str_replace('_',' ','Daycare Patient'); ?></h5>  
+        <div class="form-group"> 
+          <label for="Doctor" class="col-md-8 control-label">Doctor</label> 
+          <div class="col-md-12"> 
+		  <?php 
+			   $this->CI =& get_instance();
+			   $this->CI->load->database();	
+			   $this->CI->load->model('Doctor_model');
+			    $dataArr = $this->CI->Doctor_model->get_branch_doctors($patient['branch_id']);
+			  ?>
+			  <select name="doctor_id"  id="doctor_id"  class="form-control" required> 
+				<option value="">--Select--</option> 
+				<?php 
+				 for($i=0;$i<count($dataArr);$i++) 
+				 {  
+				?> 
+				 <option value="<?=$dataArr[$i]['id']?>" <?php if($patient['doctor_id']==$dataArr[$i]['id']){ echo "selected";} ?>><?=$dataArr[$i]['name']?></option> 
+				<?php 
+				 } 
+				?> 
+			  </select>
+          </div> 
+        </div>		   
+           <div class="form-group"> 
+		   <?php
+			   $this->CI->load->model('Registration_model');
+			   $patientArr = $this->CI->Registration_model->get_patient_registration($patient['patient_id']);
+			   ?>
+          <label for="patient" class="col-md-8 control-label">Patient's Name</label> 
+          <div class="col-md-12"> 
+           <input type="text" name="patient" value="<?php echo ($this->input->post('patient') ? $this->input->post('patient') : $patientArr['patient']); ?>" class="form-control" id="patient" required> 
+          </div> 
+           </div>   	
+		   	<div class="form-group"> 
+          <label for="Address" class="col-md-8 control-label">Address</label> 
+          <div class="col-md-12"> 
+           <input type="text" name="address" value="<?php echo ($this->input->post('address') ? $this->input->post('address') : $patientArr['address']); ?>" class="form-control" id="address" /> 
+          </div> 
+           </div>
+		   	<div class="form-group"> 
+          <label for="parent_name" class="col-md-8 control-label">Father's/Husband's Name</label> 
+          <div class="col-md-12"> 
+           <input type="text" name="parent_name" value="<?php echo ($this->input->post('parent_name') ? $this->input->post('parent_name') : $patientArr['parent_name']); ?>" class="form-control" id="parent_name" /> 
+          </div> 
+           </div>
+		   	<div class="form-group"> 
+          <label for="gender" class="col-md-8 control-label">Gender</label> 
+          <div class="col-md-12"> 
+		   <select name="gender"  id="gender"  class="form-control" required> 
+	        <option value="Male" <?php if($patientArr['gender']=="Male"){ echo "selected";} ?>>Male</option> 
+            <option value="Female" <?php if($patientArr['gender']=="Female"){ echo "selected";} ?>>Female</option> 
+		  </select>
+	      </div> 
+           </div>
+		   	<div class="form-group"> 
+          <label for="age" class="col-md-8 control-label">Age</label> 
+          <div class="col-md-12"> 
+           <input type="text" name="age" value="<?php echo ($this->input->post('age') ? $this->input->post('age') : $patientArr['age']); ?>" class="form-control" id="age" /> 
+          </div> 
+           </div>
+		   	<div class="form-group"> 
+          <label for="contact_number" class="col-md-8 control-label">Contact Number</label> 
+          <div class="col-md-12"> 
+           <input type="text" name="contact_number" value="<?php echo ($this->input->post('contact_number') ? $this->input->post('contact_number') : $patientArr['contact_number']); ?>" class="form-control" id="contact_number" /> 
+          </div> 
+           </div>
+		   <div class="form-group"> 
+          <label for="marital_status" class="col-md-8 control-label">Marital Status</label> 
+          <div class="col-md-12"> 
+		      <select name="marital_status"  id="marital_status"  class="form-control" required> 
+			    <option value="Single" <?php if($patientArr['marital_status']=="Single"){ echo "selected";} ?>>Single</option> 
+				<option value="Married" <?php if($patientArr['marital_status']=="Married"){ echo "selected";} ?>>Married</option> 
+				<option value="Other" <?php if($patientArr['marital_status']=="Other"){ echo "selected";} ?>>Other</option> 
+			  </select>
+          </div> 
+           </div>
+	  
+	</div>
+    <div class="col-md-4 mt-4"> 
+ 	<div class="form-group mt-3"> 
+          <label for="Address" class="col-md-8 control-label">Address</label> 
+          <div class="col-md-12"> 
+           <input type="text" name="address" value="<?php echo ($this->input->post('address') ? $this->input->post('address') : $patientArr['address']); ?>" class="form-control" id="address" /> 
+          </div> 
+           </div>	
+		<div class="form-group"> 
+          <label for="city" class="col-md-8 control-label">City</label> 
+          <div class="col-md-12"> 
+           <input type="text" name="city" value="<?php echo ($this->input->post('city') ? $this->input->post('city') : $patientArr['city']); ?>" class="form-control" id="city" /> 
+          </div> 
+           </div>
+		<div class="form-group"> 
+          <label for="state" class="col-md-8 control-label">State</label> 
+          <div class="col-md-12"> 
+           <input type="text" name="state" value="<?php echo ($this->input->post('state') ? $this->input->post('state') : $patientArr['state']); ?>" class="form-control" id="state" /> 
+          </div> 
+           </div>
+		
+		<div class="form-group"> 
+          <label for="aadhar_card_no" class="col-md-8 control-label">Aadhar Card No</label> 
+          <div class="col-md-12"> 
+           <input type="text" name="aadhar_card_no" value="<?php echo ($this->input->post('aadhar_card_no') ? $this->input->post('aadhar_card_no') : $patientArr['aadhar_card_no']); ?>" class="form-control" id="aadhar_card_no" /> 
+          </div> 
+           </div>
+     <div class="form-group"> 
+          <label for="occupation" class="col-md-8 control-label">Occupation</label> 
+          <div class="col-md-12"> 
+           <input type="text" name="occupation" value="<?php echo ($this->input->post('occupation') ? $this->input->post('occupation') : $patientArr['occupation']); ?>" class="form-control" id="occupation" /> 
+          </div> 
+           </div>
+		    <div class="form-group"> 
+			 <div class="form-group"> 
+           <label for="Remarks" class="col-md-8 control-label">Addiction</label> 
+		    <div class="form_checkbox col-md-12 mt-3">
+			<?php $addiction=unserialize($patientArr['addiction']); ?>
+            <input name="addiction[]" id="ad_Checkbox1" class="ads_Checkbox" type="checkbox" value="Alcohol" <?php if(in_array("Alcohol" ,$addiction)){ echo "checked";} ?>> Alcohol
+			<input name="addiction[]" id="ad_Checkbox2" class="ads_Checkbox" type="checkbox" value="Smoking" <?php if(in_array("Smoking" ,$addiction)){ echo "checked";} ?>> Smoking
+			<input name="addiction[]" id="ad_Checkbox3" class="ads_Checkbox" type="checkbox" value="Tobacco" <?php if(in_array("Tobacco" ,$addiction)){ echo "checked";} ?>> Tobacco
+			<input name="addiction[]" id="ad_Checkbox4" class="ads_Checkbox" type="checkbox" value="Drugs" <?php if(in_array("Drugs" ,$addiction)){ echo "checked";} ?>> Drugs
+			<input name="addiction[]" id="ad_Checkbox5" class="ads_Checkbox" type="checkbox" value="Other" <?php if(in_array("Other" ,$addiction)){ echo "checked";} ?>> Other
+			</div>
+          </div>
+		</div>
+		  <div class="form-group"> 
+          <label for="height" class="col-md-8 control-label">Height</label> 
+          <div class="col-md-12"> 
+           <input type="text" name="height" value="<?php echo ($this->input->post('height') ? $this->input->post('height') : $patientArr['height']); ?>" class="form-control" id="height" /> 
+          </div> 
+         </div>	
+        <div class="form-group"> 
+          <label for="weight" class="col-md-8 control-label">Weight</label> 
+          <div class="col-md-12"> 
+           <input type="text" name="weight" value="<?php echo ($this->input->post('weight') ? $this->input->post('weight') : $patientArr['weight']); ?>" class="form-control" id="weight" /> 
+          </div> 
+           </div>			 
+   </div>
+    <div class="col-md-4 mt-4">	
+   <div class="form-group mt-3"> 
+          <label for="	blood_group" class="col-md-8 control-label">Blood Group</label> 
+          <div class="col-md-12"> 
+		   <select name="blood_group" id="blood_group" class="form-control">
+		        <option value="">--Select--</option>
+				<option value="A+" <?php if($patientArr['blood_group']=="A+"){ echo "selected";} ?>>A+</option>
+				<option value="A-" <?php if($patientArr['blood_group']=="A-"){ echo "selected";} ?>>A-</option>
+				<option value="B+" <?php if($patientArr['blood_group']=="B+"){ echo "selected";} ?>>B+</option>
+				<option value="B-" <?php if($patientArr['blood_group']=="B-"){ echo "selected";} ?>>B-</option>
+				<option value="O+" <?php if($patientArr['blood_group']=="O+"){ echo "selected";} ?>>O+</option>
+				<option value="O-" <?php if($patientArr['blood_group']=="O-"){ echo "selected";} ?>>O-</option>
+				<option value="AB+" <?php if($patientArr['blood_group']=="AB+"){ echo "selected";} ?>>AB+</option>
+				<option value="AB-" <?php if($patientArr['blood_group']=="AB-"){ echo "selected";} ?>>AB-</option>						
+			</select>
+          </div> 
+           </div>	
+		<div class="form-group"> 
+          <label for="allergies" class="col-md-8 control-label">Allergies</label> 
+          <div class="col-md-12"> 
+           <input type="text" name="allergies" value="<?php echo ($this->input->post('allergies') ? $this->input->post('allergies') : $patientArr['allergies']); ?>" class="form-control" id="allergies" /> 
+          </div> 
+           </div>
+		<div class="form-group"> 
+          <label for="surgeries" class="col-md-8 control-label">Surgeries</label> 
+          <div class="col-md-12"> 
+           <input type="text" name="surgeries" value="<?php echo ($this->input->post('surgeries') ? $this->input->post('surgeries') : $patientArr['surgeries']); ?>" class="form-control" id="surgeries" /> 
+          </div> 
+           </div>	
+		<div class="form-group"> 
+          <label for="diet_type" class="col-md-8 control-label">Diet Type</label> 
+          <div class="col-md-12"> 
+		   <select name="diet_type" id="diet_type" class="form-control" required>
+		        <option value="Veg" <?php if($patientArr['diet_type']=="Veg"){ echo "selected";} ?>>Veg</option>
+				<option value="Non-Veg" <?php if($patientArr['diet_type']=="Non-Veg"){ echo "selected";} ?>>Non-Veg</option>
+			</select>
+          </div> 
+           </div>
+       <div class="form-group"> 
+          <label for="status" class="col-md-8 control-label">Status</label> 
+          <div class="col-md-12">
+              <select name="status"  id="status"  class="form-control" required>
+             	<option value="Active" <?php if($patient['status']=="Active"){ echo "selected";} ?>>Active</option> 
+				<option value="Inactive" <?php if($patient['status']=="Inactive"){ echo "Inactive";} ?>>In Active</option> 
+			  </select>		  
+          </div> 
+           </div>		   
+      <div class="form-group"> 
+          <label for="remarks" class="col-md-8 control-label">Remarks</label> 
+          <div class="col-md-12"> 
+           <textarea name="remarks" class="form-control" id="remarks" rows="5"><?php echo ($this->input->post('remarks') ? $this->input->post('remarks') : $patient['remarks']); ?></textarea> 
+          </div> 
+         </div>		   
+	</div>
+	</div>
+	<h5 class="font-20 mt-15 mb-1">Family Details</h5> 
+	<div class="row">
+	<div class="col-md-4"> 	
+    <div class="form-group"> 
+          <label for="guardian_name" class="col-md-8 control-label">Father's/Guardian's Name</label> 
+          <div class="col-md-12"> 
+           <input type="text" name="guardian_name" value="<?php echo ($this->input->post('guardian_name') ? $this->input->post('guardian_name') : $patientArr['guardian_name']); ?>" class="form-control" id="guardian_name" /> 
+          </div> 
+        </div>
+		<div class="form-group"> 
+          <label for="guardian_mobile" class="col-md-8 control-label">Mobile</label> 
+          <div class="col-md-12"> 
+           <input type="text" name="guardian_mobile" value="<?php echo ($this->input->post('guardian_mobile') ? $this->input->post('guardian_mobile') : $patientArr['guardian_mobile']); ?>" class="form-control" id="guardian_mobile" /> 
+          </div> 
+        </div>
+		<div class="form-group"> 
+          <label for="guardian_age" class="col-md-8 control-label">Age</label> 
+          <div class="col-md-12"> 
+           <input type="text" name="guardian_age" value="<?php echo ($this->input->post('guardian_age') ? $this->input->post('guardian_age') : $patientArr['guardian_age']); ?>" class="form-control" id="guardian_age" /> 
+          </div> 
+        </div>
+		<div class="form-group"> 
+          <label for="guardian_occupation	" class="col-md-8 control-label">Occupation	</label> 
+          <div class="col-md-12"> 
+           <input type="text" name="guardian_occupation" value="<?php echo ($this->input->post('guardian_occupation') ? $this->input->post('guardian_occupation') : $patientArr['guardian_occupation']); ?>" class="form-control" id="guardian_occupation" /> 
+          </div> 
+        </div>
+	</div>
+    <div class="col-md-4"> 	
+		<div class="form-group"> 
+          <label for="spouse_name" class="col-md-8 control-label">Spouse's Name</label> 
+          <div class="col-md-12"> 
+           <input type="text" name="spouse_name" value="<?php echo ($this->input->post('spouse_name') ? $this->input->post('spouse_name') : $patientArr['spouse_name']); ?>" class="form-control" id="spouse_name" /> 
+          </div> 
+        </div>
+		<div class="form-group"> 
+          <label for="spouse_mobile" class="col-md-8 control-label">Mobile</label> 
+          <div class="col-md-12"> 
+           <input type="text" name="spouse_mobile" value="<?php echo ($this->input->post('spouse_mobile') ? $this->input->post('spouse_mobile') : $patientArr['spouse_mobile']); ?>" class="form-control" id="spouse_mobile" /> 
+          </div> 
+        </div>
+		<div class="form-group"> 
+          <label for="spouse_age" class="col-md-8 control-label">Age</label> 
+          <div class="col-md-12"> 
+           <input type="text" name="spouse_age" value="<?php echo ($this->input->post('spouse_age') ? $this->input->post('spouse_age') : $patientArr['spouse_age']); ?>" class="form-control" id="spouse_age" /> 
+          </div> 
+        </div>
+		<div class="form-group"> 
+          <label for="spouse_occupation" class="col-md-8 control-label">Occupation</label> 
+          <div class="col-md-12"> 
+           <input type="text" name="spouse_occupation" value="<?php echo ($this->input->post('spouse_occupation') ? $this->input->post('spouse_occupation') : $patientArr['spouse_occupation']); ?>" class="form-control" id="spouse_occupation" /> 
+          </div> 
+        </div>
+	</div>
+    <div class="col-md-4"> 	
+		<div class="form-group"> 
+          <label for="family_address" class="col-md-8 control-label">Family Address</label> 
+          <div class="col-md-12"> 
+           <input type="text" name="family_address" value="<?php echo ($this->input->post('family_address') ? $this->input->post('family_address') : $patientArr['family_address']); ?>" class="form-control" id="family_address" /> 
+          </div> 
+        </div>
+		<div class="form-group"> 
+          <label for="family_city" class="col-md-8 control-label">City</label> 
+          <div class="col-md-12"> 
+           <input type="text" name="family_city" value="<?php echo ($this->input->post('family_city') ? $this->input->post('family_city') : $patientArr['family_city']); ?>" class="form-control" id="family_city" /> 
+          </div> 
+        </div>
+		<div class="form-group"> 
+          <label for="family_state" class="col-md-8 control-label">State</label> 
+          <div class="col-md-12"> 
+           <input type="text" name="family_state" value="<?php echo ($this->input->post('family_state') ? $this->input->post('family_state') : $patient['family_state']); ?>" class="form-control" id="family_state" /> 
+          </div> 
+        </div>
+		
+	</div>
+ </div>
+</div>
+</div>
+
+<div class="form-group">
+    <div class="col-sm-offset-4 col-sm-8">
+        <button type="submit" class="btn btn-success"><?php if(empty($patientArr['id'])){?>Save<?php }else{?>Update<?php } ?></button>
+    </div>
+</div>
+<?php echo form_close(); ?>
+<!--End of Form to save data//-->	
+			

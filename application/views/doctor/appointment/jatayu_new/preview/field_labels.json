@@ -1,0 +1,6259 @@
+{
+  "joint_1_1": {
+    "label": "Chief Complaints",
+    "group": "chiefComplaints",
+    "control": "checkboxGroup"
+  },
+  "joint_1_2": {
+    "label": "Chief Complaints",
+    "group": "chiefComplaints",
+    "control": "checkboxGroup"
+  },
+  "joint_1_3": {
+    "label": "Chief Complaints",
+    "group": "chiefComplaints",
+    "control": "checkboxGroup"
+  },
+  "joint_1_4": {
+    "label": "Chief Complaints",
+    "group": "chiefComplaints",
+    "control": "checkboxGroup"
+  },
+  "joint_1_5": {
+    "label": "Chief Complaints",
+    "group": "chiefComplaints",
+    "control": "checkboxGroup"
+  },
+  "joint_1_6": {
+    "label": "Chief Complaints",
+    "group": "chiefComplaints",
+    "control": "checkboxGroup"
+  },
+  "joint_1_7": {
+    "label": "Chief Complaints",
+    "group": "chiefComplaints",
+    "control": "checkboxGroup"
+  },
+  "joint_1_8": {
+    "label": "Chief Complaints",
+    "group": "chiefComplaints",
+    "control": "checkboxGroup"
+  },
+  "joint_1_9": {
+    "label": "Chief Complaints",
+    "group": "chiefComplaints",
+    "control": "checkboxGroup"
+  },
+  "joint_1_10": {
+    "label": "Chief Complaints",
+    "group": "chiefComplaints",
+    "control": "checkboxGroup"
+  },
+  "joint_1_11": {
+    "label": "Chief Complaints",
+    "group": "chiefComplaints",
+    "control": "checkboxGroup"
+  },
+  "joint_1_12": {
+    "label": "Chief Complaints",
+    "group": "chiefComplaints",
+    "control": "checkboxGroup"
+  },
+  "joint_1_13": {
+    "label": "Chief Complaints",
+    "group": "chiefComplaints",
+    "control": "checkboxGroup"
+  },
+  "joint_1_14": {
+    "label": "Chief Complaints",
+    "group": "chiefComplaints",
+    "control": "checkboxGroup"
+  },
+  "joint_1_15": {
+    "label": "Chief Complaints",
+    "group": "chiefComplaints",
+    "control": "checkboxGroup"
+  },
+  "joint_1_16": {
+    "label": "Chief Complaints",
+    "group": "chiefComplaints",
+    "control": "checkboxGroup"
+  },
+  "joint_1_17": {
+    "label": "Other complaints",
+    "group": "otherComplaints",
+    "control": "text"
+  },
+  "joint_1_18": {
+    "label": "Affected Joint(s)",
+    "group": "affectedJointS",
+    "control": "checkboxGroup"
+  },
+  "joint_1_19": {
+    "label": "Affected Joint(s)",
+    "group": "affectedJointS",
+    "control": "checkboxGroup"
+  },
+  "joint_1_20": {
+    "label": "Affected Joint(s)",
+    "group": "affectedJointS",
+    "control": "checkboxGroup"
+  },
+  "joint_1_21": {
+    "label": "Affected Joint(s)",
+    "group": "affectedJointS",
+    "control": "checkboxGroup"
+  },
+  "joint_1_22": {
+    "label": "Affected Joint(s)",
+    "group": "affectedJointS",
+    "control": "checkboxGroup"
+  },
+  "joint_1_23": {
+    "label": "Affected Joint(s)",
+    "group": "affectedJointS",
+    "control": "checkboxGroup"
+  },
+  "joint_1_24": {
+    "label": "Affected Joint(s)",
+    "group": "affectedJointS",
+    "control": "checkboxGroup"
+  },
+  "joint_1_25": {
+    "label": "Affected Joint(s)",
+    "group": "affectedJointS",
+    "control": "checkboxGroup"
+  },
+  "joint_1_26": {
+    "label": "Affected Joint(s)",
+    "group": "affectedJointS",
+    "control": "checkboxGroup"
+  },
+  "joint_1_27": {
+    "label": "Affected Joint(s)",
+    "group": "affectedJointS",
+    "control": "checkboxGroup"
+  },
+  "joint_1_28": {
+    "label": "Affected Joint(s)",
+    "group": "affectedJointS",
+    "control": "checkboxGroup"
+  },
+  "joint_1_29": {
+    "label": "Side",
+    "group": "side",
+    "control": "select"
+  },
+  "joint_1_30": {
+    "label": "Pattern",
+    "group": "pattern",
+    "control": "select"
+  },
+  "joint_1_31": {
+    "label": "Distribution",
+    "group": "distribution",
+    "control": "select"
+  },
+  "joint_1_32": {
+    "label": "Duration",
+    "group": "duration",
+    "control": "select"
+  },
+  "joint_1_33": {
+    "label": "Onset",
+    "group": "onset",
+    "control": "select"
+  },
+  "joint_1_34": {
+    "label": "Course",
+    "group": "course",
+    "control": "select"
+  },
+  "joint_1_35": {
+    "label": "Duration & Details",
+    "group": "durationDetails",
+    "control": "text"
+  },
+  "joint_1_36": {
+    "label": "Patient's main concern (मरीज़ की सबसे बड़ी तकलीफ़)",
+    "group": "patientSMainConcern",
+    "control": "text"
+  },
+  "joint_1_37": {
+    "label": "Remarks",
+    "group": "remarks",
+    "control": "text"
+  },
+  "joint_2_1": {
+    "label": "HOPI: History of Present Illness",
+    "group": "hOPIHistoryOfPresentIllness",
+    "control": "text"
+  },
+  "joint_2_2": {
+    "label": "Pain Character",
+    "group": "painCharacter",
+    "control": "checkboxGroup"
+  },
+  "joint_2_3": {
+    "label": "Pain Character",
+    "group": "painCharacter",
+    "control": "checkboxGroup"
+  },
+  "joint_2_4": {
+    "label": "Pain Character",
+    "group": "painCharacter",
+    "control": "checkboxGroup"
+  },
+  "joint_2_5": {
+    "label": "Pain Character",
+    "group": "painCharacter",
+    "control": "checkboxGroup"
+  },
+  "joint_2_6": {
+    "label": "Pain Nature",
+    "group": "painNature",
+    "control": "checkboxGroup"
+  },
+  "joint_2_7": {
+    "label": "Pain Nature",
+    "group": "painNature",
+    "control": "checkboxGroup"
+  },
+  "joint_2_8": {
+    "label": "Pain Nature",
+    "group": "painNature",
+    "control": "checkboxGroup"
+  },
+  "joint_2_9": {
+    "label": "Aggravating",
+    "group": "aggravating",
+    "control": "checkboxGroup"
+  },
+  "joint_2_10": {
+    "label": "Aggravating",
+    "group": "aggravating",
+    "control": "checkboxGroup"
+  },
+  "joint_2_11": {
+    "label": "Aggravating",
+    "group": "aggravating",
+    "control": "checkboxGroup"
+  },
+  "joint_2_12": {
+    "label": "Aggravating",
+    "group": "aggravating",
+    "control": "checkboxGroup"
+  },
+  "joint_2_13": {
+    "label": "Aggravating",
+    "group": "aggravating",
+    "control": "checkboxGroup"
+  },
+  "joint_2_14": {
+    "label": "Morning Stiffness",
+    "group": "morningStiffness",
+    "control": "select"
+  },
+  "joint_2_15": {
+    "label": "Morning Stiffness Minutes",
+    "group": "morningStiffnessMinutes",
+    "control": "number"
+  },
+  "joint_2_16": {
+    "label": "Family H/O RA / OA / Gout (पारिवारिक)",
+    "group": "familyHORAOAGout",
+    "control": "select",
+    "subsection": "Joint-related History (जोड़ संबंधी इतिहास)"
+  },
+  "joint_2_17": {
+    "label": "Family H/O RA / OA / Gout (पारिवारिक) Remarks",
+    "group": "familyHORAOAGoutRemarks",
+    "control": "text",
+    "subsection": "Joint-related History (जोड़ संबंधी इतिहास)"
+  },
+  "joint_2_18": {
+    "label": "H/O Psoriasis (सोरायसिस)",
+    "group": "hOPsoriasis",
+    "control": "select",
+    "subsection": "Joint-related History (जोड़ संबंधी इतिहास)"
+  },
+  "joint_2_19": {
+    "label": "H/O Psoriasis (सोरायसिस) Remarks",
+    "group": "hOPsoriasisRemarks",
+    "control": "text",
+    "subsection": "Joint-related History (जोड़ संबंधी इतिहास)"
+  },
+  "joint_2_20": {
+    "label": "H/O Urethritis / IBD / Uveitis",
+    "group": "hOUrethritisIBDUveitis",
+    "control": "select",
+    "subsection": "Joint-related History (जोड़ संबंधी इतिहास)"
+  },
+  "joint_2_21": {
+    "label": "H/O Urethritis / IBD / Uveitis Remarks",
+    "group": "hOUrethritisIBDUveitisRemarks",
+    "control": "text",
+    "subsection": "Joint-related History (जोड़ संबंधी इतिहास)"
+  },
+  "joint_2_22": {
+    "label": "Past Surgery / Injury (चोट / ऑपरेशन)",
+    "group": "pastSurgeryInjury",
+    "control": "select",
+    "subsection": "Joint-related History (जोड़ संबंधी इतिहास)"
+  },
+  "joint_2_23": {
+    "label": "Past Surgery / Injury (चोट / ऑपरेशन) Remarks",
+    "group": "pastSurgeryInjuryRemarks",
+    "control": "text",
+    "subsection": "Joint-related History (जोड़ संबंधी इतिहास)"
+  },
+  "joint_2_24": {
+    "label": "Occupation (काम का तरीका)",
+    "group": "occupation",
+    "control": "select",
+    "subsection": "Joint-related History (जोड़ संबंधी इतिहास)"
+  },
+  "joint_2_25": {
+    "label": "Occupation (काम का तरीका) Remarks",
+    "group": "occupationRemarks",
+    "control": "text",
+    "subsection": "Joint-related History (जोड़ संबंधी इतिहास)"
+  },
+  "joint_2_26": {
+    "label": "Drugs",
+    "group": "drugs",
+    "control": "checkboxGroup",
+    "subsection": "Drug History (दवा इतिहास)"
+  },
+  "joint_2_27": {
+    "label": "Drugs",
+    "group": "drugs",
+    "control": "checkboxGroup",
+    "subsection": "Drug History (दवा इतिहास)"
+  },
+  "joint_2_28": {
+    "label": "Drugs",
+    "group": "drugs",
+    "control": "checkboxGroup",
+    "subsection": "Drug History (दवा इतिहास)"
+  },
+  "joint_2_29": {
+    "label": "Drugs",
+    "group": "drugs",
+    "control": "checkboxGroup",
+    "subsection": "Drug History (दवा इतिहास)"
+  },
+  "joint_2_30": {
+    "label": "Drugs",
+    "group": "drugs",
+    "control": "checkboxGroup",
+    "subsection": "Drug History (दवा इतिहास)"
+  },
+  "joint_2_31": {
+    "label": "Drugs",
+    "group": "drugs",
+    "control": "checkboxGroup",
+    "subsection": "Drug History (दवा इतिहास)"
+  },
+  "joint_2_32": {
+    "label": "Drugs",
+    "group": "drugs",
+    "control": "checkboxGroup",
+    "subsection": "Drug History (दवा इतिहास)"
+  },
+  "joint_2_33": {
+    "label": "Drugs",
+    "group": "drugs",
+    "control": "checkboxGroup",
+    "subsection": "Drug History (दवा इतिहास)"
+  },
+  "joint_2_34": {
+    "label": "Duration",
+    "group": "duration",
+    "control": "text",
+    "subsection": "Drug History (दवा इतिहास)"
+  },
+  "joint_2_35": {
+    "label": "Diabetes (मधुमेह)",
+    "group": "diabetes",
+    "control": "select",
+    "subsection": "Medical History (please give full details)"
+  },
+  "joint_2_36": {
+    "label": "Diabetes (मधुमेह) Remarks",
+    "group": "diabetesRemarks",
+    "control": "text",
+    "subsection": "Medical History (please give full details)"
+  },
+  "joint_2_37": {
+    "label": "HTN (hypertension - उच्च रक्तचाप)",
+    "group": "hTNHypertension",
+    "control": "select",
+    "subsection": "Medical History (please give full details)"
+  },
+  "joint_2_38": {
+    "label": "HTN (hypertension - उच्च रक्तचाप) Remarks",
+    "group": "hTNHypertensionRemarks",
+    "control": "text",
+    "subsection": "Medical History (please give full details)"
+  },
+  "joint_2_39": {
+    "label": "Thyroid (थाइरोइड)",
+    "group": "thyroid",
+    "control": "select",
+    "subsection": "Medical History (please give full details)"
+  },
+  "joint_2_40": {
+    "label": "Thyroid (थाइरोइड) Remarks",
+    "group": "thyroidRemarks",
+    "control": "text",
+    "subsection": "Medical History (please give full details)"
+  },
+  "joint_2_41": {
+    "label": "Kidney (गुर्दा)",
+    "group": "kidney",
+    "control": "select",
+    "subsection": "Medical History (please give full details)"
+  },
+  "joint_2_42": {
+    "label": "Kidney (गुर्दा) Remarks",
+    "group": "kidneyRemarks",
+    "control": "text",
+    "subsection": "Medical History (please give full details)"
+  },
+  "joint_2_43": {
+    "label": "Obesity (मोटापा)",
+    "group": "obesity",
+    "control": "select",
+    "subsection": "Medical History (please give full details)"
+  },
+  "joint_2_44": {
+    "label": "Obesity (मोटापा) Remarks",
+    "group": "obesityRemarks",
+    "control": "text",
+    "subsection": "Medical History (please give full details)"
+  },
+  "joint_2_45": {
+    "label": "Extra-articular Features",
+    "group": "extraArticularFeatures",
+    "control": "checkboxGroup",
+    "subsection": "Medical History (please give full details)"
+  },
+  "joint_2_46": {
+    "label": "Extra-articular Features",
+    "group": "extraArticularFeatures",
+    "control": "checkboxGroup",
+    "subsection": "Medical History (please give full details)"
+  },
+  "joint_2_47": {
+    "label": "Extra-articular Features",
+    "group": "extraArticularFeatures",
+    "control": "checkboxGroup",
+    "subsection": "Medical History (please give full details)"
+  },
+  "joint_2_48": {
+    "label": "Extra-articular Features",
+    "group": "extraArticularFeatures",
+    "control": "checkboxGroup",
+    "subsection": "Medical History (please give full details)"
+  },
+  "joint_2_49": {
+    "label": "Extra-articular Features",
+    "group": "extraArticularFeatures",
+    "control": "checkboxGroup",
+    "subsection": "Medical History (please give full details)"
+  },
+  "joint_2_50": {
+    "label": "Extra-articular Features",
+    "group": "extraArticularFeatures",
+    "control": "checkboxGroup",
+    "subsection": "Medical History (please give full details)"
+  },
+  "joint_2_51": {
+    "label": "Extra-articular Features",
+    "group": "extraArticularFeatures",
+    "control": "checkboxGroup",
+    "subsection": "Medical History (please give full details)"
+  },
+  "joint_2_52": {
+    "label": "Extra-articular Features",
+    "group": "extraArticularFeatures",
+    "control": "checkboxGroup",
+    "subsection": "Medical History (please give full details)"
+  },
+  "joint_2_53": {
+    "label": "Extra-articular Features",
+    "group": "extraArticularFeatures",
+    "control": "checkboxGroup",
+    "subsection": "Medical History (please give full details)"
+  },
+  "joint_2_54": {
+    "label": "Remarks",
+    "group": "remarks",
+    "control": "text",
+    "subsection": "Medical History (please give full details)"
+  },
+  "joint_3_1": {
+    "label": "Findings",
+    "group": "findings",
+    "control": "checkboxGroup"
+  },
+  "joint_3_2": {
+    "label": "Findings",
+    "group": "findings",
+    "control": "checkboxGroup"
+  },
+  "joint_3_3": {
+    "label": "Findings",
+    "group": "findings",
+    "control": "checkboxGroup"
+  },
+  "joint_3_4": {
+    "label": "Findings",
+    "group": "findings",
+    "control": "checkboxGroup"
+  },
+  "joint_3_5": {
+    "label": "Findings",
+    "group": "findings",
+    "control": "checkboxGroup"
+  },
+  "joint_3_6": {
+    "label": "Findings",
+    "group": "findings",
+    "control": "checkboxGroup"
+  },
+  "joint_3_7": {
+    "label": "Findings",
+    "group": "findings",
+    "control": "checkboxGroup"
+  },
+  "joint_3_8": {
+    "label": "Findings",
+    "group": "findings",
+    "control": "checkboxGroup"
+  },
+  "joint_3_9": {
+    "label": "Findings",
+    "group": "findings",
+    "control": "checkboxGroup"
+  },
+  "joint_3_10": {
+    "label": "Findings",
+    "group": "findings",
+    "control": "checkboxGroup"
+  },
+  "joint_3_11": {
+    "label": "Findings",
+    "group": "findings",
+    "control": "checkboxGroup"
+  },
+  "joint_3_12": {
+    "label": "Findings",
+    "group": "findings",
+    "control": "checkboxGroup"
+  },
+  "joint_3_13": {
+    "label": "Findings",
+    "group": "findings",
+    "control": "checkboxGroup"
+  },
+  "joint_3_14": {
+    "label": "Findings",
+    "group": "findings",
+    "control": "checkboxGroup"
+  },
+  "joint_3_15": {
+    "label": "Findings",
+    "group": "findings",
+    "control": "checkboxGroup"
+  },
+  "joint_3_16": {
+    "label": "Findings",
+    "group": "findings",
+    "control": "checkboxGroup"
+  },
+  "joint_3_17": {
+    "label": "Findings",
+    "group": "findings",
+    "control": "checkboxGroup"
+  },
+  "joint_3_18": {
+    "label": "Mobility / Function",
+    "group": "mobilityFunction",
+    "control": "select"
+  },
+  "joint_3_19": {
+    "label": "Difficulty",
+    "group": "difficulty",
+    "control": "checkboxGroup"
+  },
+  "joint_3_20": {
+    "label": "Difficulty",
+    "group": "difficulty",
+    "control": "checkboxGroup"
+  },
+  "joint_3_21": {
+    "label": "Difficulty",
+    "group": "difficulty",
+    "control": "checkboxGroup"
+  },
+  "joint_3_22": {
+    "label": "Difficulty",
+    "group": "difficulty",
+    "control": "checkboxGroup"
+  },
+  "joint_3_24": {
+    "label": "Remarks",
+    "group": "remarks",
+    "control": "text"
+  },
+  "painSite": {
+    "label": "Pain Site",
+    "group": "painSite",
+    "control": "text"
+  },
+  "painLocationNotes": {
+    "label": "Pain Location Notes",
+    "group": "painLocationNotes",
+    "control": "text"
+  },
+  "painMarks": {
+    "label": "Pain Mapping",
+    "group": "painMapping",
+    "control": "markers"
+  },
+  "joint_5_3": {
+    "label": "WOMAC (0–96)",
+    "group": "wOMAC096",
+    "control": "number"
+  },
+  "joint_5_4": {
+    "label": "HAQ (0–3)",
+    "group": "hAQ03",
+    "control": "number"
+  },
+  "joint_5_5": {
+    "label": "Shoulder R Tender",
+    "group": "shoulderRTender",
+    "control": "checkbox",
+    "subsection": "DAS-28 Calculator"
+  },
+  "joint_5_6": {
+    "label": "Shoulder R Swollen",
+    "group": "shoulderRSwollen",
+    "control": "checkbox",
+    "subsection": "DAS-28 Calculator"
+  },
+  "joint_5_7": {
+    "label": "Shoulder L Tender",
+    "group": "shoulderLTender",
+    "control": "checkbox",
+    "subsection": "DAS-28 Calculator"
+  },
+  "joint_5_8": {
+    "label": "Shoulder L Swollen",
+    "group": "shoulderLSwollen",
+    "control": "checkbox",
+    "subsection": "DAS-28 Calculator"
+  },
+  "joint_5_9": {
+    "label": "Elbow R Tender",
+    "group": "elbowRTender",
+    "control": "checkbox",
+    "subsection": "DAS-28 Calculator"
+  },
+  "joint_5_10": {
+    "label": "Elbow R Swollen",
+    "group": "elbowRSwollen",
+    "control": "checkbox",
+    "subsection": "DAS-28 Calculator"
+  },
+  "joint_5_11": {
+    "label": "Elbow L Tender",
+    "group": "elbowLTender",
+    "control": "checkbox",
+    "subsection": "DAS-28 Calculator"
+  },
+  "joint_5_12": {
+    "label": "Elbow L Swollen",
+    "group": "elbowLSwollen",
+    "control": "checkbox",
+    "subsection": "DAS-28 Calculator"
+  },
+  "joint_5_13": {
+    "label": "Wrist R Tender",
+    "group": "wristRTender",
+    "control": "checkbox",
+    "subsection": "DAS-28 Calculator"
+  },
+  "joint_5_14": {
+    "label": "Wrist R Swollen",
+    "group": "wristRSwollen",
+    "control": "checkbox",
+    "subsection": "DAS-28 Calculator"
+  },
+  "joint_5_15": {
+    "label": "Wrist L Tender",
+    "group": "wristLTender",
+    "control": "checkbox",
+    "subsection": "DAS-28 Calculator"
+  },
+  "joint_5_16": {
+    "label": "Wrist L Swollen",
+    "group": "wristLSwollen",
+    "control": "checkbox",
+    "subsection": "DAS-28 Calculator"
+  },
+  "joint_5_17": {
+    "label": "MCP 1 R Tender",
+    "group": "mCP1RTender",
+    "control": "checkbox",
+    "subsection": "DAS-28 Calculator"
+  },
+  "joint_5_18": {
+    "label": "MCP 1 R Swollen",
+    "group": "mCP1RSwollen",
+    "control": "checkbox",
+    "subsection": "DAS-28 Calculator"
+  },
+  "joint_5_19": {
+    "label": "MCP 1 L Tender",
+    "group": "mCP1LTender",
+    "control": "checkbox",
+    "subsection": "DAS-28 Calculator"
+  },
+  "joint_5_20": {
+    "label": "MCP 1 L Swollen",
+    "group": "mCP1LSwollen",
+    "control": "checkbox",
+    "subsection": "DAS-28 Calculator"
+  },
+  "joint_5_21": {
+    "label": "MCP 2 R Tender",
+    "group": "mCP2RTender",
+    "control": "checkbox",
+    "subsection": "DAS-28 Calculator"
+  },
+  "joint_5_22": {
+    "label": "MCP 2 R Swollen",
+    "group": "mCP2RSwollen",
+    "control": "checkbox",
+    "subsection": "DAS-28 Calculator"
+  },
+  "joint_5_23": {
+    "label": "MCP 2 L Tender",
+    "group": "mCP2LTender",
+    "control": "checkbox",
+    "subsection": "DAS-28 Calculator"
+  },
+  "joint_5_24": {
+    "label": "MCP 2 L Swollen",
+    "group": "mCP2LSwollen",
+    "control": "checkbox",
+    "subsection": "DAS-28 Calculator"
+  },
+  "joint_5_25": {
+    "label": "MCP 3 R Tender",
+    "group": "mCP3RTender",
+    "control": "checkbox",
+    "subsection": "DAS-28 Calculator"
+  },
+  "joint_5_26": {
+    "label": "MCP 3 R Swollen",
+    "group": "mCP3RSwollen",
+    "control": "checkbox",
+    "subsection": "DAS-28 Calculator"
+  },
+  "joint_5_27": {
+    "label": "MCP 3 L Tender",
+    "group": "mCP3LTender",
+    "control": "checkbox",
+    "subsection": "DAS-28 Calculator"
+  },
+  "joint_5_28": {
+    "label": "MCP 3 L Swollen",
+    "group": "mCP3LSwollen",
+    "control": "checkbox",
+    "subsection": "DAS-28 Calculator"
+  },
+  "joint_5_29": {
+    "label": "MCP 4 R Tender",
+    "group": "mCP4RTender",
+    "control": "checkbox",
+    "subsection": "DAS-28 Calculator"
+  },
+  "joint_5_30": {
+    "label": "MCP 4 R Swollen",
+    "group": "mCP4RSwollen",
+    "control": "checkbox",
+    "subsection": "DAS-28 Calculator"
+  },
+  "joint_5_31": {
+    "label": "MCP 4 L Tender",
+    "group": "mCP4LTender",
+    "control": "checkbox",
+    "subsection": "DAS-28 Calculator"
+  },
+  "joint_5_32": {
+    "label": "MCP 4 L Swollen",
+    "group": "mCP4LSwollen",
+    "control": "checkbox",
+    "subsection": "DAS-28 Calculator"
+  },
+  "joint_5_33": {
+    "label": "MCP 5 R Tender",
+    "group": "mCP5RTender",
+    "control": "checkbox",
+    "subsection": "DAS-28 Calculator"
+  },
+  "joint_5_34": {
+    "label": "MCP 5 R Swollen",
+    "group": "mCP5RSwollen",
+    "control": "checkbox",
+    "subsection": "DAS-28 Calculator"
+  },
+  "joint_5_35": {
+    "label": "MCP 5 L Tender",
+    "group": "mCP5LTender",
+    "control": "checkbox",
+    "subsection": "DAS-28 Calculator"
+  },
+  "joint_5_36": {
+    "label": "MCP 5 L Swollen",
+    "group": "mCP5LSwollen",
+    "control": "checkbox",
+    "subsection": "DAS-28 Calculator"
+  },
+  "joint_5_37": {
+    "label": "PIP 1 (IP thumb) R Tender",
+    "group": "pIP1IPThumbRTender",
+    "control": "checkbox",
+    "subsection": "DAS-28 Calculator"
+  },
+  "joint_5_38": {
+    "label": "PIP 1 (IP thumb) R Swollen",
+    "group": "pIP1IPThumbRSwollen",
+    "control": "checkbox",
+    "subsection": "DAS-28 Calculator"
+  },
+  "joint_5_39": {
+    "label": "PIP 1 (IP thumb) L Tender",
+    "group": "pIP1IPThumbLTender",
+    "control": "checkbox",
+    "subsection": "DAS-28 Calculator"
+  },
+  "joint_5_40": {
+    "label": "PIP 1 (IP thumb) L Swollen",
+    "group": "pIP1IPThumbLSwollen",
+    "control": "checkbox",
+    "subsection": "DAS-28 Calculator"
+  },
+  "joint_5_41": {
+    "label": "PIP 2 R Tender",
+    "group": "pIP2RTender",
+    "control": "checkbox",
+    "subsection": "DAS-28 Calculator"
+  },
+  "joint_5_42": {
+    "label": "PIP 2 R Swollen",
+    "group": "pIP2RSwollen",
+    "control": "checkbox",
+    "subsection": "DAS-28 Calculator"
+  },
+  "joint_5_43": {
+    "label": "PIP 2 L Tender",
+    "group": "pIP2LTender",
+    "control": "checkbox",
+    "subsection": "DAS-28 Calculator"
+  },
+  "joint_5_44": {
+    "label": "PIP 2 L Swollen",
+    "group": "pIP2LSwollen",
+    "control": "checkbox",
+    "subsection": "DAS-28 Calculator"
+  },
+  "joint_5_45": {
+    "label": "PIP 3 R Tender",
+    "group": "pIP3RTender",
+    "control": "checkbox",
+    "subsection": "DAS-28 Calculator"
+  },
+  "joint_5_46": {
+    "label": "PIP 3 R Swollen",
+    "group": "pIP3RSwollen",
+    "control": "checkbox",
+    "subsection": "DAS-28 Calculator"
+  },
+  "joint_5_47": {
+    "label": "PIP 3 L Tender",
+    "group": "pIP3LTender",
+    "control": "checkbox",
+    "subsection": "DAS-28 Calculator"
+  },
+  "joint_5_48": {
+    "label": "PIP 3 L Swollen",
+    "group": "pIP3LSwollen",
+    "control": "checkbox",
+    "subsection": "DAS-28 Calculator"
+  },
+  "joint_5_49": {
+    "label": "PIP 4 R Tender",
+    "group": "pIP4RTender",
+    "control": "checkbox",
+    "subsection": "DAS-28 Calculator"
+  },
+  "joint_5_50": {
+    "label": "PIP 4 R Swollen",
+    "group": "pIP4RSwollen",
+    "control": "checkbox",
+    "subsection": "DAS-28 Calculator"
+  },
+  "joint_5_51": {
+    "label": "PIP 4 L Tender",
+    "group": "pIP4LTender",
+    "control": "checkbox",
+    "subsection": "DAS-28 Calculator"
+  },
+  "joint_5_52": {
+    "label": "PIP 4 L Swollen",
+    "group": "pIP4LSwollen",
+    "control": "checkbox",
+    "subsection": "DAS-28 Calculator"
+  },
+  "joint_5_53": {
+    "label": "PIP 5 R Tender",
+    "group": "pIP5RTender",
+    "control": "checkbox",
+    "subsection": "DAS-28 Calculator"
+  },
+  "joint_5_54": {
+    "label": "PIP 5 R Swollen",
+    "group": "pIP5RSwollen",
+    "control": "checkbox",
+    "subsection": "DAS-28 Calculator"
+  },
+  "joint_5_55": {
+    "label": "PIP 5 L Tender",
+    "group": "pIP5LTender",
+    "control": "checkbox",
+    "subsection": "DAS-28 Calculator"
+  },
+  "joint_5_56": {
+    "label": "PIP 5 L Swollen",
+    "group": "pIP5LSwollen",
+    "control": "checkbox",
+    "subsection": "DAS-28 Calculator"
+  },
+  "joint_5_57": {
+    "label": "Knee R Tender",
+    "group": "kneeRTender",
+    "control": "checkbox",
+    "subsection": "DAS-28 Calculator"
+  },
+  "joint_5_58": {
+    "label": "Knee R Swollen",
+    "group": "kneeRSwollen",
+    "control": "checkbox",
+    "subsection": "DAS-28 Calculator"
+  },
+  "joint_5_59": {
+    "label": "Knee L Tender",
+    "group": "kneeLTender",
+    "control": "checkbox",
+    "subsection": "DAS-28 Calculator"
+  },
+  "joint_5_60": {
+    "label": "Knee L Swollen",
+    "group": "kneeLSwollen",
+    "control": "checkbox",
+    "subsection": "DAS-28 Calculator"
+  },
+  "joint_5_64": {
+    "label": "Patient Global Assessment (0–100)",
+    "group": "patientGlobalAssessment0100",
+    "control": "text",
+    "subsection": "DAS-28 Calculator"
+  },
+  "joint_5_65": {
+    "label": "Remarks",
+    "group": "remarks",
+    "control": "text",
+    "subsection": "DAS-28 Calculator"
+  },
+  "joint_6_1": {
+    "label": "Prakriti",
+    "group": "prakriti",
+    "control": "select",
+    "subsection": "Prakriti & Dosha Analysis"
+  },
+  "joint_6_2": {
+    "label": "Vikriti (Vitiated)",
+    "group": "vikritiVitiated",
+    "control": "checkboxGroup",
+    "subsection": "Prakriti & Dosha Analysis"
+  },
+  "joint_6_3": {
+    "label": "Vikriti (Vitiated)",
+    "group": "vikritiVitiated",
+    "control": "checkboxGroup",
+    "subsection": "Prakriti & Dosha Analysis"
+  },
+  "joint_6_4": {
+    "label": "Vikriti (Vitiated)",
+    "group": "vikritiVitiated",
+    "control": "checkboxGroup",
+    "subsection": "Prakriti & Dosha Analysis"
+  },
+  "joint_6_5": {
+    "label": "Agni",
+    "group": "agni",
+    "control": "select",
+    "subsection": "Prakriti & Dosha Analysis"
+  },
+  "joint_6_6": {
+    "label": "Ama",
+    "group": "ama",
+    "control": "select",
+    "subsection": "Prakriti & Dosha Analysis"
+  },
+  "joint_6_7": {
+    "label": "Koshta",
+    "group": "koshta",
+    "control": "select",
+    "subsection": "Prakriti & Dosha Analysis"
+  },
+  "joint_6_8": {
+    "label": "Roga / Rogi Bala",
+    "group": "rogaRogiBala",
+    "control": "select",
+    "subsection": "Prakriti & Dosha Analysis"
+  },
+  "joint_6_9": {
+    "label": "Srotas",
+    "group": "srotas",
+    "control": "checkboxGroup",
+    "subsection": "Prakriti & Dosha Analysis"
+  },
+  "joint_6_10": {
+    "label": "Srotas",
+    "group": "srotas",
+    "control": "checkboxGroup",
+    "subsection": "Prakriti & Dosha Analysis"
+  },
+  "joint_6_11": {
+    "label": "Srotas",
+    "group": "srotas",
+    "control": "checkboxGroup",
+    "subsection": "Prakriti & Dosha Analysis"
+  },
+  "joint_6_12": {
+    "label": "Dushya (Tissues Affected)",
+    "group": "dushyaTissuesAffected",
+    "control": "checkboxGroup",
+    "subsection": "Prakriti & Dosha Analysis"
+  },
+  "joint_6_13": {
+    "label": "Dushya (Tissues Affected)",
+    "group": "dushyaTissuesAffected",
+    "control": "checkboxGroup",
+    "subsection": "Prakriti & Dosha Analysis"
+  },
+  "joint_6_14": {
+    "label": "Dushya (Tissues Affected)",
+    "group": "dushyaTissuesAffected",
+    "control": "checkboxGroup",
+    "subsection": "Prakriti & Dosha Analysis"
+  },
+  "joint_6_15": {
+    "label": "Dushya (Tissues Affected)",
+    "group": "dushyaTissuesAffected",
+    "control": "checkboxGroup",
+    "subsection": "Prakriti & Dosha Analysis"
+  },
+  "joint_6_16": {
+    "label": "Dushya (Tissues Affected)",
+    "group": "dushyaTissuesAffected",
+    "control": "checkboxGroup",
+    "subsection": "Prakriti & Dosha Analysis"
+  },
+  "joint_6_17": {
+    "label": "Dushya (Tissues Affected)",
+    "group": "dushyaTissuesAffected",
+    "control": "checkboxGroup",
+    "subsection": "Prakriti & Dosha Analysis"
+  },
+  "joint_6_18": {
+    "label": "Nidana (Etiology)",
+    "group": "nidanaEtiology",
+    "control": "checkboxGroup",
+    "subsection": "Prakriti & Dosha Analysis"
+  },
+  "joint_6_19": {
+    "label": "Nidana (Etiology)",
+    "group": "nidanaEtiology",
+    "control": "checkboxGroup",
+    "subsection": "Prakriti & Dosha Analysis"
+  },
+  "joint_6_20": {
+    "label": "Nidana (Etiology)",
+    "group": "nidanaEtiology",
+    "control": "checkboxGroup",
+    "subsection": "Prakriti & Dosha Analysis"
+  },
+  "joint_6_21": {
+    "label": "Nidana (Etiology)",
+    "group": "nidanaEtiology",
+    "control": "checkboxGroup",
+    "subsection": "Prakriti & Dosha Analysis"
+  },
+  "joint_6_22": {
+    "label": "Nidana (Etiology)",
+    "group": "nidanaEtiology",
+    "control": "checkboxGroup",
+    "subsection": "Prakriti & Dosha Analysis"
+  },
+  "joint_6_23": {
+    "label": "Samprapti",
+    "group": "samprapti",
+    "control": "text",
+    "subsection": "Prakriti & Dosha Analysis"
+  },
+  "joint_6_24": {
+    "label": "Nadi Pariksha",
+    "group": "nadiPariksha",
+    "control": "text",
+    "subsection": "Prakriti & Dosha Analysis"
+  },
+  "joint_6_25": {
+    "label": "Jihva / Netra Pariksha",
+    "group": "jihvaNetraPariksha",
+    "control": "text",
+    "subsection": "Prakriti & Dosha Analysis"
+  },
+  "joint_6_26": {
+    "label": "Sandhi Shotha",
+    "group": "sandhiShotha",
+    "control": "checkboxGroup",
+    "subsection": "Sandhi Pariksha (Joint Assessment)"
+  },
+  "joint_6_27": {
+    "label": "Sandhi Shotha",
+    "group": "sandhiShotha",
+    "control": "checkboxGroup",
+    "subsection": "Sandhi Pariksha (Joint Assessment)"
+  },
+  "joint_6_28": {
+    "label": "Sandhi Shotha",
+    "group": "sandhiShotha",
+    "control": "checkboxGroup",
+    "subsection": "Sandhi Pariksha (Joint Assessment)"
+  },
+  "joint_6_29": {
+    "label": "Sandhi Shotha",
+    "group": "sandhiShotha",
+    "control": "checkboxGroup",
+    "subsection": "Sandhi Pariksha (Joint Assessment)"
+  },
+  "joint_6_30": {
+    "label": "Vedana (Pain)",
+    "group": "vedanaPain",
+    "control": "checkboxGroup",
+    "subsection": "Sandhi Pariksha (Joint Assessment)"
+  },
+  "joint_6_31": {
+    "label": "Vedana (Pain)",
+    "group": "vedanaPain",
+    "control": "checkboxGroup",
+    "subsection": "Sandhi Pariksha (Joint Assessment)"
+  },
+  "joint_6_32": {
+    "label": "Vedana (Pain)",
+    "group": "vedanaPain",
+    "control": "checkboxGroup",
+    "subsection": "Sandhi Pariksha (Joint Assessment)"
+  },
+  "joint_6_33": {
+    "label": "Vedana (Pain)",
+    "group": "vedanaPain",
+    "control": "checkboxGroup",
+    "subsection": "Sandhi Pariksha (Joint Assessment)"
+  },
+  "joint_6_34": {
+    "label": "Vedana (Pain)",
+    "group": "vedanaPain",
+    "control": "checkboxGroup",
+    "subsection": "Sandhi Pariksha (Joint Assessment)"
+  },
+  "joint_6_35": {
+    "label": "Vata Subtype",
+    "group": "vataSubtype",
+    "control": "checkboxGroup",
+    "subsection": "Sandhi Pariksha (Joint Assessment)"
+  },
+  "joint_6_36": {
+    "label": "Vata Subtype",
+    "group": "vataSubtype",
+    "control": "checkboxGroup",
+    "subsection": "Sandhi Pariksha (Joint Assessment)"
+  },
+  "joint_6_37": {
+    "label": "Vata Subtype",
+    "group": "vataSubtype",
+    "control": "checkboxGroup",
+    "subsection": "Sandhi Pariksha (Joint Assessment)"
+  },
+  "joint_6_38": {
+    "label": "Vata Subtype",
+    "group": "vataSubtype",
+    "control": "checkboxGroup",
+    "subsection": "Sandhi Pariksha (Joint Assessment)"
+  },
+  "joint_6_39": {
+    "label": "Vata Subtype",
+    "group": "vataSubtype",
+    "control": "checkboxGroup",
+    "subsection": "Sandhi Pariksha (Joint Assessment)"
+  },
+  "joint_6_40": {
+    "label": "Remarks",
+    "group": "remarks",
+    "control": "text",
+    "subsection": "Sandhi Pariksha (Joint Assessment)"
+  },
+  "viralRemarks": {
+    "label": "Viral Remarks *",
+    "group": "viralRemarks",
+    "control": "text"
+  },
+  "joint_7_1": {
+    "label": "HB (g/dL) Result",
+    "group": "hBGDLResult",
+    "control": "number",
+    "subsection": "Laboratory Investigations"
+  },
+  "joint_7_2": {
+    "label": "ESR (mm/hr) Result",
+    "group": "eSRMmHrResult",
+    "control": "number",
+    "subsection": "Laboratory Investigations"
+  },
+  "joint_7_3": {
+    "label": "CRP (mg/L) Result",
+    "group": "cRPMgLResult",
+    "control": "number",
+    "subsection": "Laboratory Investigations"
+  },
+  "joint_7_4": {
+    "label": "RA Factor (IU/mL) Result",
+    "group": "rAFactorIUMLResult",
+    "control": "number",
+    "subsection": "Laboratory Investigations"
+  },
+  "joint_7_5": {
+    "label": "Anti-CCP (U/mL) Result",
+    "group": "antiCCPUMLResult",
+    "control": "number",
+    "subsection": "Laboratory Investigations"
+  },
+  "joint_7_6": {
+    "label": "ANA Result",
+    "group": "aNAResult",
+    "control": "select",
+    "subsection": "Laboratory Investigations"
+  },
+  "joint_7_7": {
+    "label": "S. Uric Acid (mg/dL) Result",
+    "group": "sUricAcidMgDLResult",
+    "control": "number",
+    "subsection": "Laboratory Investigations"
+  },
+  "joint_7_8": {
+    "label": "S. Calcium (mg/dL) Result",
+    "group": "sCalciumMgDLResult",
+    "control": "number",
+    "subsection": "Laboratory Investigations"
+  },
+  "joint_7_9": {
+    "label": "S. Phosphorus (mg/dL) Result",
+    "group": "sPhosphorusMgDLResult",
+    "control": "number",
+    "subsection": "Laboratory Investigations"
+  },
+  "joint_7_10": {
+    "label": "ALP (U/L) Result",
+    "group": "aLPULResult",
+    "control": "number",
+    "subsection": "Laboratory Investigations"
+  },
+  "joint_7_11": {
+    "label": "Vitamin D 25-OH (ng/mL) Result",
+    "group": "vitaminD25OHNgMLResult",
+    "control": "number",
+    "subsection": "Laboratory Investigations"
+  },
+  "joint_7_12": {
+    "label": "HLA-B27 Result",
+    "group": "hLAB27Result",
+    "control": "select",
+    "subsection": "Laboratory Investigations"
+  },
+  "joint_7_13": {
+    "label": "Imaging",
+    "group": "imaging",
+    "control": "checkboxGroup",
+    "subsection": "Laboratory Investigations"
+  },
+  "joint_7_14": {
+    "label": "Imaging",
+    "group": "imaging",
+    "control": "checkboxGroup",
+    "subsection": "Laboratory Investigations"
+  },
+  "joint_7_15": {
+    "label": "Imaging",
+    "group": "imaging",
+    "control": "checkboxGroup",
+    "subsection": "Laboratory Investigations"
+  },
+  "joint_7_16": {
+    "label": "Imaging",
+    "group": "imaging",
+    "control": "checkboxGroup",
+    "subsection": "Laboratory Investigations"
+  },
+  "joint_7_17": {
+    "label": "Imaging",
+    "group": "imaging",
+    "control": "checkboxGroup",
+    "subsection": "Laboratory Investigations"
+  },
+  "joint_7_18": {
+    "label": "Imaging",
+    "group": "imaging",
+    "control": "checkboxGroup",
+    "subsection": "Laboratory Investigations"
+  },
+  "joint_7_19": {
+    "label": "Joint Fluid Analysis",
+    "group": "jointFluidAnalysis",
+    "control": "checkboxGroup",
+    "subsection": "Laboratory Investigations"
+  },
+  "joint_7_20": {
+    "label": "Joint Fluid Analysis",
+    "group": "jointFluidAnalysis",
+    "control": "checkboxGroup",
+    "subsection": "Laboratory Investigations"
+  },
+  "joint_7_21": {
+    "label": "Joint Fluid Analysis",
+    "group": "jointFluidAnalysis",
+    "control": "checkboxGroup",
+    "subsection": "Laboratory Investigations"
+  },
+  "joint_7_22": {
+    "label": "Joint Fluid Analysis",
+    "group": "jointFluidAnalysis",
+    "control": "checkboxGroup",
+    "subsection": "Laboratory Investigations"
+  },
+  "joint_7_23": {
+    "label": "Joint Fluid Analysis",
+    "group": "jointFluidAnalysis",
+    "control": "checkboxGroup",
+    "subsection": "Laboratory Investigations"
+  },
+  "joint_7_24": {
+    "label": "Joint Fluid Analysis",
+    "group": "jointFluidAnalysis",
+    "control": "checkboxGroup",
+    "subsection": "Laboratory Investigations"
+  },
+  "joint_7_25": {
+    "label": "Synovial Biopsy / Other",
+    "group": "synovialBiopsyOther",
+    "control": "checkboxGroup",
+    "subsection": "Laboratory Investigations"
+  },
+  "joint_7_26": {
+    "label": "Synovial Biopsy / Other",
+    "group": "synovialBiopsyOther",
+    "control": "checkboxGroup",
+    "subsection": "Laboratory Investigations"
+  },
+  "joint_7_27": {
+    "label": "Synovial Biopsy / Other",
+    "group": "synovialBiopsyOther",
+    "control": "checkboxGroup",
+    "subsection": "Laboratory Investigations"
+  },
+  "joint_7_28": {
+    "label": "Synovial Biopsy / Other",
+    "group": "synovialBiopsyOther",
+    "control": "checkboxGroup",
+    "subsection": "Laboratory Investigations"
+  },
+  "joint_7_29": {
+    "label": "Others (specify)",
+    "group": "othersSpecify",
+    "control": "text",
+    "subsection": "Laboratory Investigations"
+  },
+  "joint_7_30": {
+    "label": "Radiological Grade",
+    "group": "radiologicalGrade",
+    "control": "select",
+    "subsection": "Laboratory Investigations"
+  },
+  "joint_7_31": {
+    "label": "KL Grade (if OA)",
+    "group": "kLGradeIfOA",
+    "control": "select",
+    "subsection": "Laboratory Investigations"
+  },
+  "joint_7_32": {
+    "label": "Remarks",
+    "group": "remarks",
+    "control": "text",
+    "subsection": "Laboratory Investigations"
+  },
+  "joint_8_1": {
+    "label": "Roga (Disease)",
+    "group": "rogaDisease",
+    "control": "checkboxGroup",
+    "subsection": "🌿 Ayurveda Diagnosis"
+  },
+  "joint_8_2": {
+    "label": "Roga (Disease)",
+    "group": "rogaDisease",
+    "control": "checkboxGroup",
+    "subsection": "🌿 Ayurveda Diagnosis"
+  },
+  "joint_8_3": {
+    "label": "Roga (Disease)",
+    "group": "rogaDisease",
+    "control": "checkboxGroup",
+    "subsection": "🌿 Ayurveda Diagnosis"
+  },
+  "joint_8_4": {
+    "label": "Roga (Disease)",
+    "group": "rogaDisease",
+    "control": "checkboxGroup",
+    "subsection": "🌿 Ayurveda Diagnosis"
+  },
+  "joint_8_5": {
+    "label": "Roga (Disease)",
+    "group": "rogaDisease",
+    "control": "checkboxGroup",
+    "subsection": "🌿 Ayurveda Diagnosis"
+  },
+  "joint_8_6": {
+    "label": "Roga (Disease)",
+    "group": "rogaDisease",
+    "control": "checkboxGroup",
+    "subsection": "🌿 Ayurveda Diagnosis"
+  },
+  "joint_8_7": {
+    "label": "Roga (Disease)",
+    "group": "rogaDisease",
+    "control": "checkboxGroup",
+    "subsection": "🌿 Ayurveda Diagnosis"
+  },
+  "joint_8_8": {
+    "label": "Roga (Disease)",
+    "group": "rogaDisease",
+    "control": "checkboxGroup",
+    "subsection": "🌿 Ayurveda Diagnosis"
+  },
+  "joint_8_9": {
+    "label": "Roga Nidana",
+    "group": "rogaNidana",
+    "control": "text",
+    "subsection": "🌿 Ayurveda Diagnosis"
+  },
+  "joint_8_10": {
+    "label": "Upadrava",
+    "group": "upadrava",
+    "control": "text",
+    "subsection": "🌿 Ayurveda Diagnosis"
+  },
+  "joint_8_11": {
+    "label": "Samprapti Ghataka",
+    "group": "sampraptiGhataka",
+    "control": "text",
+    "subsection": "🌿 Ayurveda Diagnosis"
+  },
+  "joint_8_12": {
+    "label": "Chikitsa Sutra",
+    "group": "chikitsaSutra",
+    "control": "text",
+    "subsection": "🌿 Ayurveda Diagnosis"
+  },
+  "joint_8_13": {
+    "label": "Provisional Diagnosis",
+    "group": "provisionalDiagnosis",
+    "control": "checkboxGroup",
+    "subsection": "⚖ Modern Diagnosis"
+  },
+  "joint_8_14": {
+    "label": "Provisional Diagnosis",
+    "group": "provisionalDiagnosis",
+    "control": "checkboxGroup",
+    "subsection": "⚖ Modern Diagnosis"
+  },
+  "joint_8_15": {
+    "label": "Provisional Diagnosis",
+    "group": "provisionalDiagnosis",
+    "control": "checkboxGroup",
+    "subsection": "⚖ Modern Diagnosis"
+  },
+  "joint_8_16": {
+    "label": "Provisional Diagnosis",
+    "group": "provisionalDiagnosis",
+    "control": "checkboxGroup",
+    "subsection": "⚖ Modern Diagnosis"
+  },
+  "joint_8_17": {
+    "label": "Provisional Diagnosis",
+    "group": "provisionalDiagnosis",
+    "control": "checkboxGroup",
+    "subsection": "⚖ Modern Diagnosis"
+  },
+  "joint_8_18": {
+    "label": "Provisional Diagnosis",
+    "group": "provisionalDiagnosis",
+    "control": "checkboxGroup",
+    "subsection": "⚖ Modern Diagnosis"
+  },
+  "joint_8_19": {
+    "label": "Provisional Diagnosis",
+    "group": "provisionalDiagnosis",
+    "control": "checkboxGroup",
+    "subsection": "⚖ Modern Diagnosis"
+  },
+  "joint_8_20": {
+    "label": "Provisional Diagnosis",
+    "group": "provisionalDiagnosis",
+    "control": "checkboxGroup",
+    "subsection": "⚖ Modern Diagnosis"
+  },
+  "joint_8_21": {
+    "label": "Etiology",
+    "group": "etiology",
+    "control": "checkboxGroup",
+    "subsection": "⚖ Modern Diagnosis"
+  },
+  "joint_8_22": {
+    "label": "Etiology",
+    "group": "etiology",
+    "control": "checkboxGroup",
+    "subsection": "⚖ Modern Diagnosis"
+  },
+  "joint_8_23": {
+    "label": "Etiology",
+    "group": "etiology",
+    "control": "checkboxGroup",
+    "subsection": "⚖ Modern Diagnosis"
+  },
+  "joint_8_24": {
+    "label": "Etiology",
+    "group": "etiology",
+    "control": "checkboxGroup",
+    "subsection": "⚖ Modern Diagnosis"
+  },
+  "joint_8_25": {
+    "label": "Etiology",
+    "group": "etiology",
+    "control": "checkboxGroup",
+    "subsection": "⚖ Modern Diagnosis"
+  },
+  "joint_8_26": {
+    "label": "Etiology",
+    "group": "etiology",
+    "control": "checkboxGroup",
+    "subsection": "⚖ Modern Diagnosis"
+  },
+  "joint_8_27": {
+    "label": "Differential Diagnosis",
+    "group": "differentialDiagnosis",
+    "control": "text",
+    "subsection": "⚖ Modern Diagnosis"
+  },
+  "joint_8_28": {
+    "label": "ICD-10 Code",
+    "group": "iCD10Code",
+    "control": "text",
+    "subsection": "⚖ Modern Diagnosis"
+  },
+  "joint_8_29": {
+    "label": "Remarks",
+    "group": "remarks",
+    "control": "text",
+    "subsection": "⚖ Modern Diagnosis"
+  },
+  "joint_9_1": {
+    "label": "Shodhana / Shamana",
+    "group": "shodhanaShamana",
+    "control": "checkboxGroup",
+    "subsection": "🌿 Ayurveda Treatment Plan"
+  },
+  "joint_9_2": {
+    "label": "Shodhana / Shamana",
+    "group": "shodhanaShamana",
+    "control": "checkboxGroup",
+    "subsection": "🌿 Ayurveda Treatment Plan"
+  },
+  "joint_9_3": {
+    "label": "Shodhana / Shamana",
+    "group": "shodhanaShamana",
+    "control": "checkboxGroup",
+    "subsection": "🌿 Ayurveda Treatment Plan"
+  },
+  "joint_9_4": {
+    "label": "Shodhana / Shamana",
+    "group": "shodhanaShamana",
+    "control": "checkboxGroup",
+    "subsection": "🌿 Ayurveda Treatment Plan"
+  },
+  "joint_9_5": {
+    "label": "Shodhana / Shamana",
+    "group": "shodhanaShamana",
+    "control": "checkboxGroup",
+    "subsection": "🌿 Ayurveda Treatment Plan"
+  },
+  "joint_9_6": {
+    "label": "Shodhana / Shamana",
+    "group": "shodhanaShamana",
+    "control": "checkboxGroup",
+    "subsection": "🌿 Ayurveda Treatment Plan"
+  },
+  "joint_9_7": {
+    "label": "Shodhana / Shamana",
+    "group": "shodhanaShamana",
+    "control": "checkboxGroup",
+    "subsection": "🌿 Ayurveda Treatment Plan"
+  },
+  "joint_9_8": {
+    "label": "Shodhana / Shamana",
+    "group": "shodhanaShamana",
+    "control": "checkboxGroup",
+    "subsection": "🌿 Ayurveda Treatment Plan"
+  },
+  "joint_9_9": {
+    "label": "Shodhana / Shamana",
+    "group": "shodhanaShamana",
+    "control": "checkboxGroup",
+    "subsection": "🌿 Ayurveda Treatment Plan"
+  },
+  "joint_9_10": {
+    "label": "Shodhana / Shamana",
+    "group": "shodhanaShamana",
+    "control": "checkboxGroup",
+    "subsection": "🌿 Ayurveda Treatment Plan"
+  },
+  "joint_9_11": {
+    "label": "Shodhana / Shamana",
+    "group": "shodhanaShamana",
+    "control": "checkboxGroup",
+    "subsection": "🌿 Ayurveda Treatment Plan"
+  },
+  "joint_9_12": {
+    "label": "Shodhana / Shamana",
+    "group": "shodhanaShamana",
+    "control": "checkboxGroup",
+    "subsection": "🌿 Ayurveda Treatment Plan"
+  },
+  "joint_9_13": {
+    "label": "Internal Medicine",
+    "group": "internalMedicine",
+    "control": "text",
+    "subsection": "🌿 Ayurveda Treatment Plan"
+  },
+  "joint_9_14": {
+    "label": "External Applications",
+    "group": "externalApplications",
+    "control": "text",
+    "subsection": "🌿 Ayurveda Treatment Plan"
+  },
+  "joint_9_15": {
+    "label": "Pathya / Ahara (Diet)",
+    "group": "pathyaAharaDiet",
+    "control": "text",
+    "subsection": "🌿 Ayurveda Treatment Plan"
+  },
+  "joint_9_16": {
+    "label": "Apathya (Avoid)",
+    "group": "apathyaAvoid",
+    "control": "text",
+    "subsection": "🌿 Ayurveda Treatment Plan"
+  },
+  "joint_9_17": {
+    "label": "Vihara / Lifestyle",
+    "group": "viharaLifestyle",
+    "control": "text",
+    "subsection": "🌿 Ayurveda Treatment Plan"
+  },
+  "joint_9_18": {
+    "label": "Pharmacotherapy",
+    "group": "pharmacotherapy",
+    "control": "text",
+    "subsection": "⚖ Modern Treatment Plan"
+  },
+  "joint_9_19": {
+    "label": "Intervention / Procedure",
+    "group": "interventionProcedure",
+    "control": "checkboxGroup",
+    "subsection": "⚖ Modern Treatment Plan"
+  },
+  "joint_9_20": {
+    "label": "Intervention / Procedure",
+    "group": "interventionProcedure",
+    "control": "checkboxGroup",
+    "subsection": "⚖ Modern Treatment Plan"
+  },
+  "joint_9_21": {
+    "label": "Intervention / Procedure",
+    "group": "interventionProcedure",
+    "control": "checkboxGroup",
+    "subsection": "⚖ Modern Treatment Plan"
+  },
+  "joint_9_22": {
+    "label": "Intervention / Procedure",
+    "group": "interventionProcedure",
+    "control": "checkboxGroup",
+    "subsection": "⚖ Modern Treatment Plan"
+  },
+  "joint_9_23": {
+    "label": "Intervention / Procedure",
+    "group": "interventionProcedure",
+    "control": "checkboxGroup",
+    "subsection": "⚖ Modern Treatment Plan"
+  },
+  "joint_9_24": {
+    "label": "Intervention / Procedure",
+    "group": "interventionProcedure",
+    "control": "checkboxGroup",
+    "subsection": "⚖ Modern Treatment Plan"
+  },
+  "joint_9_25": {
+    "label": "Physiotherapy Plan",
+    "group": "physiotherapyPlan",
+    "control": "text",
+    "subsection": "⚖ Modern Treatment Plan"
+  },
+  "joint_9_26": {
+    "label": "Activity Modification",
+    "group": "activityModification",
+    "control": "text",
+    "subsection": "⚖ Modern Treatment Plan"
+  },
+  "joint_9_27": {
+    "label": "Supportive Care",
+    "group": "supportiveCare",
+    "control": "text",
+    "subsection": "⚖ Modern Treatment Plan"
+  },
+  "joint_9_28": {
+    "label": "Dietary Advice",
+    "group": "dietaryAdvice",
+    "control": "text",
+    "subsection": "⚖ Modern Treatment Plan"
+  },
+  "joint_9_29": {
+    "label": "Lifestyle Advice",
+    "group": "lifestyleAdvice",
+    "control": "text",
+    "subsection": "⚖ Modern Treatment Plan"
+  },
+  "joint_9_30": {
+    "label": "Remarks",
+    "group": "remarks",
+    "control": "text",
+    "subsection": "⚖ Modern Treatment Plan"
+  },
+  "joint_10_1": {
+    "label": "Hot swollen joint + fever (septic)",
+    "group": "hotSwollenJointFeverSeptic",
+    "control": "checkboxGroup",
+    "subsection": "Red Flags → Refer (खतरे के संकेत)"
+  },
+  "joint_10_2": {
+    "label": "Hot swollen joint + fever (septic)",
+    "group": "hotSwollenJointFeverSeptic",
+    "control": "checkboxGroup",
+    "subsection": "Red Flags → Refer (खतरे के संकेत)"
+  },
+  "joint_10_3": {
+    "label": "Hot swollen joint + fever (septic)",
+    "group": "hotSwollenJointFeverSeptic",
+    "control": "checkboxGroup",
+    "subsection": "Red Flags → Refer (खतरे के संकेत)"
+  },
+  "joint_10_4": {
+    "label": "Hot swollen joint + fever (septic)",
+    "group": "hotSwollenJointFeverSeptic",
+    "control": "checkboxGroup",
+    "subsection": "Red Flags → Refer (खतरे के संकेत)"
+  },
+  "joint_10_5": {
+    "label": "Hot swollen joint + fever (septic)",
+    "group": "hotSwollenJointFeverSeptic",
+    "control": "checkboxGroup",
+    "subsection": "Red Flags → Refer (खतरे के संकेत)"
+  },
+  "joint_10_6": {
+    "label": "Hot swollen joint + fever (septic)",
+    "group": "hotSwollenJointFeverSeptic",
+    "control": "checkboxGroup",
+    "subsection": "Red Flags → Refer (खतरे के संकेत)"
+  },
+  "joint_10_7": {
+    "label": "Plan",
+    "group": "plan",
+    "control": "select",
+    "subsection": "Red Flags → Refer (खतरे के संकेत)"
+  },
+  "joint_10_8": {
+    "label": "Warning Signs Explained",
+    "group": "warningSignsExplained",
+    "control": "select",
+    "subsection": "Red Flags → Refer (खतरे के संकेत)"
+  },
+  "joint_10_9": {
+    "label": "Follow-up Date",
+    "group": "followUpDate",
+    "control": "date",
+    "subsection": "Red Flags → Refer (खतरे के संकेत)"
+  },
+  "joint_10_10": {
+    "label": "Diet",
+    "group": "diet",
+    "control": "text",
+    "subsection": "Red Flags → Refer (खतरे के संकेत)"
+  },
+  "joint_10_11": {
+    "label": "Activity",
+    "group": "activity",
+    "control": "text",
+    "subsection": "Red Flags → Refer (खतरे के संकेत)"
+  },
+  "joint_10_12": {
+    "label": "Next Investigations",
+    "group": "nextInvestigations",
+    "control": "text",
+    "subsection": "Red Flags → Refer (खतरे के संकेत)"
+  },
+  "joint_10_13": {
+    "label": "Referral",
+    "group": "referral",
+    "control": "text",
+    "subsection": "Red Flags → Refer (खतरे के संकेत)"
+  },
+  "joint_10_14": {
+    "label": "Remarks",
+    "group": "remarks",
+    "control": "text",
+    "subsection": "Red Flags → Refer (खतरे के संकेत)"
+  },
+  "liver_1_1": {
+    "label": "Chief Complaints",
+    "group": "chiefComplaints",
+    "control": "checkboxGroup"
+  },
+  "liver_1_2": {
+    "label": "Chief Complaints",
+    "group": "chiefComplaints",
+    "control": "checkboxGroup"
+  },
+  "liver_1_3": {
+    "label": "Chief Complaints",
+    "group": "chiefComplaints",
+    "control": "checkboxGroup"
+  },
+  "liver_1_4": {
+    "label": "Chief Complaints",
+    "group": "chiefComplaints",
+    "control": "checkboxGroup"
+  },
+  "liver_1_5": {
+    "label": "Chief Complaints",
+    "group": "chiefComplaints",
+    "control": "checkboxGroup"
+  },
+  "liver_1_6": {
+    "label": "Chief Complaints",
+    "group": "chiefComplaints",
+    "control": "checkboxGroup"
+  },
+  "liver_1_7": {
+    "label": "Chief Complaints",
+    "group": "chiefComplaints",
+    "control": "checkboxGroup"
+  },
+  "liver_1_8": {
+    "label": "Chief Complaints",
+    "group": "chiefComplaints",
+    "control": "checkboxGroup"
+  },
+  "liver_1_9": {
+    "label": "Chief Complaints",
+    "group": "chiefComplaints",
+    "control": "checkboxGroup"
+  },
+  "liver_1_10": {
+    "label": "Chief Complaints",
+    "group": "chiefComplaints",
+    "control": "checkboxGroup"
+  },
+  "liver_1_11": {
+    "label": "Chief Complaints",
+    "group": "chiefComplaints",
+    "control": "checkboxGroup"
+  },
+  "liver_1_12": {
+    "label": "Chief Complaints",
+    "group": "chiefComplaints",
+    "control": "checkboxGroup"
+  },
+  "liver_1_13": {
+    "label": "Chief Complaints",
+    "group": "chiefComplaints",
+    "control": "checkboxGroup"
+  },
+  "liver_1_14": {
+    "label": "Chief Complaints",
+    "group": "chiefComplaints",
+    "control": "checkboxGroup"
+  },
+  "liver_1_15": {
+    "label": "Chief Complaints",
+    "group": "chiefComplaints",
+    "control": "checkboxGroup"
+  },
+  "liver_1_16": {
+    "label": "Chief Complaints",
+    "group": "chiefComplaints",
+    "control": "checkboxGroup"
+  },
+  "liver_1_17": {
+    "label": "Other complaints",
+    "group": "otherComplaints",
+    "control": "text"
+  },
+  "liver_1_18": {
+    "label": "Duration & Details",
+    "group": "durationDetails",
+    "control": "text"
+  },
+  "liver_1_19": {
+    "label": "Remarks",
+    "group": "remarks",
+    "control": "text"
+  },
+  "liver_2_1": {
+    "label": "HOPI: History of Present Illness",
+    "group": "hOPIHistoryOfPresentIllness",
+    "control": "text"
+  },
+  "liver_2_2": {
+    "label": "Alcohol History",
+    "group": "alcoholHistory",
+    "control": "select"
+  },
+  "liver_2_3": {
+    "label": "Alcohol History Remarks",
+    "group": "alcoholHistoryRemarks",
+    "control": "text"
+  },
+  "liver_2_4": {
+    "label": "Blood Transfusion H/O",
+    "group": "bloodTransfusionHO",
+    "control": "select"
+  },
+  "liver_2_5": {
+    "label": "Blood Transfusion H/O Remarks",
+    "group": "bloodTransfusionHORemarks",
+    "control": "text"
+  },
+  "liver_2_6": {
+    "label": "Qty/Day & Duration",
+    "group": "qtyDayDuration",
+    "control": "text"
+  },
+  "liver_2_7": {
+    "label": "Drug / Herbal H/O",
+    "group": "drugHerbalHO",
+    "control": "text"
+  },
+  "liver_2_8": {
+    "label": "Family H/O Liver Disease",
+    "group": "familyHOLiverDisease",
+    "control": "text"
+  },
+  "liver_2_9": {
+    "label": "Remarks",
+    "group": "remarks",
+    "control": "text"
+  },
+  "liver_3_1": {
+    "label": "Findings",
+    "group": "findings",
+    "control": "checkboxGroup"
+  },
+  "liver_3_2": {
+    "label": "Findings",
+    "group": "findings",
+    "control": "checkboxGroup"
+  },
+  "liver_3_3": {
+    "label": "Findings",
+    "group": "findings",
+    "control": "checkboxGroup"
+  },
+  "liver_3_4": {
+    "label": "Findings",
+    "group": "findings",
+    "control": "checkboxGroup"
+  },
+  "liver_3_5": {
+    "label": "Findings",
+    "group": "findings",
+    "control": "checkboxGroup"
+  },
+  "liver_3_6": {
+    "label": "Findings",
+    "group": "findings",
+    "control": "checkboxGroup"
+  },
+  "liver_3_7": {
+    "label": "Findings",
+    "group": "findings",
+    "control": "checkboxGroup"
+  },
+  "liver_3_8": {
+    "label": "Findings",
+    "group": "findings",
+    "control": "checkboxGroup"
+  },
+  "liver_3_9": {
+    "label": "Findings",
+    "group": "findings",
+    "control": "checkboxGroup"
+  },
+  "liver_3_10": {
+    "label": "Findings",
+    "group": "findings",
+    "control": "checkboxGroup"
+  },
+  "liver_3_11": {
+    "label": "Findings",
+    "group": "findings",
+    "control": "checkboxGroup"
+  },
+  "liver_3_12": {
+    "label": "Findings",
+    "group": "findings",
+    "control": "checkboxGroup"
+  },
+  "liver_3_13": {
+    "label": "Findings",
+    "group": "findings",
+    "control": "checkboxGroup"
+  },
+  "liver_3_14": {
+    "label": "Findings",
+    "group": "findings",
+    "control": "checkboxGroup"
+  },
+  "liver_3_15": {
+    "label": "Findings",
+    "group": "findings",
+    "control": "checkboxGroup"
+  },
+  "liver_3_16": {
+    "label": "Findings",
+    "group": "findings",
+    "control": "checkboxGroup"
+  },
+  "liver_3_17": {
+    "label": "Remarks",
+    "group": "remarks",
+    "control": "text"
+  },
+  "liver_4_1": {
+    "label": "Inspection",
+    "group": "inspection",
+    "control": "text"
+  },
+  "liver_4_2": {
+    "label": "Liver — Size (cm below costal margin)",
+    "group": "liverSizeCmBelowCostalMargin",
+    "control": "number",
+    "subsection": "Liver"
+  },
+  "liver_4_3": {
+    "label": "Consistency",
+    "group": "consistency",
+    "control": "select",
+    "subsection": "Liver"
+  },
+  "liver_4_4": {
+    "label": "Consistency Remarks",
+    "group": "consistencyRemarks",
+    "control": "text",
+    "subsection": "Liver"
+  },
+  "liver_4_5": {
+    "label": "Surface",
+    "group": "surface",
+    "control": "select",
+    "subsection": "Liver"
+  },
+  "liver_4_6": {
+    "label": "Surface Remarks",
+    "group": "surfaceRemarks",
+    "control": "text",
+    "subsection": "Liver"
+  },
+  "liver_4_7": {
+    "label": "Tenderness",
+    "group": "tenderness",
+    "control": "select",
+    "subsection": "Liver"
+  },
+  "liver_4_8": {
+    "label": "Tenderness Remarks",
+    "group": "tendernessRemarks",
+    "control": "text",
+    "subsection": "Liver"
+  },
+  "liver_4_9": {
+    "label": "Edge",
+    "group": "edge",
+    "control": "select",
+    "subsection": "Liver"
+  },
+  "liver_4_10": {
+    "label": "Edge Remarks",
+    "group": "edgeRemarks",
+    "control": "text",
+    "subsection": "Liver"
+  },
+  "liver_4_11": {
+    "label": "Spleen",
+    "group": "spleen",
+    "control": "select",
+    "subsection": "Spleen"
+  },
+  "liver_4_12": {
+    "label": "cm below LCM",
+    "group": "cmBelowLCM",
+    "control": "number",
+    "subsection": "Spleen"
+  },
+  "liver_4_13": {
+    "label": "Liver span (cm)",
+    "group": "liverSpanCm",
+    "control": "number",
+    "subsection": "Percussion"
+  },
+  "liver_4_14": {
+    "label": "Shifting dullness",
+    "group": "shiftingDullness",
+    "control": "select",
+    "subsection": "Percussion"
+  },
+  "liver_4_15": {
+    "label": "Shifting dullness Remarks",
+    "group": "shiftingDullnessRemarks",
+    "control": "text",
+    "subsection": "Percussion"
+  },
+  "liver_4_16": {
+    "label": "Fluid thrill",
+    "group": "fluidThrill",
+    "control": "select",
+    "subsection": "Percussion"
+  },
+  "liver_4_17": {
+    "label": "Fluid thrill Remarks",
+    "group": "fluidThrillRemarks",
+    "control": "text",
+    "subsection": "Percussion"
+  },
+  "liver_4_18": {
+    "label": "Puddle sign",
+    "group": "puddleSign",
+    "control": "select",
+    "subsection": "Percussion"
+  },
+  "liver_4_19": {
+    "label": "Puddle sign Remarks",
+    "group": "puddleSignRemarks",
+    "control": "text",
+    "subsection": "Percussion"
+  },
+  "liver_4_20": {
+    "label": "Remarks",
+    "group": "remarks",
+    "control": "text",
+    "subsection": "Percussion"
+  },
+  "liver_5_1": {
+    "label": "Prakriti",
+    "group": "prakriti",
+    "control": "select",
+    "subsection": "Prakriti & Dosha Analysis"
+  },
+  "liver_5_2": {
+    "label": "Vikriti (Vitiated)",
+    "group": "vikritiVitiated",
+    "control": "checkboxGroup",
+    "subsection": "Prakriti & Dosha Analysis"
+  },
+  "liver_5_3": {
+    "label": "Vikriti (Vitiated)",
+    "group": "vikritiVitiated",
+    "control": "checkboxGroup",
+    "subsection": "Prakriti & Dosha Analysis"
+  },
+  "liver_5_4": {
+    "label": "Vikriti (Vitiated)",
+    "group": "vikritiVitiated",
+    "control": "checkboxGroup",
+    "subsection": "Prakriti & Dosha Analysis"
+  },
+  "liver_5_5": {
+    "label": "Agni",
+    "group": "agni",
+    "control": "select",
+    "subsection": "Prakriti & Dosha Analysis"
+  },
+  "liver_5_6": {
+    "label": "Ama",
+    "group": "ama",
+    "control": "select",
+    "subsection": "Prakriti & Dosha Analysis"
+  },
+  "liver_5_7": {
+    "label": "Roga / Rogi Bala",
+    "group": "rogaRogiBala",
+    "control": "select",
+    "subsection": "Prakriti & Dosha Analysis"
+  },
+  "liver_5_8": {
+    "label": "Koshta",
+    "group": "koshta",
+    "control": "select",
+    "subsection": "Prakriti & Dosha Analysis"
+  },
+  "liver_5_9": {
+    "label": "Srotas",
+    "group": "srotas",
+    "control": "checkboxGroup",
+    "subsection": "Prakriti & Dosha Analysis"
+  },
+  "liver_5_10": {
+    "label": "Srotas",
+    "group": "srotas",
+    "control": "checkboxGroup",
+    "subsection": "Prakriti & Dosha Analysis"
+  },
+  "liver_5_11": {
+    "label": "Srotas",
+    "group": "srotas",
+    "control": "checkboxGroup",
+    "subsection": "Prakriti & Dosha Analysis"
+  },
+  "liver_5_12": {
+    "label": "Dushya (Tissues Affected)",
+    "group": "dushyaTissuesAffected",
+    "control": "checkboxGroup",
+    "subsection": "Prakriti & Dosha Analysis"
+  },
+  "liver_5_13": {
+    "label": "Dushya (Tissues Affected)",
+    "group": "dushyaTissuesAffected",
+    "control": "checkboxGroup",
+    "subsection": "Prakriti & Dosha Analysis"
+  },
+  "liver_5_14": {
+    "label": "Dushya (Tissues Affected)",
+    "group": "dushyaTissuesAffected",
+    "control": "checkboxGroup",
+    "subsection": "Prakriti & Dosha Analysis"
+  },
+  "liver_5_15": {
+    "label": "Dushya (Tissues Affected)",
+    "group": "dushyaTissuesAffected",
+    "control": "checkboxGroup",
+    "subsection": "Prakriti & Dosha Analysis"
+  },
+  "liver_5_16": {
+    "label": "Dushya (Tissues Affected)",
+    "group": "dushyaTissuesAffected",
+    "control": "checkboxGroup",
+    "subsection": "Prakriti & Dosha Analysis"
+  },
+  "liver_5_17": {
+    "label": "Nidana (Etiology)",
+    "group": "nidanaEtiology",
+    "control": "checkboxGroup",
+    "subsection": "Prakriti & Dosha Analysis"
+  },
+  "liver_5_18": {
+    "label": "Nidana (Etiology)",
+    "group": "nidanaEtiology",
+    "control": "checkboxGroup",
+    "subsection": "Prakriti & Dosha Analysis"
+  },
+  "liver_5_19": {
+    "label": "Nidana (Etiology)",
+    "group": "nidanaEtiology",
+    "control": "checkboxGroup",
+    "subsection": "Prakriti & Dosha Analysis"
+  },
+  "liver_5_20": {
+    "label": "Nidana (Etiology)",
+    "group": "nidanaEtiology",
+    "control": "checkboxGroup",
+    "subsection": "Prakriti & Dosha Analysis"
+  },
+  "liver_5_21": {
+    "label": "Nidana (Etiology)",
+    "group": "nidanaEtiology",
+    "control": "checkboxGroup",
+    "subsection": "Prakriti & Dosha Analysis"
+  },
+  "liver_5_22": {
+    "label": "Samprapti",
+    "group": "samprapti",
+    "control": "text",
+    "subsection": "Prakriti & Dosha Analysis"
+  },
+  "liver_5_23": {
+    "label": "Nadi Pariksha",
+    "group": "nadiPariksha",
+    "control": "text",
+    "subsection": "Prakriti & Dosha Analysis"
+  },
+  "liver_5_24": {
+    "label": "Jihva / Netra Pariksha",
+    "group": "jihvaNetraPariksha",
+    "control": "text",
+    "subsection": "Prakriti & Dosha Analysis"
+  },
+  "liver_5_25": {
+    "label": "Mala / Mutra",
+    "group": "malaMutra",
+    "control": "text",
+    "subsection": "Prakriti & Dosha Analysis"
+  },
+  "liver_5_26": {
+    "label": "Remarks",
+    "group": "remarks",
+    "control": "text",
+    "subsection": "Prakriti & Dosha Analysis"
+  },
+  "liver_6_1": {
+    "label": "HB (g/dL) Result",
+    "group": "hBGDLResult",
+    "control": "number",
+    "subsection": "Laboratory Investigations"
+  },
+  "liver_6_2": {
+    "label": "T. Bilirubin Result",
+    "group": "tBilirubinResult",
+    "control": "number",
+    "subsection": "Laboratory Investigations"
+  },
+  "liver_6_3": {
+    "label": "D. Bilirubin Result",
+    "group": "dBilirubinResult",
+    "control": "number",
+    "subsection": "Laboratory Investigations"
+  },
+  "liver_6_4": {
+    "label": "SGOT (AST) Result",
+    "group": "sGOTASTResult",
+    "control": "number",
+    "subsection": "Laboratory Investigations"
+  },
+  "liver_6_5": {
+    "label": "SGPT (ALT) Result",
+    "group": "sGPTALTResult",
+    "control": "number",
+    "subsection": "Laboratory Investigations"
+  },
+  "liver_6_6": {
+    "label": "ALP Result",
+    "group": "aLPResult",
+    "control": "number",
+    "subsection": "Laboratory Investigations"
+  },
+  "liver_6_7": {
+    "label": "GGT Result",
+    "group": "gGTResult",
+    "control": "number",
+    "subsection": "Laboratory Investigations"
+  },
+  "liver_6_8": {
+    "label": "S. Albumin Result",
+    "group": "sAlbuminResult",
+    "control": "number",
+    "subsection": "Laboratory Investigations"
+  },
+  "liver_6_9": {
+    "label": "PT / INR Result",
+    "group": "pTINRResult",
+    "control": "number",
+    "subsection": "Laboratory Investigations"
+  },
+  "liver_6_10": {
+    "label": "Platelets Result",
+    "group": "plateletsResult",
+    "control": "number",
+    "subsection": "Laboratory Investigations"
+  },
+  "liver_6_11": {
+    "label": "Creatinine Result",
+    "group": "creatinineResult",
+    "control": "number",
+    "subsection": "Laboratory Investigations"
+  },
+  "liver_6_12": {
+    "label": "Na⁺ / K⁺ Result",
+    "group": "naKResult",
+    "control": "number",
+    "subsection": "Laboratory Investigations"
+  },
+  "liver_6_13": {
+    "label": "Na⁺ / K⁺ Result",
+    "group": "naKResult2",
+    "control": "number",
+    "subsection": "Laboratory Investigations"
+  },
+  "liver_6_14": {
+    "label": "Viral Markers",
+    "group": "viralMarkers",
+    "control": "checkboxGroup",
+    "subsection": "Laboratory Investigations"
+  },
+  "liver_6_15": {
+    "label": "Viral Markers",
+    "group": "viralMarkers",
+    "control": "checkboxGroup",
+    "subsection": "Laboratory Investigations"
+  },
+  "liver_6_16": {
+    "label": "Viral Markers",
+    "group": "viralMarkers",
+    "control": "checkboxGroup",
+    "subsection": "Laboratory Investigations"
+  },
+  "liver_6_17": {
+    "label": "Viral Markers",
+    "group": "viralMarkers",
+    "control": "checkboxGroup",
+    "subsection": "Laboratory Investigations"
+  },
+  "liver_6_18": {
+    "label": "Viral Markers",
+    "group": "viralMarkers",
+    "control": "checkboxGroup",
+    "subsection": "Laboratory Investigations"
+  },
+  "liver_6_19": {
+    "label": "Viral Markers",
+    "group": "viralMarkers",
+    "control": "checkboxGroup",
+    "subsection": "Laboratory Investigations"
+  },
+  "liver_6_20": {
+    "label": "Viral Markers",
+    "group": "viralMarkers",
+    "control": "checkboxGroup",
+    "subsection": "Laboratory Investigations"
+  },
+  "liver_6_21": {
+    "label": "Viral Markers",
+    "group": "viralMarkers",
+    "control": "checkboxGroup",
+    "subsection": "Laboratory Investigations"
+  },
+  "liver_6_22": {
+    "label": "Imaging",
+    "group": "imaging",
+    "control": "checkboxGroup",
+    "subsection": "Laboratory Investigations"
+  },
+  "liver_6_23": {
+    "label": "Imaging",
+    "group": "imaging",
+    "control": "checkboxGroup",
+    "subsection": "Laboratory Investigations"
+  },
+  "liver_6_24": {
+    "label": "Imaging",
+    "group": "imaging",
+    "control": "checkboxGroup",
+    "subsection": "Laboratory Investigations"
+  },
+  "liver_6_25": {
+    "label": "Imaging",
+    "group": "imaging",
+    "control": "checkboxGroup",
+    "subsection": "Laboratory Investigations"
+  },
+  "liver_6_26": {
+    "label": "Imaging",
+    "group": "imaging",
+    "control": "checkboxGroup",
+    "subsection": "Laboratory Investigations"
+  },
+  "liver_6_27": {
+    "label": "Imaging",
+    "group": "imaging",
+    "control": "checkboxGroup",
+    "subsection": "Laboratory Investigations"
+  },
+  "liver_6_28": {
+    "label": "Additional",
+    "group": "additional",
+    "control": "checkboxGroup",
+    "subsection": "Laboratory Investigations"
+  },
+  "liver_6_29": {
+    "label": "Additional",
+    "group": "additional",
+    "control": "checkboxGroup",
+    "subsection": "Laboratory Investigations"
+  },
+  "liver_6_30": {
+    "label": "Additional",
+    "group": "additional",
+    "control": "checkboxGroup",
+    "subsection": "Laboratory Investigations"
+  },
+  "liver_6_31": {
+    "label": "Additional",
+    "group": "additional",
+    "control": "checkboxGroup",
+    "subsection": "Laboratory Investigations"
+  },
+  "liver_6_32": {
+    "label": "Additional",
+    "group": "additional",
+    "control": "checkboxGroup",
+    "subsection": "Laboratory Investigations"
+  },
+  "liver_6_33": {
+    "label": "Additional",
+    "group": "additional",
+    "control": "checkboxGroup",
+    "subsection": "Laboratory Investigations"
+  },
+  "liver_6_34": {
+    "label": "Others (specify)",
+    "group": "othersSpecify",
+    "control": "text",
+    "subsection": "Laboratory Investigations"
+  },
+  "liver_6_35": {
+    "label": "Child-Pugh Score",
+    "group": "childPughScore",
+    "control": "select",
+    "subsection": "Laboratory Investigations"
+  },
+  "liver_6_36": {
+    "label": "MELD Score",
+    "group": "mELDScore",
+    "control": "text",
+    "subsection": "Laboratory Investigations"
+  },
+  "liver_6_37": {
+    "label": "Remarks",
+    "group": "remarks",
+    "control": "text",
+    "subsection": "Laboratory Investigations"
+  },
+  "liver_7_1": {
+    "label": "Roga Nidana",
+    "group": "rogaNidana",
+    "control": "text",
+    "subsection": "🌿 Ayurveda Diagnosis"
+  },
+  "liver_7_2": {
+    "label": "Roga (Disease)",
+    "group": "rogaDisease",
+    "control": "checkboxGroup",
+    "subsection": "🌿 Ayurveda Diagnosis"
+  },
+  "liver_7_3": {
+    "label": "Roga (Disease)",
+    "group": "rogaDisease",
+    "control": "checkboxGroup",
+    "subsection": "🌿 Ayurveda Diagnosis"
+  },
+  "liver_7_4": {
+    "label": "Roga (Disease)",
+    "group": "rogaDisease",
+    "control": "checkboxGroup",
+    "subsection": "🌿 Ayurveda Diagnosis"
+  },
+  "liver_7_5": {
+    "label": "Roga (Disease)",
+    "group": "rogaDisease",
+    "control": "checkboxGroup",
+    "subsection": "🌿 Ayurveda Diagnosis"
+  },
+  "liver_7_6": {
+    "label": "Any other Dx",
+    "group": "anyOtherDx",
+    "control": "text",
+    "subsection": "🌿 Ayurveda Diagnosis"
+  },
+  "liver_7_7": {
+    "label": "Upadrava",
+    "group": "upadrava",
+    "control": "text",
+    "subsection": "🌿 Ayurveda Diagnosis"
+  },
+  "liver_7_8": {
+    "label": "Samprapti Ghataka",
+    "group": "sampraptiGhataka",
+    "control": "text",
+    "subsection": "🌿 Ayurveda Diagnosis"
+  },
+  "liver_7_9": {
+    "label": "Chikitsa Sutra",
+    "group": "chikitsaSutra",
+    "control": "text",
+    "subsection": "🌿 Ayurveda Diagnosis"
+  },
+  "liver_7_10": {
+    "label": "Provisional Diagnosis",
+    "group": "provisionalDiagnosis",
+    "control": "text",
+    "subsection": "⚖ Modern Diagnosis"
+  },
+  "liver_7_11": {
+    "label": "Differential Diagnosis",
+    "group": "differentialDiagnosis",
+    "control": "text",
+    "subsection": "⚖ Modern Diagnosis"
+  },
+  "liver_7_12": {
+    "label": "Etiology",
+    "group": "etiology",
+    "control": "checkboxGroup",
+    "subsection": "⚖ Modern Diagnosis"
+  },
+  "liver_7_13": {
+    "label": "Etiology",
+    "group": "etiology",
+    "control": "checkboxGroup",
+    "subsection": "⚖ Modern Diagnosis"
+  },
+  "liver_7_14": {
+    "label": "Etiology",
+    "group": "etiology",
+    "control": "checkboxGroup",
+    "subsection": "⚖ Modern Diagnosis"
+  },
+  "liver_7_15": {
+    "label": "Etiology",
+    "group": "etiology",
+    "control": "checkboxGroup",
+    "subsection": "⚖ Modern Diagnosis"
+  },
+  "liver_7_16": {
+    "label": "Etiology",
+    "group": "etiology",
+    "control": "checkboxGroup",
+    "subsection": "⚖ Modern Diagnosis"
+  },
+  "liver_7_17": {
+    "label": "Stage / Grade",
+    "group": "stageGrade",
+    "control": "text",
+    "subsection": "⚖ Modern Diagnosis"
+  },
+  "liver_7_18": {
+    "label": "ICD Code",
+    "group": "iCDCode",
+    "control": "text",
+    "subsection": "⚖ Modern Diagnosis"
+  },
+  "liver_7_19": {
+    "label": "Remarks",
+    "group": "remarks",
+    "control": "text",
+    "subsection": "⚖ Modern Diagnosis"
+  },
+  "liver_8_1": {
+    "label": "Shodhana / Shamana",
+    "group": "shodhanaShamana",
+    "control": "checkboxGroup",
+    "subsection": "🌿 Ayurveda Treatment Plan"
+  },
+  "liver_8_2": {
+    "label": "Shodhana / Shamana",
+    "group": "shodhanaShamana",
+    "control": "checkboxGroup",
+    "subsection": "🌿 Ayurveda Treatment Plan"
+  },
+  "liver_8_3": {
+    "label": "Shodhana / Shamana",
+    "group": "shodhanaShamana",
+    "control": "checkboxGroup",
+    "subsection": "🌿 Ayurveda Treatment Plan"
+  },
+  "liver_8_4": {
+    "label": "Shodhana / Shamana",
+    "group": "shodhanaShamana",
+    "control": "checkboxGroup",
+    "subsection": "🌿 Ayurveda Treatment Plan"
+  },
+  "liver_8_5": {
+    "label": "Shodhana / Shamana",
+    "group": "shodhanaShamana",
+    "control": "checkboxGroup",
+    "subsection": "🌿 Ayurveda Treatment Plan"
+  },
+  "liver_8_6": {
+    "label": "Shodhana / Shamana",
+    "group": "shodhanaShamana",
+    "control": "checkboxGroup",
+    "subsection": "🌿 Ayurveda Treatment Plan"
+  },
+  "liver_8_7": {
+    "label": "Internal Medicine",
+    "group": "internalMedicine",
+    "control": "text",
+    "subsection": "🌿 Ayurveda Treatment Plan"
+  },
+  "liver_8_8": {
+    "label": "External Applications",
+    "group": "externalApplications",
+    "control": "text",
+    "subsection": "🌿 Ayurveda Treatment Plan"
+  },
+  "liver_8_9": {
+    "label": "Pathya / Ahara (Diet)",
+    "group": "pathyaAharaDiet",
+    "control": "text",
+    "subsection": "🌿 Ayurveda Treatment Plan"
+  },
+  "liver_8_10": {
+    "label": "Apathya (Avoid)",
+    "group": "apathyaAvoid",
+    "control": "text",
+    "subsection": "🌿 Ayurveda Treatment Plan"
+  },
+  "liver_8_11": {
+    "label": "Vihara / Lifestyle",
+    "group": "viharaLifestyle",
+    "control": "text",
+    "subsection": "🌿 Ayurveda Treatment Plan"
+  },
+  "liver_8_12": {
+    "label": "Pharmacotherapy",
+    "group": "pharmacotherapy",
+    "control": "text",
+    "subsection": "⚖ Modern Treatment Plan"
+  },
+  "liver_8_13": {
+    "label": "Intervention / Procedure",
+    "group": "interventionProcedure",
+    "control": "checkboxGroup",
+    "subsection": "⚖ Modern Treatment Plan"
+  },
+  "liver_8_14": {
+    "label": "Intervention / Procedure",
+    "group": "interventionProcedure",
+    "control": "checkboxGroup",
+    "subsection": "⚖ Modern Treatment Plan"
+  },
+  "liver_8_15": {
+    "label": "Intervention / Procedure",
+    "group": "interventionProcedure",
+    "control": "checkboxGroup",
+    "subsection": "⚖ Modern Treatment Plan"
+  },
+  "liver_8_16": {
+    "label": "Intervention / Procedure",
+    "group": "interventionProcedure",
+    "control": "checkboxGroup",
+    "subsection": "⚖ Modern Treatment Plan"
+  },
+  "liver_8_17": {
+    "label": "Supportive Care",
+    "group": "supportiveCare",
+    "control": "text",
+    "subsection": "⚖ Modern Treatment Plan"
+  },
+  "liver_8_18": {
+    "label": "Dietary Advice",
+    "group": "dietaryAdvice",
+    "control": "text",
+    "subsection": "⚖ Modern Treatment Plan"
+  },
+  "liver_8_19": {
+    "label": "Lifestyle Advice",
+    "group": "lifestyleAdvice",
+    "control": "text",
+    "subsection": "⚖ Modern Treatment Plan"
+  },
+  "liver_8_20": {
+    "label": "Remarks",
+    "group": "remarks",
+    "control": "text",
+    "subsection": "⚖ Modern Treatment Plan"
+  },
+  "liver_9_1": {
+    "label": "Warning Signs Explained",
+    "group": "warningSignsExplained",
+    "control": "select"
+  },
+  "liver_9_2": {
+    "label": "Follow-up Date",
+    "group": "followUpDate",
+    "control": "date"
+  },
+  "liver_9_3": {
+    "label": "Diet",
+    "group": "diet",
+    "control": "text"
+  },
+  "liver_9_4": {
+    "label": "Activity",
+    "group": "activity",
+    "control": "text"
+  },
+  "liver_9_5": {
+    "label": "Next Investigations",
+    "group": "nextInvestigations",
+    "control": "text"
+  },
+  "liver_9_6": {
+    "label": "Referral",
+    "group": "referral",
+    "control": "text"
+  },
+  "liver_9_7": {
+    "label": "Remarks",
+    "group": "remarks",
+    "control": "text"
+  },
+  "skin_1_1": {
+    "label": "Chief Complaints",
+    "group": "chiefComplaints",
+    "control": "checkboxGroup"
+  },
+  "skin_1_2": {
+    "label": "Chief Complaints",
+    "group": "chiefComplaints",
+    "control": "checkboxGroup"
+  },
+  "skin_1_3": {
+    "label": "Chief Complaints",
+    "group": "chiefComplaints",
+    "control": "checkboxGroup"
+  },
+  "skin_1_4": {
+    "label": "Chief Complaints",
+    "group": "chiefComplaints",
+    "control": "checkboxGroup"
+  },
+  "skin_1_5": {
+    "label": "Chief Complaints",
+    "group": "chiefComplaints",
+    "control": "checkboxGroup"
+  },
+  "skin_1_6": {
+    "label": "Chief Complaints",
+    "group": "chiefComplaints",
+    "control": "checkboxGroup"
+  },
+  "skin_1_7": {
+    "label": "Chief Complaints",
+    "group": "chiefComplaints",
+    "control": "checkboxGroup"
+  },
+  "skin_1_8": {
+    "label": "Chief Complaints",
+    "group": "chiefComplaints",
+    "control": "checkboxGroup"
+  },
+  "skin_1_9": {
+    "label": "Chief Complaints",
+    "group": "chiefComplaints",
+    "control": "checkboxGroup"
+  },
+  "skin_1_10": {
+    "label": "Chief Complaints",
+    "group": "chiefComplaints",
+    "control": "checkboxGroup"
+  },
+  "skin_1_11": {
+    "label": "Chief Complaints",
+    "group": "chiefComplaints",
+    "control": "checkboxGroup"
+  },
+  "skin_1_12": {
+    "label": "Chief Complaints",
+    "group": "chiefComplaints",
+    "control": "checkboxGroup"
+  },
+  "skin_1_13": {
+    "label": "Chief Complaints",
+    "group": "chiefComplaints",
+    "control": "checkboxGroup"
+  },
+  "skin_1_14": {
+    "label": "Chief Complaints",
+    "group": "chiefComplaints",
+    "control": "checkboxGroup"
+  },
+  "skin_1_15": {
+    "label": "Chief Complaints",
+    "group": "chiefComplaints",
+    "control": "checkboxGroup"
+  },
+  "skin_1_16": {
+    "label": "Chief Complaints",
+    "group": "chiefComplaints",
+    "control": "checkboxGroup"
+  },
+  "skin_1_17": {
+    "label": "Other complaints",
+    "group": "otherComplaints",
+    "control": "text"
+  },
+  "skin_1_18": {
+    "label": "Duration & Details",
+    "group": "durationDetails",
+    "control": "text"
+  },
+  "skin_1_19": {
+    "label": "Remarks",
+    "group": "remarks",
+    "control": "text"
+  },
+  "skin_2_1": {
+    "label": "HOPI (onset, progression)",
+    "group": "hOPIOnsetProgression",
+    "control": "text"
+  },
+  "skin_2_2": {
+    "label": "Aggravating Factors",
+    "group": "aggravatingFactors",
+    "control": "checkboxGroup"
+  },
+  "skin_2_3": {
+    "label": "Aggravating Factors",
+    "group": "aggravatingFactors",
+    "control": "checkboxGroup"
+  },
+  "skin_2_4": {
+    "label": "Aggravating Factors",
+    "group": "aggravatingFactors",
+    "control": "checkboxGroup"
+  },
+  "skin_2_5": {
+    "label": "Aggravating Factors",
+    "group": "aggravatingFactors",
+    "control": "checkboxGroup"
+  },
+  "skin_2_6": {
+    "label": "Aggravating Factors",
+    "group": "aggravatingFactors",
+    "control": "checkboxGroup"
+  },
+  "skin_2_7": {
+    "label": "Aggravating Factors",
+    "group": "aggravatingFactors",
+    "control": "checkboxGroup"
+  },
+  "skin_2_8": {
+    "label": "Personal H/O Atopy",
+    "group": "personalHOAtopy",
+    "control": "checkboxGroup"
+  },
+  "skin_2_9": {
+    "label": "Personal H/O Atopy",
+    "group": "personalHOAtopy",
+    "control": "checkboxGroup"
+  },
+  "skin_2_10": {
+    "label": "Personal H/O Atopy",
+    "group": "personalHOAtopy",
+    "control": "checkboxGroup"
+  },
+  "skin_2_11": {
+    "label": "Systemic Symptoms",
+    "group": "systemicSymptoms",
+    "control": "checkboxGroup"
+  },
+  "skin_2_12": {
+    "label": "Systemic Symptoms",
+    "group": "systemicSymptoms",
+    "control": "checkboxGroup"
+  },
+  "skin_2_13": {
+    "label": "Systemic Symptoms",
+    "group": "systemicSymptoms",
+    "control": "checkboxGroup"
+  },
+  "skin_2_14": {
+    "label": "Previous Treatment",
+    "group": "previousTreatment",
+    "control": "text"
+  },
+  "skin_2_15": {
+    "label": "Drug Allergies",
+    "group": "drugAllergies",
+    "control": "text"
+  },
+  "skin_2_16": {
+    "label": "Family H/O Skin Disease",
+    "group": "familyHOSkinDisease",
+    "control": "text"
+  },
+  "skin_2_17": {
+    "label": "Occupation / Exposures",
+    "group": "occupationExposures",
+    "control": "text"
+  },
+  "skin_2_18": {
+    "label": "Remarks",
+    "group": "remarks",
+    "control": "text"
+  },
+  "skin_3_1": {
+    "label": "Findings",
+    "group": "findings",
+    "control": "checkboxGroup"
+  },
+  "skin_3_2": {
+    "label": "Findings",
+    "group": "findings",
+    "control": "checkboxGroup"
+  },
+  "skin_3_3": {
+    "label": "Findings",
+    "group": "findings",
+    "control": "checkboxGroup"
+  },
+  "skin_3_4": {
+    "label": "Findings",
+    "group": "findings",
+    "control": "checkboxGroup"
+  },
+  "skin_3_5": {
+    "label": "Findings",
+    "group": "findings",
+    "control": "checkboxGroup"
+  },
+  "skin_3_6": {
+    "label": "Findings",
+    "group": "findings",
+    "control": "checkboxGroup"
+  },
+  "skin_3_7": {
+    "label": "Findings",
+    "group": "findings",
+    "control": "checkboxGroup"
+  },
+  "skin_3_8": {
+    "label": "Findings",
+    "group": "findings",
+    "control": "checkboxGroup"
+  },
+  "skin_3_9": {
+    "label": "Findings",
+    "group": "findings",
+    "control": "checkboxGroup"
+  },
+  "skin_3_10": {
+    "label": "Findings",
+    "group": "findings",
+    "control": "checkboxGroup"
+  },
+  "skin_3_11": {
+    "label": "Findings",
+    "group": "findings",
+    "control": "checkboxGroup"
+  },
+  "skin_3_12": {
+    "label": "Findings",
+    "group": "findings",
+    "control": "checkboxGroup"
+  },
+  "skin_3_13": {
+    "label": "Findings",
+    "group": "findings",
+    "control": "checkboxGroup"
+  },
+  "skin_3_14": {
+    "label": "Findings",
+    "group": "findings",
+    "control": "checkboxGroup"
+  },
+  "skin_3_15": {
+    "label": "Findings",
+    "group": "findings",
+    "control": "checkboxGroup"
+  },
+  "skin_3_16": {
+    "label": "Findings",
+    "group": "findings",
+    "control": "checkboxGroup"
+  },
+  "skin_3_17": {
+    "label": "Others (specify)",
+    "group": "othersSpecify",
+    "control": "text"
+  },
+  "skin_3_18": {
+    "label": "Remarks",
+    "group": "remarks",
+    "control": "text"
+  },
+  "skin_4_1": {
+    "label": "Primary Lesion",
+    "group": "primaryLesion",
+    "control": "checkboxGroup"
+  },
+  "skin_4_2": {
+    "label": "Primary Lesion",
+    "group": "primaryLesion",
+    "control": "checkboxGroup"
+  },
+  "skin_4_3": {
+    "label": "Primary Lesion",
+    "group": "primaryLesion",
+    "control": "checkboxGroup"
+  },
+  "skin_4_4": {
+    "label": "Primary Lesion",
+    "group": "primaryLesion",
+    "control": "checkboxGroup"
+  },
+  "skin_4_5": {
+    "label": "Primary Lesion",
+    "group": "primaryLesion",
+    "control": "checkboxGroup"
+  },
+  "skin_4_6": {
+    "label": "Primary Lesion",
+    "group": "primaryLesion",
+    "control": "checkboxGroup"
+  },
+  "skin_4_7": {
+    "label": "Primary Lesion",
+    "group": "primaryLesion",
+    "control": "checkboxGroup"
+  },
+  "skin_4_8": {
+    "label": "Primary Lesion",
+    "group": "primaryLesion",
+    "control": "checkboxGroup"
+  },
+  "skin_4_9": {
+    "label": "Primary Lesion",
+    "group": "primaryLesion",
+    "control": "checkboxGroup"
+  },
+  "skin_4_10": {
+    "label": "Primary Lesion",
+    "group": "primaryLesion",
+    "control": "checkboxGroup"
+  },
+  "skin_4_11": {
+    "label": "Primary Lesion",
+    "group": "primaryLesion",
+    "control": "checkboxGroup"
+  },
+  "skin_4_12": {
+    "label": "Primary Lesion",
+    "group": "primaryLesion",
+    "control": "checkboxGroup"
+  },
+  "skin_4_13": {
+    "label": "Secondary Lesion",
+    "group": "secondaryLesion",
+    "control": "checkboxGroup"
+  },
+  "skin_4_14": {
+    "label": "Secondary Lesion",
+    "group": "secondaryLesion",
+    "control": "checkboxGroup"
+  },
+  "skin_4_15": {
+    "label": "Secondary Lesion",
+    "group": "secondaryLesion",
+    "control": "checkboxGroup"
+  },
+  "skin_4_16": {
+    "label": "Secondary Lesion",
+    "group": "secondaryLesion",
+    "control": "checkboxGroup"
+  },
+  "skin_4_17": {
+    "label": "Secondary Lesion",
+    "group": "secondaryLesion",
+    "control": "checkboxGroup"
+  },
+  "skin_4_18": {
+    "label": "Secondary Lesion",
+    "group": "secondaryLesion",
+    "control": "checkboxGroup"
+  },
+  "skin_4_19": {
+    "label": "Secondary Lesion",
+    "group": "secondaryLesion",
+    "control": "checkboxGroup"
+  },
+  "skin_4_20": {
+    "label": "Distribution",
+    "group": "distribution",
+    "control": "checkboxGroup"
+  },
+  "skin_4_21": {
+    "label": "Distribution",
+    "group": "distribution",
+    "control": "checkboxGroup"
+  },
+  "skin_4_22": {
+    "label": "Distribution",
+    "group": "distribution",
+    "control": "checkboxGroup"
+  },
+  "skin_4_23": {
+    "label": "Distribution",
+    "group": "distribution",
+    "control": "checkboxGroup"
+  },
+  "skin_4_24": {
+    "label": "Distribution",
+    "group": "distribution",
+    "control": "checkboxGroup"
+  },
+  "skin_4_25": {
+    "label": "Distribution",
+    "group": "distribution",
+    "control": "checkboxGroup"
+  },
+  "skin_4_26": {
+    "label": "Distribution",
+    "group": "distribution",
+    "control": "checkboxGroup"
+  },
+  "skin_4_27": {
+    "label": "Distribution",
+    "group": "distribution",
+    "control": "checkboxGroup"
+  },
+  "skin_4_28": {
+    "label": "Distribution",
+    "group": "distribution",
+    "control": "checkboxGroup"
+  },
+  "skin_4_29": {
+    "label": "Sites Involved",
+    "group": "sitesInvolved",
+    "control": "checkboxGroup"
+  },
+  "skin_4_30": {
+    "label": "Sites Involved",
+    "group": "sitesInvolved",
+    "control": "checkboxGroup"
+  },
+  "skin_4_31": {
+    "label": "Sites Involved",
+    "group": "sitesInvolved",
+    "control": "checkboxGroup"
+  },
+  "skin_4_32": {
+    "label": "Sites Involved",
+    "group": "sitesInvolved",
+    "control": "checkboxGroup"
+  },
+  "skin_4_33": {
+    "label": "Sites Involved",
+    "group": "sitesInvolved",
+    "control": "checkboxGroup"
+  },
+  "skin_4_34": {
+    "label": "Sites Involved",
+    "group": "sitesInvolved",
+    "control": "checkboxGroup"
+  },
+  "skin_4_35": {
+    "label": "Sites Involved",
+    "group": "sitesInvolved",
+    "control": "checkboxGroup"
+  },
+  "skin_4_36": {
+    "label": "Sites Involved",
+    "group": "sitesInvolved",
+    "control": "checkboxGroup"
+  },
+  "skin_4_37": {
+    "label": "Sites Involved",
+    "group": "sitesInvolved",
+    "control": "checkboxGroup"
+  },
+  "skin_4_38": {
+    "label": "Configuration",
+    "group": "configuration",
+    "control": "checkboxGroup"
+  },
+  "skin_4_39": {
+    "label": "Configuration",
+    "group": "configuration",
+    "control": "checkboxGroup"
+  },
+  "skin_4_40": {
+    "label": "Configuration",
+    "group": "configuration",
+    "control": "checkboxGroup"
+  },
+  "skin_4_41": {
+    "label": "Configuration",
+    "group": "configuration",
+    "control": "checkboxGroup"
+  },
+  "skin_4_42": {
+    "label": "Configuration",
+    "group": "configuration",
+    "control": "checkboxGroup"
+  },
+  "skin_4_43": {
+    "label": "Configuration",
+    "group": "configuration",
+    "control": "checkboxGroup"
+  },
+  "skin_4_44": {
+    "label": "Configuration",
+    "group": "configuration",
+    "control": "checkboxGroup"
+  },
+  "skin_4_45": {
+    "label": "Colour",
+    "group": "colour",
+    "control": "checkboxGroup"
+  },
+  "skin_4_46": {
+    "label": "Colour",
+    "group": "colour",
+    "control": "checkboxGroup"
+  },
+  "skin_4_47": {
+    "label": "Colour",
+    "group": "colour",
+    "control": "checkboxGroup"
+  },
+  "skin_4_48": {
+    "label": "Colour",
+    "group": "colour",
+    "control": "checkboxGroup"
+  },
+  "skin_4_49": {
+    "label": "Colour",
+    "group": "colour",
+    "control": "checkboxGroup"
+  },
+  "skin_4_50": {
+    "label": "Colour",
+    "group": "colour",
+    "control": "checkboxGroup"
+  },
+  "skin_4_51": {
+    "label": "Colour",
+    "group": "colour",
+    "control": "checkboxGroup"
+  },
+  "skin_4_52": {
+    "label": "Size — L (cm)",
+    "group": "sizeLCm",
+    "control": "number"
+  },
+  "skin_4_53": {
+    "label": "Size — W (cm)",
+    "group": "sizeWCm",
+    "control": "number"
+  },
+  "skin_4_54": {
+    "label": "Number",
+    "group": "number",
+    "control": "number"
+  },
+  "skin_4_55": {
+    "label": "BSA (%)",
+    "group": "bSA",
+    "control": "number"
+  },
+  "skin_4_56": {
+    "label": "Special Signs",
+    "group": "specialSigns",
+    "control": "checkboxGroup"
+  },
+  "skin_4_57": {
+    "label": "Special Signs",
+    "group": "specialSigns",
+    "control": "checkboxGroup"
+  },
+  "skin_4_58": {
+    "label": "Special Signs",
+    "group": "specialSigns",
+    "control": "checkboxGroup"
+  },
+  "skin_4_59": {
+    "label": "Special Signs",
+    "group": "specialSigns",
+    "control": "checkboxGroup"
+  },
+  "skin_4_60": {
+    "label": "Special Signs",
+    "group": "specialSigns",
+    "control": "checkboxGroup"
+  },
+  "skin_4_61": {
+    "label": "Special Signs",
+    "group": "specialSigns",
+    "control": "checkboxGroup"
+  },
+  "skin_4_62": {
+    "label": "Dermoscopy Findings",
+    "group": "dermoscopyFindings",
+    "control": "text"
+  },
+  "skin_4_63": {
+    "label": "Hair Examination",
+    "group": "hairExamination",
+    "control": "checkboxGroup"
+  },
+  "skin_4_64": {
+    "label": "Hair Examination",
+    "group": "hairExamination",
+    "control": "checkboxGroup"
+  },
+  "skin_4_65": {
+    "label": "Hair Examination",
+    "group": "hairExamination",
+    "control": "checkboxGroup"
+  },
+  "skin_4_66": {
+    "label": "Hair Examination",
+    "group": "hairExamination",
+    "control": "checkboxGroup"
+  },
+  "skin_4_67": {
+    "label": "Hair Examination",
+    "group": "hairExamination",
+    "control": "checkboxGroup"
+  },
+  "skin_4_68": {
+    "label": "Hair Examination",
+    "group": "hairExamination",
+    "control": "checkboxGroup"
+  },
+  "skin_4_69": {
+    "label": "Nail Examination",
+    "group": "nailExamination",
+    "control": "checkboxGroup"
+  },
+  "skin_4_70": {
+    "label": "Nail Examination",
+    "group": "nailExamination",
+    "control": "checkboxGroup"
+  },
+  "skin_4_71": {
+    "label": "Nail Examination",
+    "group": "nailExamination",
+    "control": "checkboxGroup"
+  },
+  "skin_4_72": {
+    "label": "Nail Examination",
+    "group": "nailExamination",
+    "control": "checkboxGroup"
+  },
+  "skin_4_73": {
+    "label": "Nail Examination",
+    "group": "nailExamination",
+    "control": "checkboxGroup"
+  },
+  "skin_4_74": {
+    "label": "Nail Examination",
+    "group": "nailExamination",
+    "control": "checkboxGroup"
+  },
+  "skin_4_75": {
+    "label": "Nail Examination",
+    "group": "nailExamination",
+    "control": "checkboxGroup"
+  },
+  "skin_4_76": {
+    "label": "Remarks",
+    "group": "remarks",
+    "control": "text"
+  },
+  "skin_5_1": {
+    "label": "Prakriti",
+    "group": "prakriti",
+    "control": "select",
+    "subsection": "Prakriti & Dosha Analysis"
+  },
+  "skin_5_2": {
+    "label": "Vikriti (Vitiated)",
+    "group": "vikritiVitiated",
+    "control": "checkboxGroup",
+    "subsection": "Prakriti & Dosha Analysis"
+  },
+  "skin_5_3": {
+    "label": "Vikriti (Vitiated)",
+    "group": "vikritiVitiated",
+    "control": "checkboxGroup",
+    "subsection": "Prakriti & Dosha Analysis"
+  },
+  "skin_5_4": {
+    "label": "Vikriti (Vitiated)",
+    "group": "vikritiVitiated",
+    "control": "checkboxGroup",
+    "subsection": "Prakriti & Dosha Analysis"
+  },
+  "skin_5_5": {
+    "label": "Agni",
+    "group": "agni",
+    "control": "select",
+    "subsection": "Prakriti & Dosha Analysis"
+  },
+  "skin_5_6": {
+    "label": "Ama",
+    "group": "ama",
+    "control": "select",
+    "subsection": "Prakriti & Dosha Analysis"
+  },
+  "skin_5_7": {
+    "label": "Roga / Rogi Bala",
+    "group": "rogaRogiBala",
+    "control": "select",
+    "subsection": "Prakriti & Dosha Analysis"
+  },
+  "skin_5_8": {
+    "label": "Srotas",
+    "group": "srotas",
+    "control": "checkboxGroup",
+    "subsection": "Prakriti & Dosha Analysis"
+  },
+  "skin_5_9": {
+    "label": "Srotas",
+    "group": "srotas",
+    "control": "checkboxGroup",
+    "subsection": "Prakriti & Dosha Analysis"
+  },
+  "skin_5_10": {
+    "label": "Srotas",
+    "group": "srotas",
+    "control": "checkboxGroup",
+    "subsection": "Prakriti & Dosha Analysis"
+  },
+  "skin_5_11": {
+    "label": "Dushya (Tissues Affected)",
+    "group": "dushyaTissuesAffected",
+    "control": "checkboxGroup",
+    "subsection": "Prakriti & Dosha Analysis"
+  },
+  "skin_5_12": {
+    "label": "Dushya (Tissues Affected)",
+    "group": "dushyaTissuesAffected",
+    "control": "checkboxGroup",
+    "subsection": "Prakriti & Dosha Analysis"
+  },
+  "skin_5_13": {
+    "label": "Dushya (Tissues Affected)",
+    "group": "dushyaTissuesAffected",
+    "control": "checkboxGroup",
+    "subsection": "Prakriti & Dosha Analysis"
+  },
+  "skin_5_14": {
+    "label": "Dushya (Tissues Affected)",
+    "group": "dushyaTissuesAffected",
+    "control": "checkboxGroup",
+    "subsection": "Prakriti & Dosha Analysis"
+  },
+  "skin_5_15": {
+    "label": "Dushya (Tissues Affected)",
+    "group": "dushyaTissuesAffected",
+    "control": "checkboxGroup",
+    "subsection": "Prakriti & Dosha Analysis"
+  },
+  "skin_5_16": {
+    "label": "Dushya (Tissues Affected)",
+    "group": "dushyaTissuesAffected",
+    "control": "checkboxGroup",
+    "subsection": "Prakriti & Dosha Analysis"
+  },
+  "skin_5_17": {
+    "label": "Nidana (Etiology)",
+    "group": "nidanaEtiology",
+    "control": "checkboxGroup",
+    "subsection": "Prakriti & Dosha Analysis"
+  },
+  "skin_5_18": {
+    "label": "Nidana (Etiology)",
+    "group": "nidanaEtiology",
+    "control": "checkboxGroup",
+    "subsection": "Prakriti & Dosha Analysis"
+  },
+  "skin_5_19": {
+    "label": "Nidana (Etiology)",
+    "group": "nidanaEtiology",
+    "control": "checkboxGroup",
+    "subsection": "Prakriti & Dosha Analysis"
+  },
+  "skin_5_20": {
+    "label": "Nidana (Etiology)",
+    "group": "nidanaEtiology",
+    "control": "checkboxGroup",
+    "subsection": "Prakriti & Dosha Analysis"
+  },
+  "skin_5_21": {
+    "label": "Nidana (Etiology)",
+    "group": "nidanaEtiology",
+    "control": "checkboxGroup",
+    "subsection": "Prakriti & Dosha Analysis"
+  },
+  "skin_5_22": {
+    "label": "Samprapti",
+    "group": "samprapti",
+    "control": "text",
+    "subsection": "Prakriti & Dosha Analysis"
+  },
+  "skin_5_23": {
+    "label": "Nadi Pariksha",
+    "group": "nadiPariksha",
+    "control": "text",
+    "subsection": "Prakriti & Dosha Analysis"
+  },
+  "skin_5_24": {
+    "label": "Jihva / Netra Pariksha",
+    "group": "jihvaNetraPariksha",
+    "control": "text",
+    "subsection": "Prakriti & Dosha Analysis"
+  },
+  "skin_5_25": {
+    "label": "Type",
+    "group": "type",
+    "control": "checkboxGroup",
+    "subsection": "Kushtha Classification"
+  },
+  "skin_5_26": {
+    "label": "Type",
+    "group": "type",
+    "control": "checkboxGroup",
+    "subsection": "Kushtha Classification"
+  },
+  "skin_5_27": {
+    "label": "Type",
+    "group": "type",
+    "control": "checkboxGroup",
+    "subsection": "Kushtha Classification"
+  },
+  "skin_5_28": {
+    "label": "Type",
+    "group": "type",
+    "control": "checkboxGroup",
+    "subsection": "Kushtha Classification"
+  },
+  "skin_5_29": {
+    "label": "Type",
+    "group": "type",
+    "control": "checkboxGroup",
+    "subsection": "Kushtha Classification"
+  },
+  "skin_5_30": {
+    "label": "Type",
+    "group": "type",
+    "control": "checkboxGroup",
+    "subsection": "Kushtha Classification"
+  },
+  "skin_5_31": {
+    "label": "Type",
+    "group": "type",
+    "control": "checkboxGroup",
+    "subsection": "Kushtha Classification"
+  },
+  "skin_5_32": {
+    "label": "Type",
+    "group": "type",
+    "control": "checkboxGroup",
+    "subsection": "Kushtha Classification"
+  },
+  "skin_5_33": {
+    "label": "Twak Pariksha",
+    "group": "twakPariksha",
+    "control": "checkboxGroup",
+    "subsection": "Kushtha Classification"
+  },
+  "skin_5_34": {
+    "label": "Twak Pariksha",
+    "group": "twakPariksha",
+    "control": "checkboxGroup",
+    "subsection": "Kushtha Classification"
+  },
+  "skin_5_35": {
+    "label": "Twak Pariksha",
+    "group": "twakPariksha",
+    "control": "checkboxGroup",
+    "subsection": "Kushtha Classification"
+  },
+  "skin_5_36": {
+    "label": "Twak Pariksha",
+    "group": "twakPariksha",
+    "control": "checkboxGroup",
+    "subsection": "Kushtha Classification"
+  },
+  "skin_5_37": {
+    "label": "Twak Pariksha",
+    "group": "twakPariksha",
+    "control": "checkboxGroup",
+    "subsection": "Kushtha Classification"
+  },
+  "skin_5_38": {
+    "label": "Twak Pariksha",
+    "group": "twakPariksha",
+    "control": "checkboxGroup",
+    "subsection": "Kushtha Classification"
+  },
+  "skin_5_39": {
+    "label": "Remarks",
+    "group": "remarks",
+    "control": "text",
+    "subsection": "Kushtha Classification"
+  },
+  "skin_6_1": {
+    "label": "CBC Result",
+    "group": "cBCResult",
+    "control": "text",
+    "subsection": "Laboratory Investigations"
+  },
+  "skin_6_2": {
+    "label": "ESR / CRP Result",
+    "group": "eSRCRPResult",
+    "control": "number",
+    "subsection": "Laboratory Investigations"
+  },
+  "skin_6_3": {
+    "label": "ESR / CRP Result",
+    "group": "eSRCRPResult2",
+    "control": "number",
+    "subsection": "Laboratory Investigations"
+  },
+  "skin_6_4": {
+    "label": "Total IgE Result",
+    "group": "totalIgEResult",
+    "control": "number",
+    "subsection": "Laboratory Investigations"
+  },
+  "skin_6_5": {
+    "label": "LFT Result",
+    "group": "lFTResult",
+    "control": "text",
+    "subsection": "Laboratory Investigations"
+  },
+  "skin_6_6": {
+    "label": "KFT Result",
+    "group": "kFTResult",
+    "control": "text",
+    "subsection": "Laboratory Investigations"
+  },
+  "skin_6_7": {
+    "label": "Fasting Glucose Result",
+    "group": "fastingGlucoseResult",
+    "control": "number",
+    "subsection": "Laboratory Investigations"
+  },
+  "skin_6_8": {
+    "label": "TSH Result",
+    "group": "tSHResult",
+    "control": "number",
+    "subsection": "Laboratory Investigations"
+  },
+  "skin_6_9": {
+    "label": "Vitamin D Result",
+    "group": "vitaminDResult",
+    "control": "number",
+    "subsection": "Laboratory Investigations"
+  },
+  "skin_6_10": {
+    "label": "Vitamin B12 Result",
+    "group": "vitaminB12Result",
+    "control": "number",
+    "subsection": "Laboratory Investigations"
+  },
+  "skin_6_11": {
+    "label": "ANA (if indicated) Result",
+    "group": "aNAIfIndicatedResult",
+    "control": "select",
+    "subsection": "Laboratory Investigations"
+  },
+  "skin_6_12": {
+    "label": "Microbiology",
+    "group": "microbiology",
+    "control": "checkboxGroup",
+    "subsection": "Laboratory Investigations"
+  },
+  "skin_6_13": {
+    "label": "Microbiology",
+    "group": "microbiology",
+    "control": "checkboxGroup",
+    "subsection": "Laboratory Investigations"
+  },
+  "skin_6_14": {
+    "label": "Microbiology",
+    "group": "microbiology",
+    "control": "checkboxGroup",
+    "subsection": "Laboratory Investigations"
+  },
+  "skin_6_15": {
+    "label": "Microbiology",
+    "group": "microbiology",
+    "control": "checkboxGroup",
+    "subsection": "Laboratory Investigations"
+  },
+  "skin_6_16": {
+    "label": "Microbiology",
+    "group": "microbiology",
+    "control": "checkboxGroup",
+    "subsection": "Laboratory Investigations"
+  },
+  "skin_6_17": {
+    "label": "Microbiology",
+    "group": "microbiology",
+    "control": "checkboxGroup",
+    "subsection": "Laboratory Investigations"
+  },
+  "skin_6_18": {
+    "label": "Microbiology",
+    "group": "microbiology",
+    "control": "checkboxGroup",
+    "subsection": "Laboratory Investigations"
+  },
+  "skin_6_19": {
+    "label": "Microbiology",
+    "group": "microbiology",
+    "control": "checkboxGroup",
+    "subsection": "Laboratory Investigations"
+  },
+  "skin_6_20": {
+    "label": "Allergy Testing",
+    "group": "allergyTesting",
+    "control": "checkboxGroup",
+    "subsection": "Laboratory Investigations"
+  },
+  "skin_6_21": {
+    "label": "Allergy Testing",
+    "group": "allergyTesting",
+    "control": "checkboxGroup",
+    "subsection": "Laboratory Investigations"
+  },
+  "skin_6_22": {
+    "label": "Allergy Testing",
+    "group": "allergyTesting",
+    "control": "checkboxGroup",
+    "subsection": "Laboratory Investigations"
+  },
+  "skin_6_23": {
+    "label": "Allergy Testing",
+    "group": "allergyTesting",
+    "control": "checkboxGroup",
+    "subsection": "Laboratory Investigations"
+  },
+  "skin_6_24": {
+    "label": "Histopathology / Other",
+    "group": "histopathologyOther",
+    "control": "checkboxGroup",
+    "subsection": "Laboratory Investigations"
+  },
+  "skin_6_25": {
+    "label": "Histopathology / Other",
+    "group": "histopathologyOther",
+    "control": "checkboxGroup",
+    "subsection": "Laboratory Investigations"
+  },
+  "skin_6_26": {
+    "label": "Histopathology / Other",
+    "group": "histopathologyOther",
+    "control": "checkboxGroup",
+    "subsection": "Laboratory Investigations"
+  },
+  "skin_6_27": {
+    "label": "Histopathology / Other",
+    "group": "histopathologyOther",
+    "control": "checkboxGroup",
+    "subsection": "Laboratory Investigations"
+  },
+  "skin_6_28": {
+    "label": "Others (specify)",
+    "group": "othersSpecify",
+    "control": "text",
+    "subsection": "Laboratory Investigations"
+  },
+  "skin_6_29": {
+    "label": "Severity Score",
+    "group": "severityScore",
+    "control": "select",
+    "subsection": "Laboratory Investigations"
+  },
+  "skin_6_30": {
+    "label": "Score Value",
+    "group": "scoreValue",
+    "control": "text",
+    "subsection": "Laboratory Investigations"
+  },
+  "skin_6_31": {
+    "label": "Remarks",
+    "group": "remarks",
+    "control": "text",
+    "subsection": "Laboratory Investigations"
+  },
+  "skin_7_1": {
+    "label": "Roga Nidana",
+    "group": "rogaNidana",
+    "control": "text",
+    "subsection": "🌿 Ayurveda Diagnosis"
+  },
+  "skin_7_2": {
+    "label": "Roga (Disease)",
+    "group": "rogaDisease",
+    "control": "checkboxGroup",
+    "subsection": "🌿 Ayurveda Diagnosis"
+  },
+  "skin_7_3": {
+    "label": "Roga (Disease)",
+    "group": "rogaDisease",
+    "control": "checkboxGroup",
+    "subsection": "🌿 Ayurveda Diagnosis"
+  },
+  "skin_7_4": {
+    "label": "Roga (Disease)",
+    "group": "rogaDisease",
+    "control": "checkboxGroup",
+    "subsection": "🌿 Ayurveda Diagnosis"
+  },
+  "skin_7_5": {
+    "label": "Roga (Disease)",
+    "group": "rogaDisease",
+    "control": "checkboxGroup",
+    "subsection": "🌿 Ayurveda Diagnosis"
+  },
+  "skin_7_6": {
+    "label": "Roga (Disease)",
+    "group": "rogaDisease",
+    "control": "checkboxGroup",
+    "subsection": "🌿 Ayurveda Diagnosis"
+  },
+  "skin_7_7": {
+    "label": "Roga (Disease)",
+    "group": "rogaDisease",
+    "control": "checkboxGroup",
+    "subsection": "🌿 Ayurveda Diagnosis"
+  },
+  "skin_7_8": {
+    "label": "Roga (Disease)",
+    "group": "rogaDisease",
+    "control": "checkboxGroup",
+    "subsection": "🌿 Ayurveda Diagnosis"
+  },
+  "skin_7_9": {
+    "label": "Roga (Disease)",
+    "group": "rogaDisease",
+    "control": "checkboxGroup",
+    "subsection": "🌿 Ayurveda Diagnosis"
+  },
+  "skin_7_10": {
+    "label": "Other",
+    "group": "other",
+    "control": "text",
+    "subsection": "🌿 Ayurveda Diagnosis"
+  },
+  "skin_7_11": {
+    "label": "Kushtha Type",
+    "group": "kushthaType",
+    "control": "select",
+    "subsection": "🌿 Ayurveda Diagnosis"
+  },
+  "skin_7_12": {
+    "label": "Upadrava",
+    "group": "upadrava",
+    "control": "text",
+    "subsection": "🌿 Ayurveda Diagnosis"
+  },
+  "skin_7_13": {
+    "label": "Samprapti Ghataka",
+    "group": "sampraptiGhataka",
+    "control": "text",
+    "subsection": "🌿 Ayurveda Diagnosis"
+  },
+  "skin_7_14": {
+    "label": "Chikitsa Sutra",
+    "group": "chikitsaSutra",
+    "control": "text",
+    "subsection": "🌿 Ayurveda Diagnosis"
+  },
+  "skin_7_15": {
+    "label": "Provisional Diagnosis",
+    "group": "provisionalDiagnosis",
+    "control": "text",
+    "subsection": "⚖ Modern Diagnosis"
+  },
+  "skin_7_16": {
+    "label": "Differential Diagnosis",
+    "group": "differentialDiagnosis",
+    "control": "text",
+    "subsection": "⚖ Modern Diagnosis"
+  },
+  "skin_7_17": {
+    "label": "Etiology",
+    "group": "etiology",
+    "control": "checkboxGroup",
+    "subsection": "⚖ Modern Diagnosis"
+  },
+  "skin_7_18": {
+    "label": "Etiology",
+    "group": "etiology",
+    "control": "checkboxGroup",
+    "subsection": "⚖ Modern Diagnosis"
+  },
+  "skin_7_19": {
+    "label": "Etiology",
+    "group": "etiology",
+    "control": "checkboxGroup",
+    "subsection": "⚖ Modern Diagnosis"
+  },
+  "skin_7_20": {
+    "label": "Etiology",
+    "group": "etiology",
+    "control": "checkboxGroup",
+    "subsection": "⚖ Modern Diagnosis"
+  },
+  "skin_7_21": {
+    "label": "Etiology",
+    "group": "etiology",
+    "control": "checkboxGroup",
+    "subsection": "⚖ Modern Diagnosis"
+  },
+  "skin_7_22": {
+    "label": "ICD Code",
+    "group": "iCDCode",
+    "control": "text",
+    "subsection": "⚖ Modern Diagnosis"
+  },
+  "skin_7_23": {
+    "label": "Remarks",
+    "group": "remarks",
+    "control": "text",
+    "subsection": "⚖ Modern Diagnosis"
+  },
+  "skin_8_1": {
+    "label": "Shodhana / Shamana",
+    "group": "shodhanaShamana",
+    "control": "checkboxGroup",
+    "subsection": "🌿 Ayurveda Treatment Plan"
+  },
+  "skin_8_2": {
+    "label": "Shodhana / Shamana",
+    "group": "shodhanaShamana",
+    "control": "checkboxGroup",
+    "subsection": "🌿 Ayurveda Treatment Plan"
+  },
+  "skin_8_3": {
+    "label": "Shodhana / Shamana",
+    "group": "shodhanaShamana",
+    "control": "checkboxGroup",
+    "subsection": "🌿 Ayurveda Treatment Plan"
+  },
+  "skin_8_4": {
+    "label": "Shodhana / Shamana",
+    "group": "shodhanaShamana",
+    "control": "checkboxGroup",
+    "subsection": "🌿 Ayurveda Treatment Plan"
+  },
+  "skin_8_5": {
+    "label": "Shodhana / Shamana",
+    "group": "shodhanaShamana",
+    "control": "checkboxGroup",
+    "subsection": "🌿 Ayurveda Treatment Plan"
+  },
+  "skin_8_6": {
+    "label": "Shodhana / Shamana",
+    "group": "shodhanaShamana",
+    "control": "checkboxGroup",
+    "subsection": "🌿 Ayurveda Treatment Plan"
+  },
+  "skin_8_7": {
+    "label": "Shodhana / Shamana",
+    "group": "shodhanaShamana",
+    "control": "checkboxGroup",
+    "subsection": "🌿 Ayurveda Treatment Plan"
+  },
+  "skin_8_8": {
+    "label": "Shodhana / Shamana",
+    "group": "shodhanaShamana",
+    "control": "checkboxGroup",
+    "subsection": "🌿 Ayurveda Treatment Plan"
+  },
+  "skin_8_9": {
+    "label": "Shodhana / Shamana",
+    "group": "shodhanaShamana",
+    "control": "checkboxGroup",
+    "subsection": "🌿 Ayurveda Treatment Plan"
+  },
+  "skin_8_10": {
+    "label": "Shodhana / Shamana",
+    "group": "shodhanaShamana",
+    "control": "checkboxGroup",
+    "subsection": "🌿 Ayurveda Treatment Plan"
+  },
+  "skin_8_11": {
+    "label": "Internal Medicine",
+    "group": "internalMedicine",
+    "control": "text",
+    "subsection": "🌿 Ayurveda Treatment Plan"
+  },
+  "skin_8_12": {
+    "label": "External Applications",
+    "group": "externalApplications",
+    "control": "text",
+    "subsection": "🌿 Ayurveda Treatment Plan"
+  },
+  "skin_8_13": {
+    "label": "Pathya / Ahara (Diet)",
+    "group": "pathyaAharaDiet",
+    "control": "text",
+    "subsection": "🌿 Ayurveda Treatment Plan"
+  },
+  "skin_8_14": {
+    "label": "Apathya (Avoid)",
+    "group": "apathyaAvoid",
+    "control": "text",
+    "subsection": "🌿 Ayurveda Treatment Plan"
+  },
+  "skin_8_15": {
+    "label": "Vihara / Lifestyle",
+    "group": "viharaLifestyle",
+    "control": "text",
+    "subsection": "🌿 Ayurveda Treatment Plan"
+  },
+  "skin_8_16": {
+    "label": "Topical",
+    "group": "topical",
+    "control": "text",
+    "subsection": "Pharmacotherapy (Topical / Systemic)"
+  },
+  "skin_8_17": {
+    "label": "Systemic",
+    "group": "systemic",
+    "control": "text",
+    "subsection": "Pharmacotherapy (Topical / Systemic)"
+  },
+  "skin_8_18": {
+    "label": "Procedures",
+    "group": "procedures",
+    "control": "checkboxGroup",
+    "subsection": "Pharmacotherapy (Topical / Systemic)"
+  },
+  "skin_8_19": {
+    "label": "Procedures",
+    "group": "procedures",
+    "control": "checkboxGroup",
+    "subsection": "Pharmacotherapy (Topical / Systemic)"
+  },
+  "skin_8_20": {
+    "label": "Procedures",
+    "group": "procedures",
+    "control": "checkboxGroup",
+    "subsection": "Pharmacotherapy (Topical / Systemic)"
+  },
+  "skin_8_21": {
+    "label": "Procedures",
+    "group": "procedures",
+    "control": "checkboxGroup",
+    "subsection": "Pharmacotherapy (Topical / Systemic)"
+  },
+  "skin_8_22": {
+    "label": "Procedures",
+    "group": "procedures",
+    "control": "checkboxGroup",
+    "subsection": "Pharmacotherapy (Topical / Systemic)"
+  },
+  "skin_8_23": {
+    "label": "Procedures",
+    "group": "procedures",
+    "control": "checkboxGroup",
+    "subsection": "Pharmacotherapy (Topical / Systemic)"
+  },
+  "skin_8_24": {
+    "label": "Skin Care Advice",
+    "group": "skinCareAdvice",
+    "control": "text",
+    "subsection": "Pharmacotherapy (Topical / Systemic)"
+  },
+  "skin_8_25": {
+    "label": "Sun Protection",
+    "group": "sunProtection",
+    "control": "select",
+    "subsection": "Pharmacotherapy (Topical / Systemic)"
+  },
+  "skin_8_26": {
+    "label": "Remarks",
+    "group": "remarks",
+    "control": "text",
+    "subsection": "Pharmacotherapy (Topical / Systemic)"
+  },
+  "skin_9_1": {
+    "label": "Warning Signs Explained",
+    "group": "warningSignsExplained",
+    "control": "select"
+  },
+  "skin_9_2": {
+    "label": "Follow-up Date",
+    "group": "followUpDate",
+    "control": "date"
+  },
+  "skin_9_3": {
+    "label": "Diet",
+    "group": "diet",
+    "control": "text"
+  },
+  "skin_9_4": {
+    "label": "Activity",
+    "group": "activity",
+    "control": "text"
+  },
+  "skin_9_5": {
+    "label": "Next Investigations",
+    "group": "nextInvestigations",
+    "control": "text"
+  },
+  "skin_9_6": {
+    "label": "Referral",
+    "group": "referral",
+    "control": "text"
+  },
+  "skin_9_7": {
+    "label": "Remarks",
+    "group": "remarks",
+    "control": "text"
+  },
+  "cancer_1_1": {
+    "label": "Chief Complaints",
+    "group": "chiefComplaints",
+    "control": "checkboxGroup"
+  },
+  "cancer_1_2": {
+    "label": "Chief Complaints",
+    "group": "chiefComplaints",
+    "control": "checkboxGroup"
+  },
+  "cancer_1_3": {
+    "label": "Chief Complaints",
+    "group": "chiefComplaints",
+    "control": "checkboxGroup"
+  },
+  "cancer_1_4": {
+    "label": "Chief Complaints",
+    "group": "chiefComplaints",
+    "control": "checkboxGroup"
+  },
+  "cancer_1_5": {
+    "label": "Chief Complaints",
+    "group": "chiefComplaints",
+    "control": "checkboxGroup"
+  },
+  "cancer_1_6": {
+    "label": "Chief Complaints",
+    "group": "chiefComplaints",
+    "control": "checkboxGroup"
+  },
+  "cancer_1_7": {
+    "label": "Chief Complaints",
+    "group": "chiefComplaints",
+    "control": "checkboxGroup"
+  },
+  "cancer_1_8": {
+    "label": "Chief Complaints",
+    "group": "chiefComplaints",
+    "control": "checkboxGroup"
+  },
+  "cancer_1_9": {
+    "label": "Chief Complaints",
+    "group": "chiefComplaints",
+    "control": "checkboxGroup"
+  },
+  "cancer_1_10": {
+    "label": "Chief Complaints",
+    "group": "chiefComplaints",
+    "control": "checkboxGroup"
+  },
+  "cancer_1_11": {
+    "label": "Chief Complaints",
+    "group": "chiefComplaints",
+    "control": "checkboxGroup"
+  },
+  "cancer_1_12": {
+    "label": "Chief Complaints",
+    "group": "chiefComplaints",
+    "control": "checkboxGroup"
+  },
+  "cancer_1_13": {
+    "label": "Chief Complaints",
+    "group": "chiefComplaints",
+    "control": "checkboxGroup"
+  },
+  "cancer_1_14": {
+    "label": "Chief Complaints",
+    "group": "chiefComplaints",
+    "control": "checkboxGroup"
+  },
+  "cancer_1_15": {
+    "label": "Chief Complaints",
+    "group": "chiefComplaints",
+    "control": "checkboxGroup"
+  },
+  "cancer_1_16": {
+    "label": "Chief Complaints",
+    "group": "chiefComplaints",
+    "control": "checkboxGroup"
+  },
+  "cancer_1_17": {
+    "label": "Other complaints",
+    "group": "otherComplaints",
+    "control": "text"
+  },
+  "cancer_1_18": {
+    "label": "Lump / mass (site)",
+    "group": "lumpMassSite",
+    "control": "text"
+  },
+  "cancer_1_19": {
+    "label": "Bleeding (site)",
+    "group": "bleedingSite",
+    "control": "text"
+  },
+  "cancer_1_20": {
+    "label": "Duration & Details",
+    "group": "durationDetails",
+    "control": "text"
+  },
+  "cancer_1_21": {
+    "label": "Remarks",
+    "group": "remarks",
+    "control": "text"
+  },
+  "cancer_2_1": {
+    "label": "HOPI: History of Present Illness",
+    "group": "hOPIHistoryOfPresentIllness",
+    "control": "text"
+  },
+  "cancer_2_2": {
+    "label": "Family H/O Cancer",
+    "group": "familyHOCancer",
+    "control": "select",
+    "subsection": "Risk Factors"
+  },
+  "cancer_2_3": {
+    "label": "Family H/O Cancer Remarks",
+    "group": "familyHOCancerRemarks",
+    "control": "text",
+    "subsection": "Risk Factors"
+  },
+  "cancer_2_4": {
+    "label": "Tobacco",
+    "group": "tobacco",
+    "control": "select",
+    "subsection": "Risk Factors"
+  },
+  "cancer_2_5": {
+    "label": "Tobacco Remarks",
+    "group": "tobaccoRemarks",
+    "control": "text",
+    "subsection": "Risk Factors"
+  },
+  "cancer_2_6": {
+    "label": "Alcohol",
+    "group": "alcohol",
+    "control": "select",
+    "subsection": "Risk Factors"
+  },
+  "cancer_2_7": {
+    "label": "Alcohol Remarks",
+    "group": "alcoholRemarks",
+    "control": "text",
+    "subsection": "Risk Factors"
+  },
+  "cancer_2_8": {
+    "label": "Relation",
+    "group": "relation",
+    "control": "text",
+    "subsection": "Risk Factors"
+  },
+  "cancer_2_9": {
+    "label": "Type",
+    "group": "type",
+    "control": "text",
+    "subsection": "Risk Factors"
+  },
+  "cancer_2_10": {
+    "label": "Pack-years",
+    "group": "packYears",
+    "control": "text",
+    "subsection": "Risk Factors"
+  },
+  "cancer_2_11": {
+    "label": "Qty/week",
+    "group": "qtyWeek",
+    "control": "text",
+    "subsection": "Risk Factors"
+  },
+  "cancer_2_12": {
+    "label": "Occupational Exposure",
+    "group": "occupationalExposure",
+    "control": "text",
+    "subsection": "Risk Factors"
+  },
+  "cancer_2_13": {
+    "label": "Radiation H/O",
+    "group": "radiationHO",
+    "control": "select",
+    "subsection": "Risk Factors"
+  },
+  "cancer_2_14": {
+    "label": "Radiation H/O Remarks",
+    "group": "radiationHORemarks",
+    "control": "text",
+    "subsection": "Risk Factors"
+  },
+  "cancer_2_15": {
+    "label": "Hepatitis B/C / HIV",
+    "group": "hepatitisBCHIV",
+    "control": "select",
+    "subsection": "Risk Factors"
+  },
+  "cancer_2_16": {
+    "label": "Hepatitis B/C / HIV Remarks",
+    "group": "hepatitisBCHIVRemarks",
+    "control": "text",
+    "subsection": "Risk Factors"
+  },
+  "cancer_2_17": {
+    "label": "HPV / H. pylori",
+    "group": "hPVHPylori",
+    "control": "select",
+    "subsection": "Risk Factors"
+  },
+  "cancer_2_18": {
+    "label": "HPV / H. pylori Remarks",
+    "group": "hPVHPyloriRemarks",
+    "control": "text",
+    "subsection": "Risk Factors"
+  },
+  "cancer_2_19": {
+    "label": "Remarks",
+    "group": "remarks",
+    "control": "text",
+    "subsection": "Risk Factors"
+  },
+  "cancer_3_1": {
+    "label": "Site",
+    "group": "site",
+    "control": "text"
+  },
+  "cancer_3_2": {
+    "label": "Size — L (cm)",
+    "group": "sizeLCm",
+    "control": "number"
+  },
+  "cancer_3_3": {
+    "label": "Size — W (cm)",
+    "group": "sizeWCm",
+    "control": "number"
+  },
+  "cancer_3_4": {
+    "label": "Size — H (cm)",
+    "group": "sizeHCm",
+    "control": "number"
+  },
+  "cancer_3_5": {
+    "label": "Shape",
+    "group": "shape",
+    "control": "select",
+    "subsection": "Inspection (निरीक्षण)"
+  },
+  "cancer_3_6": {
+    "label": "Shape Remarks",
+    "group": "shapeRemarks",
+    "control": "text",
+    "subsection": "Inspection (निरीक्षण)"
+  },
+  "cancer_3_7": {
+    "label": "Surface",
+    "group": "surface",
+    "control": "select",
+    "subsection": "Inspection (निरीक्षण)"
+  },
+  "cancer_3_8": {
+    "label": "Surface Remarks",
+    "group": "surfaceRemarks",
+    "control": "text",
+    "subsection": "Inspection (निरीक्षण)"
+  },
+  "cancer_3_9": {
+    "label": "Skin",
+    "group": "skin",
+    "control": "select",
+    "subsection": "Inspection (निरीक्षण)"
+  },
+  "cancer_3_10": {
+    "label": "Skin Remarks",
+    "group": "skinRemarks",
+    "control": "text",
+    "subsection": "Inspection (निरीक्षण)"
+  },
+  "cancer_3_11": {
+    "label": "Consistency",
+    "group": "consistency",
+    "control": "select",
+    "subsection": "Palpation (स्पर्श परीक्षण)"
+  },
+  "cancer_3_12": {
+    "label": "Consistency Remarks",
+    "group": "consistencyRemarks",
+    "control": "text",
+    "subsection": "Palpation (स्पर्श परीक्षण)"
+  },
+  "cancer_3_13": {
+    "label": "Mobility",
+    "group": "mobility",
+    "control": "select",
+    "subsection": "Palpation (स्पर्श परीक्षण)"
+  },
+  "cancer_3_14": {
+    "label": "Mobility Remarks",
+    "group": "mobilityRemarks",
+    "control": "text",
+    "subsection": "Palpation (स्पर्श परीक्षण)"
+  },
+  "cancer_3_15": {
+    "label": "Tenderness",
+    "group": "tenderness",
+    "control": "select",
+    "subsection": "Palpation (स्पर्श परीक्षण)"
+  },
+  "cancer_3_16": {
+    "label": "Tenderness Remarks",
+    "group": "tendernessRemarks",
+    "control": "text",
+    "subsection": "Palpation (स्पर्श परीक्षण)"
+  },
+  "cancer_3_17": {
+    "label": "Temperature",
+    "group": "temperature",
+    "control": "select",
+    "subsection": "Palpation (स्पर्श परीक्षण)"
+  },
+  "cancer_3_18": {
+    "label": "Temperature Remarks",
+    "group": "temperatureRemarks",
+    "control": "text",
+    "subsection": "Palpation (स्पर्श परीक्षण)"
+  },
+  "cancer_3_19": {
+    "label": "Margins",
+    "group": "margins",
+    "control": "select",
+    "subsection": "Palpation (स्पर्श परीक्षण)"
+  },
+  "cancer_3_20": {
+    "label": "Margins Remarks",
+    "group": "marginsRemarks",
+    "control": "text",
+    "subsection": "Palpation (स्पर्श परीक्षण)"
+  },
+  "cancer_3_21": {
+    "label": "Regional LN",
+    "group": "regionalLN",
+    "control": "select",
+    "subsection": "Spread"
+  },
+  "cancer_3_22": {
+    "label": "Regional LN Remarks",
+    "group": "regionalLNRemarks",
+    "control": "text",
+    "subsection": "Spread"
+  },
+  "cancer_3_23": {
+    "label": "Distant Mets",
+    "group": "distantMets",
+    "control": "select",
+    "subsection": "Spread"
+  },
+  "cancer_3_24": {
+    "label": "Distant Mets Remarks",
+    "group": "distantMetsRemarks",
+    "control": "text",
+    "subsection": "Spread"
+  },
+  "cancer_3_25": {
+    "label": "Remarks",
+    "group": "remarks",
+    "control": "text",
+    "subsection": "Spread"
+  },
+  "cancer_4_1": {
+    "label": "Prakriti",
+    "group": "prakriti",
+    "control": "select",
+    "subsection": "Prakriti & Dosha Analysis"
+  },
+  "cancer_4_2": {
+    "label": "Vikriti (Vitiated)",
+    "group": "vikritiVitiated",
+    "control": "checkboxGroup",
+    "subsection": "Prakriti & Dosha Analysis"
+  },
+  "cancer_4_3": {
+    "label": "Vikriti (Vitiated)",
+    "group": "vikritiVitiated",
+    "control": "checkboxGroup",
+    "subsection": "Prakriti & Dosha Analysis"
+  },
+  "cancer_4_4": {
+    "label": "Vikriti (Vitiated)",
+    "group": "vikritiVitiated",
+    "control": "checkboxGroup",
+    "subsection": "Prakriti & Dosha Analysis"
+  },
+  "cancer_4_5": {
+    "label": "Agni",
+    "group": "agni",
+    "control": "select",
+    "subsection": "Prakriti & Dosha Analysis"
+  },
+  "cancer_4_6": {
+    "label": "Ama",
+    "group": "ama",
+    "control": "select",
+    "subsection": "Prakriti & Dosha Analysis"
+  },
+  "cancer_4_7": {
+    "label": "Roga / Rogi Bala",
+    "group": "rogaRogiBala",
+    "control": "select",
+    "subsection": "Prakriti & Dosha Analysis"
+  },
+  "cancer_4_8": {
+    "label": "Srotas",
+    "group": "srotas",
+    "control": "checkboxGroup",
+    "subsection": "Prakriti & Dosha Analysis"
+  },
+  "cancer_4_9": {
+    "label": "Srotas",
+    "group": "srotas",
+    "control": "checkboxGroup",
+    "subsection": "Prakriti & Dosha Analysis"
+  },
+  "cancer_4_10": {
+    "label": "Srotas",
+    "group": "srotas",
+    "control": "checkboxGroup",
+    "subsection": "Prakriti & Dosha Analysis"
+  },
+  "cancer_4_11": {
+    "label": "Srotas",
+    "group": "srotas",
+    "control": "checkboxGroup",
+    "subsection": "Prakriti & Dosha Analysis"
+  },
+  "cancer_4_12": {
+    "label": "Dushya (Tissues Affected)",
+    "group": "dushyaTissuesAffected",
+    "control": "checkboxGroup",
+    "subsection": "Prakriti & Dosha Analysis"
+  },
+  "cancer_4_13": {
+    "label": "Dushya (Tissues Affected)",
+    "group": "dushyaTissuesAffected",
+    "control": "checkboxGroup",
+    "subsection": "Prakriti & Dosha Analysis"
+  },
+  "cancer_4_14": {
+    "label": "Dushya (Tissues Affected)",
+    "group": "dushyaTissuesAffected",
+    "control": "checkboxGroup",
+    "subsection": "Prakriti & Dosha Analysis"
+  },
+  "cancer_4_15": {
+    "label": "Dushya (Tissues Affected)",
+    "group": "dushyaTissuesAffected",
+    "control": "checkboxGroup",
+    "subsection": "Prakriti & Dosha Analysis"
+  },
+  "cancer_4_16": {
+    "label": "Dushya (Tissues Affected)",
+    "group": "dushyaTissuesAffected",
+    "control": "checkboxGroup",
+    "subsection": "Prakriti & Dosha Analysis"
+  },
+  "cancer_4_17": {
+    "label": "Dushya (Tissues Affected)",
+    "group": "dushyaTissuesAffected",
+    "control": "checkboxGroup",
+    "subsection": "Prakriti & Dosha Analysis"
+  },
+  "cancer_4_18": {
+    "label": "Nidana (Etiology)",
+    "group": "nidanaEtiology",
+    "control": "checkboxGroup",
+    "subsection": "Prakriti & Dosha Analysis"
+  },
+  "cancer_4_19": {
+    "label": "Nidana (Etiology)",
+    "group": "nidanaEtiology",
+    "control": "checkboxGroup",
+    "subsection": "Prakriti & Dosha Analysis"
+  },
+  "cancer_4_20": {
+    "label": "Nidana (Etiology)",
+    "group": "nidanaEtiology",
+    "control": "checkboxGroup",
+    "subsection": "Prakriti & Dosha Analysis"
+  },
+  "cancer_4_21": {
+    "label": "Nidana (Etiology)",
+    "group": "nidanaEtiology",
+    "control": "checkboxGroup",
+    "subsection": "Prakriti & Dosha Analysis"
+  },
+  "cancer_4_22": {
+    "label": "Nidana (Etiology)",
+    "group": "nidanaEtiology",
+    "control": "checkboxGroup",
+    "subsection": "Prakriti & Dosha Analysis"
+  },
+  "cancer_4_23": {
+    "label": "Samprapti",
+    "group": "samprapti",
+    "control": "text",
+    "subsection": "Prakriti & Dosha Analysis"
+  },
+  "cancer_4_24": {
+    "label": "Nadi Pariksha",
+    "group": "nadiPariksha",
+    "control": "text",
+    "subsection": "Prakriti & Dosha Analysis"
+  },
+  "cancer_4_25": {
+    "label": "Jihva / Netra Pariksha",
+    "group": "jihvaNetraPariksha",
+    "control": "text",
+    "subsection": "Prakriti & Dosha Analysis"
+  },
+  "cancer_4_26": {
+    "label": "Grantha Guna",
+    "group": "granthaGuna",
+    "control": "checkboxGroup",
+    "subsection": "Grantha / Arbuda Lakshana"
+  },
+  "cancer_4_27": {
+    "label": "Grantha Guna",
+    "group": "granthaGuna",
+    "control": "checkboxGroup",
+    "subsection": "Grantha / Arbuda Lakshana"
+  },
+  "cancer_4_28": {
+    "label": "Grantha Guna",
+    "group": "granthaGuna",
+    "control": "checkboxGroup",
+    "subsection": "Grantha / Arbuda Lakshana"
+  },
+  "cancer_4_29": {
+    "label": "Grantha Guna",
+    "group": "granthaGuna",
+    "control": "checkboxGroup",
+    "subsection": "Grantha / Arbuda Lakshana"
+  },
+  "cancer_4_30": {
+    "label": "Vedana (Pain)",
+    "group": "vedanaPain",
+    "control": "select",
+    "subsection": "Grantha / Arbuda Lakshana"
+  },
+  "cancer_4_31": {
+    "label": "Ojas Status (Tridosha & Agni Status)",
+    "group": "ojasStatusTridoshaAgniStatus",
+    "control": "select",
+    "subsection": "Grantha / Arbuda Lakshana"
+  },
+  "cancer_4_32": {
+    "label": "Remarks",
+    "group": "remarks",
+    "control": "text",
+    "subsection": "Grantha / Arbuda Lakshana"
+  },
+  "cancer_5_1": {
+    "label": "Biopsy Site",
+    "group": "biopsySite",
+    "control": "text",
+    "subsection": "Histopathology / Biopsy"
+  },
+  "cancer_5_2": {
+    "label": "Histology",
+    "group": "histology",
+    "control": "select",
+    "subsection": "Histopathology / Biopsy"
+  },
+  "cancer_5_3": {
+    "label": "Histology (other)",
+    "group": "histologyOther",
+    "control": "text",
+    "subsection": "Histopathology / Biopsy"
+  },
+  "cancer_5_4": {
+    "label": "Grade",
+    "group": "grade",
+    "control": "select",
+    "subsection": "Histopathology / Biopsy"
+  },
+  "cancer_5_5": {
+    "label": "CEA Result",
+    "group": "cEAResult",
+    "control": "number",
+    "subsection": "Tumor Markers"
+  },
+  "cancer_5_6": {
+    "label": "AFP Result",
+    "group": "aFPResult",
+    "control": "number",
+    "subsection": "Tumor Markers"
+  },
+  "cancer_5_7": {
+    "label": "CA 19-9 Result",
+    "group": "cA199Result",
+    "control": "number",
+    "subsection": "Tumor Markers"
+  },
+  "cancer_5_8": {
+    "label": "CA 125 Result",
+    "group": "cA125Result",
+    "control": "number",
+    "subsection": "Tumor Markers"
+  },
+  "cancer_5_9": {
+    "label": "CA 15-3 Result",
+    "group": "cA153Result",
+    "control": "number",
+    "subsection": "Tumor Markers"
+  },
+  "cancer_5_10": {
+    "label": "PSA Result",
+    "group": "pSAResult",
+    "control": "number",
+    "subsection": "Tumor Markers"
+  },
+  "cancer_5_11": {
+    "label": "β-hCG Result",
+    "group": "hCGResult",
+    "control": "number",
+    "subsection": "Tumor Markers"
+  },
+  "cancer_5_12": {
+    "label": "Others Result",
+    "group": "othersResult",
+    "control": "text",
+    "subsection": "Tumor Markers"
+  },
+  "cancer_5_13": {
+    "label": "Imaging",
+    "group": "imaging",
+    "control": "checkboxGroup",
+    "subsection": "Tumor Markers"
+  },
+  "cancer_5_14": {
+    "label": "Imaging",
+    "group": "imaging",
+    "control": "checkboxGroup",
+    "subsection": "Tumor Markers"
+  },
+  "cancer_5_15": {
+    "label": "Imaging",
+    "group": "imaging",
+    "control": "checkboxGroup",
+    "subsection": "Tumor Markers"
+  },
+  "cancer_5_16": {
+    "label": "Imaging",
+    "group": "imaging",
+    "control": "checkboxGroup",
+    "subsection": "Tumor Markers"
+  },
+  "cancer_5_17": {
+    "label": "Imaging",
+    "group": "imaging",
+    "control": "checkboxGroup",
+    "subsection": "Tumor Markers"
+  },
+  "cancer_5_18": {
+    "label": "Imaging",
+    "group": "imaging",
+    "control": "checkboxGroup",
+    "subsection": "Tumor Markers"
+  },
+  "cancer_5_19": {
+    "label": "Molecular / IHC",
+    "group": "molecularIHC",
+    "control": "checkboxGroup",
+    "subsection": "Tumor Markers"
+  },
+  "cancer_5_20": {
+    "label": "Molecular / IHC",
+    "group": "molecularIHC",
+    "control": "checkboxGroup",
+    "subsection": "Tumor Markers"
+  },
+  "cancer_5_21": {
+    "label": "Molecular / IHC",
+    "group": "molecularIHC",
+    "control": "checkboxGroup",
+    "subsection": "Tumor Markers"
+  },
+  "cancer_5_22": {
+    "label": "Molecular / IHC",
+    "group": "molecularIHC",
+    "control": "checkboxGroup",
+    "subsection": "Tumor Markers"
+  },
+  "cancer_5_23": {
+    "label": "Molecular / IHC",
+    "group": "molecularIHC",
+    "control": "checkboxGroup",
+    "subsection": "Tumor Markers"
+  },
+  "cancer_5_24": {
+    "label": "Molecular / IHC",
+    "group": "molecularIHC",
+    "control": "checkboxGroup",
+    "subsection": "Tumor Markers"
+  },
+  "cancer_5_25": {
+    "label": "Molecular / IHC",
+    "group": "molecularIHC",
+    "control": "checkboxGroup",
+    "subsection": "Tumor Markers"
+  },
+  "cancer_5_26": {
+    "label": "Molecular / IHC",
+    "group": "molecularIHC",
+    "control": "checkboxGroup",
+    "subsection": "Tumor Markers"
+  },
+  "cancer_5_27": {
+    "label": "Others (specify)",
+    "group": "othersSpecify",
+    "control": "text",
+    "subsection": "Tumor Markers"
+  },
+  "cancer_5_28": {
+    "label": "T",
+    "group": "t",
+    "control": "text",
+    "subsection": "TNM Staging"
+  },
+  "cancer_5_29": {
+    "label": "N",
+    "group": "n",
+    "control": "text",
+    "subsection": "TNM Staging"
+  },
+  "cancer_5_30": {
+    "label": "M",
+    "group": "m",
+    "control": "text",
+    "subsection": "TNM Staging"
+  },
+  "cancer_5_31": {
+    "label": "Stage",
+    "group": "stage",
+    "control": "select",
+    "subsection": "TNM Staging"
+  },
+  "cancer_5_32": {
+    "label": "Remarks",
+    "group": "remarks",
+    "control": "text",
+    "subsection": "TNM Staging"
+  },
+  "cancer_6_1": {
+    "label": "Shodhana / Shamana",
+    "group": "shodhanaShamana",
+    "control": "checkboxGroup",
+    "subsection": "🌿 Ayurveda Treatment (Supportive / Palliative)"
+  },
+  "cancer_6_2": {
+    "label": "Shodhana / Shamana",
+    "group": "shodhanaShamana",
+    "control": "checkboxGroup",
+    "subsection": "🌿 Ayurveda Treatment (Supportive / Palliative)"
+  },
+  "cancer_6_3": {
+    "label": "Shodhana / Shamana",
+    "group": "shodhanaShamana",
+    "control": "checkboxGroup",
+    "subsection": "🌿 Ayurveda Treatment (Supportive / Palliative)"
+  },
+  "cancer_6_4": {
+    "label": "Shodhana / Shamana",
+    "group": "shodhanaShamana",
+    "control": "checkboxGroup",
+    "subsection": "🌿 Ayurveda Treatment (Supportive / Palliative)"
+  },
+  "cancer_6_5": {
+    "label": "Shodhana / Shamana",
+    "group": "shodhanaShamana",
+    "control": "checkboxGroup",
+    "subsection": "🌿 Ayurveda Treatment (Supportive / Palliative)"
+  },
+  "cancer_6_6": {
+    "label": "Shodhana / Shamana",
+    "group": "shodhanaShamana",
+    "control": "checkboxGroup",
+    "subsection": "🌿 Ayurveda Treatment (Supportive / Palliative)"
+  },
+  "cancer_6_7": {
+    "label": "Internal Medicine",
+    "group": "internalMedicine",
+    "control": "text",
+    "subsection": "🌿 Ayurveda Treatment (Supportive / Palliative)"
+  },
+  "cancer_6_8": {
+    "label": "External Applications",
+    "group": "externalApplications",
+    "control": "text",
+    "subsection": "🌿 Ayurveda Treatment (Supportive / Palliative)"
+  },
+  "cancer_6_9": {
+    "label": "Pathya / Ahara (Diet)",
+    "group": "pathyaAharaDiet",
+    "control": "text",
+    "subsection": "🌿 Ayurveda Treatment (Supportive / Palliative)"
+  },
+  "cancer_6_10": {
+    "label": "Apathya (Avoid)",
+    "group": "apathyaAvoid",
+    "control": "text",
+    "subsection": "🌿 Ayurveda Treatment (Supportive / Palliative)"
+  },
+  "cancer_6_11": {
+    "label": "Vihara / Lifestyle",
+    "group": "viharaLifestyle",
+    "control": "text",
+    "subsection": "🌿 Ayurveda Treatment (Supportive / Palliative)"
+  },
+  "cancer_6_12": {
+    "label": "Rasayana / Immunomodulators",
+    "group": "rasayanaImmunomodulators",
+    "control": "text",
+    "subsection": "🌿 Ayurveda Treatment (Supportive / Palliative)"
+  },
+  "cancer_6_13": {
+    "label": "Yoga / Meditation",
+    "group": "yogaMeditation",
+    "control": "text",
+    "subsection": "🌿 Ayurveda Treatment (Supportive / Palliative)"
+  },
+  "cancer_6_14": {
+    "label": "Treatment Modality",
+    "group": "treatmentModality",
+    "control": "checkboxGroup",
+    "subsection": "⚖ Modern Oncology Treatment"
+  },
+  "cancer_6_15": {
+    "label": "Treatment Modality",
+    "group": "treatmentModality",
+    "control": "checkboxGroup",
+    "subsection": "⚖ Modern Oncology Treatment"
+  },
+  "cancer_6_16": {
+    "label": "Treatment Modality",
+    "group": "treatmentModality",
+    "control": "checkboxGroup",
+    "subsection": "⚖ Modern Oncology Treatment"
+  },
+  "cancer_6_17": {
+    "label": "Treatment Modality",
+    "group": "treatmentModality",
+    "control": "checkboxGroup",
+    "subsection": "⚖ Modern Oncology Treatment"
+  },
+  "cancer_6_18": {
+    "label": "Treatment Modality",
+    "group": "treatmentModality",
+    "control": "checkboxGroup",
+    "subsection": "⚖ Modern Oncology Treatment"
+  },
+  "cancer_6_19": {
+    "label": "Treatment Modality",
+    "group": "treatmentModality",
+    "control": "checkboxGroup",
+    "subsection": "⚖ Modern Oncology Treatment"
+  },
+  "cancer_6_20": {
+    "label": "Treatment Modality",
+    "group": "treatmentModality",
+    "control": "checkboxGroup",
+    "subsection": "⚖ Modern Oncology Treatment"
+  },
+  "cancer_6_21": {
+    "label": "Treatment Modality",
+    "group": "treatmentModality",
+    "control": "checkboxGroup",
+    "subsection": "⚖ Modern Oncology Treatment"
+  },
+  "cancer_6_22": {
+    "label": "Regimen / Protocol",
+    "group": "regimenProtocol",
+    "control": "text",
+    "subsection": "⚖ Modern Oncology Treatment"
+  },
+  "cancer_6_23": {
+    "label": "Cycle No.",
+    "group": "cycleNo",
+    "control": "text",
+    "subsection": "⚖ Modern Oncology Treatment"
+  },
+  "cancer_6_24": {
+    "label": "Supportive Care",
+    "group": "supportiveCare",
+    "control": "text",
+    "subsection": "⚖ Modern Oncology Treatment"
+  },
+  "cancer_6_25": {
+    "label": "Pain Management",
+    "group": "painManagement",
+    "control": "text",
+    "subsection": "⚖ Modern Oncology Treatment"
+  },
+  "cancer_6_26": {
+    "label": "Nutritional Support",
+    "group": "nutritionalSupport",
+    "control": "text",
+    "subsection": "⚖ Modern Oncology Treatment"
+  },
+  "cancer_6_27": {
+    "label": "Remarks",
+    "group": "remarks",
+    "control": "text",
+    "subsection": "⚖ Modern Oncology Treatment"
+  },
+  "cancer_7_1": {
+    "label": "Warning Signs Explained",
+    "group": "warningSignsExplained",
+    "control": "select"
+  },
+  "cancer_7_2": {
+    "label": "Follow-up Date",
+    "group": "followUpDate",
+    "control": "date"
+  },
+  "cancer_7_3": {
+    "label": "Diet",
+    "group": "diet",
+    "control": "text"
+  },
+  "cancer_7_4": {
+    "label": "Activity",
+    "group": "activity",
+    "control": "text"
+  },
+  "cancer_7_5": {
+    "label": "Next Investigations",
+    "group": "nextInvestigations",
+    "control": "text"
+  },
+  "cancer_7_6": {
+    "label": "Referral",
+    "group": "referral",
+    "control": "text"
+  },
+  "cancer_7_7": {
+    "label": "Remarks",
+    "group": "remarks",
+    "control": "text"
+  },
+  "kidney_1_1": {
+    "label": "Chief Complaints",
+    "group": "chiefComplaints",
+    "control": "checkboxGroup"
+  },
+  "kidney_1_2": {
+    "label": "Chief Complaints",
+    "group": "chiefComplaints",
+    "control": "checkboxGroup"
+  },
+  "kidney_1_3": {
+    "label": "Chief Complaints",
+    "group": "chiefComplaints",
+    "control": "checkboxGroup"
+  },
+  "kidney_1_4": {
+    "label": "Chief Complaints",
+    "group": "chiefComplaints",
+    "control": "checkboxGroup"
+  },
+  "kidney_1_5": {
+    "label": "Chief Complaints",
+    "group": "chiefComplaints",
+    "control": "checkboxGroup"
+  },
+  "kidney_1_6": {
+    "label": "Chief Complaints",
+    "group": "chiefComplaints",
+    "control": "checkboxGroup"
+  },
+  "kidney_1_7": {
+    "label": "Chief Complaints",
+    "group": "chiefComplaints",
+    "control": "checkboxGroup"
+  },
+  "kidney_1_8": {
+    "label": "Chief Complaints",
+    "group": "chiefComplaints",
+    "control": "checkboxGroup"
+  },
+  "kidney_1_9": {
+    "label": "Chief Complaints",
+    "group": "chiefComplaints",
+    "control": "checkboxGroup"
+  },
+  "kidney_1_10": {
+    "label": "Chief Complaints",
+    "group": "chiefComplaints",
+    "control": "checkboxGroup"
+  },
+  "kidney_1_11": {
+    "label": "Chief Complaints",
+    "group": "chiefComplaints",
+    "control": "checkboxGroup"
+  },
+  "kidney_1_12": {
+    "label": "Chief Complaints",
+    "group": "chiefComplaints",
+    "control": "checkboxGroup"
+  },
+  "kidney_1_13": {
+    "label": "Chief Complaints",
+    "group": "chiefComplaints",
+    "control": "checkboxGroup"
+  },
+  "kidney_1_14": {
+    "label": "Chief Complaints",
+    "group": "chiefComplaints",
+    "control": "checkboxGroup"
+  },
+  "kidney_1_15": {
+    "label": "Chief Complaints",
+    "group": "chiefComplaints",
+    "control": "checkboxGroup"
+  },
+  "kidney_1_16": {
+    "label": "Chief Complaints",
+    "group": "chiefComplaints",
+    "control": "checkboxGroup"
+  },
+  "kidney_1_17": {
+    "label": "Other complaints",
+    "group": "otherComplaints",
+    "control": "text"
+  },
+  "kidney_1_18": {
+    "label": "Duration & Details",
+    "group": "durationDetails",
+    "control": "text"
+  },
+  "kidney_1_19": {
+    "label": "Remarks",
+    "group": "remarks",
+    "control": "text"
+  },
+  "kidney_2_1": {
+    "label": "HOPI: History of Present Illness",
+    "group": "hOPIHistoryOfPresentIllness",
+    "control": "text"
+  },
+  "kidney_2_2": {
+    "label": "H/O Diabetes Mellitus",
+    "group": "hODiabetesMellitus",
+    "control": "select"
+  },
+  "kidney_2_3": {
+    "label": "H/O Diabetes Mellitus Remarks",
+    "group": "hODiabetesMellitusRemarks",
+    "control": "text"
+  },
+  "kidney_2_4": {
+    "label": "H/O Hypertension",
+    "group": "hOHypertension",
+    "control": "select"
+  },
+  "kidney_2_5": {
+    "label": "H/O Hypertension Remarks",
+    "group": "hOHypertensionRemarks",
+    "control": "text"
+  },
+  "kidney_2_6": {
+    "label": "H/O Kidney Stones",
+    "group": "hOKidneyStones",
+    "control": "select"
+  },
+  "kidney_2_7": {
+    "label": "H/O Kidney Stones Remarks",
+    "group": "hOKidneyStonesRemarks",
+    "control": "text"
+  },
+  "kidney_2_8": {
+    "label": "Diabetes — Duration",
+    "group": "diabetesDuration",
+    "control": "text"
+  },
+  "kidney_2_9": {
+    "label": "Hypertension — Duration",
+    "group": "hypertensionDuration",
+    "control": "text"
+  },
+  "kidney_2_10": {
+    "label": "NSAID / Nephrotoxic drugs",
+    "group": "nSAIDNephrotoxicDrugs",
+    "control": "text"
+  },
+  "kidney_2_11": {
+    "label": "Family H/O Renal Disease",
+    "group": "familyHORenalDisease",
+    "control": "text"
+  },
+  "kidney_2_12": {
+    "label": "H/O UTI / Pyelonephritis",
+    "group": "hOUTIPyelonephritis",
+    "control": "text"
+  },
+  "kidney_2_13": {
+    "label": "Remarks",
+    "group": "remarks",
+    "control": "text"
+  },
+  "kidney_3_1": {
+    "label": "Findings",
+    "group": "findings",
+    "control": "checkboxGroup"
+  },
+  "kidney_3_2": {
+    "label": "Findings",
+    "group": "findings",
+    "control": "checkboxGroup"
+  },
+  "kidney_3_3": {
+    "label": "Findings",
+    "group": "findings",
+    "control": "checkboxGroup"
+  },
+  "kidney_3_4": {
+    "label": "Findings",
+    "group": "findings",
+    "control": "checkboxGroup"
+  },
+  "kidney_3_5": {
+    "label": "Findings",
+    "group": "findings",
+    "control": "checkboxGroup"
+  },
+  "kidney_3_6": {
+    "label": "Findings",
+    "group": "findings",
+    "control": "checkboxGroup"
+  },
+  "kidney_3_7": {
+    "label": "Findings",
+    "group": "findings",
+    "control": "checkboxGroup"
+  },
+  "kidney_3_8": {
+    "label": "Findings",
+    "group": "findings",
+    "control": "checkboxGroup"
+  },
+  "kidney_3_9": {
+    "label": "Findings",
+    "group": "findings",
+    "control": "checkboxGroup"
+  },
+  "kidney_3_10": {
+    "label": "Findings",
+    "group": "findings",
+    "control": "checkboxGroup"
+  },
+  "kidney_3_11": {
+    "label": "Findings",
+    "group": "findings",
+    "control": "checkboxGroup"
+  },
+  "kidney_3_12": {
+    "label": "Findings",
+    "group": "findings",
+    "control": "checkboxGroup"
+  },
+  "kidney_3_13": {
+    "label": "Findings",
+    "group": "findings",
+    "control": "checkboxGroup"
+  },
+  "kidney_3_14": {
+    "label": "Findings",
+    "group": "findings",
+    "control": "checkboxGroup"
+  },
+  "kidney_3_15": {
+    "label": "Findings",
+    "group": "findings",
+    "control": "checkboxGroup"
+  },
+  "kidney_3_16": {
+    "label": "Findings",
+    "group": "findings",
+    "control": "checkboxGroup"
+  },
+  "kidney_3_17": {
+    "label": "Remarks",
+    "group": "remarks",
+    "control": "text"
+  },
+  "kidney_4_1": {
+    "label": "Loin asymmetry",
+    "group": "loinAsymmetry",
+    "control": "select",
+    "subsection": "Inspection (निरीक्षण)"
+  },
+  "kidney_4_2": {
+    "label": "Loin asymmetry Remarks",
+    "group": "loinAsymmetryRemarks",
+    "control": "text",
+    "subsection": "Inspection (निरीक्षण)"
+  },
+  "kidney_4_3": {
+    "label": "Visible mass",
+    "group": "visibleMass",
+    "control": "select",
+    "subsection": "Inspection (निरीक्षण)"
+  },
+  "kidney_4_4": {
+    "label": "Visible mass Remarks",
+    "group": "visibleMassRemarks",
+    "control": "text",
+    "subsection": "Inspection (निरीक्षण)"
+  },
+  "kidney_4_5": {
+    "label": "Scars",
+    "group": "scars",
+    "control": "text",
+    "subsection": "Inspection (निरीक्षण)"
+  },
+  "kidney_4_6": {
+    "label": "Right Kidney",
+    "group": "rightKidney",
+    "control": "select",
+    "subsection": "Palpation (स्पर्श परीक्षण)"
+  },
+  "kidney_4_7": {
+    "label": "Right Kidney — Size (cm)",
+    "group": "rightKidneySizeCm",
+    "control": "number",
+    "subsection": "Palpation (स्पर्श परीक्षण)"
+  },
+  "kidney_4_8": {
+    "label": "Left Kidney",
+    "group": "leftKidney",
+    "control": "select",
+    "subsection": "Palpation (स्पर्श परीक्षण)"
+  },
+  "kidney_4_9": {
+    "label": "Left Kidney — Size (cm)",
+    "group": "leftKidneySizeCm",
+    "control": "number",
+    "subsection": "Palpation (स्पर्श परीक्षण)"
+  },
+  "kidney_4_10": {
+    "label": "Tenderness",
+    "group": "tenderness",
+    "control": "select",
+    "subsection": "Palpation (स्पर्श परीक्षण)"
+  },
+  "kidney_4_11": {
+    "label": "Tenderness Remarks",
+    "group": "tendernessRemarks",
+    "control": "text",
+    "subsection": "Palpation (स्पर्श परीक्षण)"
+  },
+  "kidney_4_12": {
+    "label": "Renal Angle Tenderness — Right",
+    "group": "renalAngleTendernessRight",
+    "control": "select",
+    "subsection": "Palpation (स्पर्श परीक्षण)"
+  },
+  "kidney_4_13": {
+    "label": "Renal Angle Tenderness — Right Remarks",
+    "group": "renalAngleTendernessRightRemarks",
+    "control": "text",
+    "subsection": "Palpation (स्पर्श परीक्षण)"
+  },
+  "kidney_4_14": {
+    "label": "Renal Angle Tenderness — Left",
+    "group": "renalAngleTendernessLeft",
+    "control": "select",
+    "subsection": "Palpation (स्पर्श परीक्षण)"
+  },
+  "kidney_4_15": {
+    "label": "Renal Angle Tenderness — Left Remarks",
+    "group": "renalAngleTendernessLeftRemarks",
+    "control": "text",
+    "subsection": "Palpation (स्पर्श परीक्षण)"
+  },
+  "kidney_4_16": {
+    "label": "CVA tenderness",
+    "group": "cVATenderness",
+    "control": "select",
+    "subsection": "Palpation (स्पर्श परीक्षण)"
+  },
+  "kidney_4_17": {
+    "label": "CVA tenderness Remarks",
+    "group": "cVATendernessRemarks",
+    "control": "text",
+    "subsection": "Palpation (स्पर्श परीक्षण)"
+  },
+  "kidney_4_18": {
+    "label": "Bladder",
+    "group": "bladder",
+    "control": "select",
+    "subsection": "Palpation (स्पर्श परीक्षण)"
+  },
+  "kidney_4_19": {
+    "label": "Bladder Remarks",
+    "group": "bladderRemarks",
+    "control": "text",
+    "subsection": "Palpation (स्पर्श परीक्षण)"
+  },
+  "kidney_4_20": {
+    "label": "Suprapubic tenderness",
+    "group": "suprapubicTenderness",
+    "control": "select",
+    "subsection": "Palpation (स्पर्श परीक्षण)"
+  },
+  "kidney_4_21": {
+    "label": "Suprapubic tenderness Remarks",
+    "group": "suprapubicTendernessRemarks",
+    "control": "text",
+    "subsection": "Palpation (स्पर्श परीक्षण)"
+  },
+  "kidney_4_22": {
+    "label": "Murphy's punch sign",
+    "group": "murphySPunchSign",
+    "control": "select",
+    "subsection": "Palpation (स्पर्श परीक्षण)"
+  },
+  "kidney_4_23": {
+    "label": "Murphy's punch sign Remarks",
+    "group": "murphySPunchSignRemarks",
+    "control": "text",
+    "subsection": "Palpation (स्पर्श परीक्षण)"
+  },
+  "kidney_4_24": {
+    "label": "Ballottement",
+    "group": "ballottement",
+    "control": "select",
+    "subsection": "Palpation (स्पर्श परीक्षण)"
+  },
+  "kidney_4_25": {
+    "label": "Ballottement Remarks",
+    "group": "ballottementRemarks",
+    "control": "text",
+    "subsection": "Palpation (स्पर्श परीक्षण)"
+  },
+  "kidney_4_26": {
+    "label": "Remarks",
+    "group": "remarks",
+    "control": "text",
+    "subsection": "Palpation (स्पर्श परीक्षण)"
+  },
+  "kidney_5_1": {
+    "label": "Prakriti",
+    "group": "prakriti",
+    "control": "select",
+    "subsection": "Prakriti & Dosha Analysis"
+  },
+  "kidney_5_2": {
+    "label": "Vikriti (Vitiated)",
+    "group": "vikritiVitiated",
+    "control": "checkboxGroup",
+    "subsection": "Prakriti & Dosha Analysis"
+  },
+  "kidney_5_3": {
+    "label": "Vikriti (Vitiated)",
+    "group": "vikritiVitiated",
+    "control": "checkboxGroup",
+    "subsection": "Prakriti & Dosha Analysis"
+  },
+  "kidney_5_4": {
+    "label": "Vikriti (Vitiated)",
+    "group": "vikritiVitiated",
+    "control": "checkboxGroup",
+    "subsection": "Prakriti & Dosha Analysis"
+  },
+  "kidney_5_5": {
+    "label": "Agni",
+    "group": "agni",
+    "control": "select",
+    "subsection": "Prakriti & Dosha Analysis"
+  },
+  "kidney_5_6": {
+    "label": "Ama",
+    "group": "ama",
+    "control": "select",
+    "subsection": "Prakriti & Dosha Analysis"
+  },
+  "kidney_5_7": {
+    "label": "Roga / Rogi Bala",
+    "group": "rogaRogiBala",
+    "control": "select",
+    "subsection": "Prakriti & Dosha Analysis"
+  },
+  "kidney_5_8": {
+    "label": "Srotas",
+    "group": "srotas",
+    "control": "checkboxGroup",
+    "subsection": "Prakriti & Dosha Analysis"
+  },
+  "kidney_5_9": {
+    "label": "Srotas",
+    "group": "srotas",
+    "control": "checkboxGroup",
+    "subsection": "Prakriti & Dosha Analysis"
+  },
+  "kidney_5_10": {
+    "label": "Srotas",
+    "group": "srotas",
+    "control": "checkboxGroup",
+    "subsection": "Prakriti & Dosha Analysis"
+  },
+  "kidney_5_11": {
+    "label": "Dushya (Tissues Affected)",
+    "group": "dushyaTissuesAffected",
+    "control": "checkboxGroup",
+    "subsection": "Prakriti & Dosha Analysis"
+  },
+  "kidney_5_12": {
+    "label": "Dushya (Tissues Affected)",
+    "group": "dushyaTissuesAffected",
+    "control": "checkboxGroup",
+    "subsection": "Prakriti & Dosha Analysis"
+  },
+  "kidney_5_13": {
+    "label": "Dushya (Tissues Affected)",
+    "group": "dushyaTissuesAffected",
+    "control": "checkboxGroup",
+    "subsection": "Prakriti & Dosha Analysis"
+  },
+  "kidney_5_14": {
+    "label": "Dushya (Tissues Affected)",
+    "group": "dushyaTissuesAffected",
+    "control": "checkboxGroup",
+    "subsection": "Prakriti & Dosha Analysis"
+  },
+  "kidney_5_15": {
+    "label": "Dushya (Tissues Affected)",
+    "group": "dushyaTissuesAffected",
+    "control": "checkboxGroup",
+    "subsection": "Prakriti & Dosha Analysis"
+  },
+  "kidney_5_16": {
+    "label": "Dushya (Tissues Affected)",
+    "group": "dushyaTissuesAffected",
+    "control": "checkboxGroup",
+    "subsection": "Prakriti & Dosha Analysis"
+  },
+  "kidney_5_17": {
+    "label": "Nidana (Etiology)",
+    "group": "nidanaEtiology",
+    "control": "checkboxGroup",
+    "subsection": "Prakriti & Dosha Analysis"
+  },
+  "kidney_5_18": {
+    "label": "Nidana (Etiology)",
+    "group": "nidanaEtiology",
+    "control": "checkboxGroup",
+    "subsection": "Prakriti & Dosha Analysis"
+  },
+  "kidney_5_19": {
+    "label": "Nidana (Etiology)",
+    "group": "nidanaEtiology",
+    "control": "checkboxGroup",
+    "subsection": "Prakriti & Dosha Analysis"
+  },
+  "kidney_5_20": {
+    "label": "Nidana (Etiology)",
+    "group": "nidanaEtiology",
+    "control": "checkboxGroup",
+    "subsection": "Prakriti & Dosha Analysis"
+  },
+  "kidney_5_21": {
+    "label": "Nidana (Etiology)",
+    "group": "nidanaEtiology",
+    "control": "checkboxGroup",
+    "subsection": "Prakriti & Dosha Analysis"
+  },
+  "kidney_5_22": {
+    "label": "Samprapti",
+    "group": "samprapti",
+    "control": "text",
+    "subsection": "Prakriti & Dosha Analysis"
+  },
+  "kidney_5_23": {
+    "label": "Nadi Pariksha",
+    "group": "nadiPariksha",
+    "control": "text",
+    "subsection": "Prakriti & Dosha Analysis"
+  },
+  "kidney_5_24": {
+    "label": "Jihva / Netra Pariksha",
+    "group": "jihvaNetraPariksha",
+    "control": "text",
+    "subsection": "Prakriti & Dosha Analysis"
+  },
+  "kidney_5_25": {
+    "label": "Varna (Colour)",
+    "group": "varnaColour",
+    "control": "text",
+    "subsection": "Mutra Pariksha (Urine Exam)"
+  },
+  "kidney_5_26": {
+    "label": "Pramana (Quantity)",
+    "group": "pramanaQuantity",
+    "control": "text",
+    "subsection": "Mutra Pariksha (Urine Exam)"
+  },
+  "kidney_5_27": {
+    "label": "Vega (Frequency)",
+    "group": "vegaFrequency",
+    "control": "text",
+    "subsection": "Mutra Pariksha (Urine Exam)"
+  },
+  "kidney_5_28": {
+    "label": "Vegavidharana H/O",
+    "group": "vegavidharanaHO",
+    "control": "select",
+    "subsection": "Mutra Pariksha (Urine Exam)"
+  },
+  "kidney_5_29": {
+    "label": "Remarks",
+    "group": "remarks",
+    "control": "text",
+    "subsection": "Mutra Pariksha (Urine Exam)"
+  },
+  "kidney_6_1": {
+    "label": "S. Creatinine Result",
+    "group": "sCreatinineResult",
+    "control": "number",
+    "subsection": "Laboratory Investigations"
+  },
+  "kidney_6_2": {
+    "label": "S. Urea / BUN Result",
+    "group": "sUreaBUNResult",
+    "control": "number",
+    "subsection": "Laboratory Investigations"
+  },
+  "kidney_6_3": {
+    "label": "S. Urea / BUN Result",
+    "group": "sUreaBUNResult2",
+    "control": "number",
+    "subsection": "Laboratory Investigations"
+  },
+  "kidney_6_4": {
+    "label": "eGFR (mL/min) Result",
+    "group": "eGFRMLMinResult",
+    "control": "number",
+    "subsection": "Laboratory Investigations"
+  },
+  "kidney_6_5": {
+    "label": "S. Uric Acid Result",
+    "group": "sUricAcidResult",
+    "control": "number",
+    "subsection": "Laboratory Investigations"
+  },
+  "kidney_6_6": {
+    "label": "S. Electrolytes (Na/K) Result",
+    "group": "sElectrolytesNaKResult",
+    "control": "number",
+    "subsection": "Laboratory Investigations"
+  },
+  "kidney_6_7": {
+    "label": "S. Electrolytes (Na/K) Result",
+    "group": "sElectrolytesNaKResult2",
+    "control": "number",
+    "subsection": "Laboratory Investigations"
+  },
+  "kidney_6_8": {
+    "label": "S. Calcium Result",
+    "group": "sCalciumResult",
+    "control": "number",
+    "subsection": "Laboratory Investigations"
+  },
+  "kidney_6_9": {
+    "label": "S. Phosphorus Result",
+    "group": "sPhosphorusResult",
+    "control": "number",
+    "subsection": "Laboratory Investigations"
+  },
+  "kidney_6_10": {
+    "label": "S. Albumin Result",
+    "group": "sAlbuminResult",
+    "control": "number",
+    "subsection": "Laboratory Investigations"
+  },
+  "kidney_6_11": {
+    "label": "HB (g/dL) Result",
+    "group": "hBGDLResult",
+    "control": "number",
+    "subsection": "Laboratory Investigations"
+  },
+  "kidney_6_12": {
+    "label": "Fasting Glucose Result",
+    "group": "fastingGlucoseResult",
+    "control": "number",
+    "subsection": "Laboratory Investigations"
+  },
+  "kidney_6_13": {
+    "label": "HbA1c Result",
+    "group": "hbA1cResult",
+    "control": "number",
+    "subsection": "Laboratory Investigations"
+  },
+  "kidney_6_14": {
+    "label": "Lipid Profile Result",
+    "group": "lipidProfileResult",
+    "control": "text",
+    "subsection": "Laboratory Investigations"
+  },
+  "kidney_6_15": {
+    "label": "Urine Examination",
+    "group": "urineExamination",
+    "control": "checkboxGroup",
+    "subsection": "Laboratory Investigations"
+  },
+  "kidney_6_16": {
+    "label": "Urine Examination",
+    "group": "urineExamination",
+    "control": "checkboxGroup",
+    "subsection": "Laboratory Investigations"
+  },
+  "kidney_6_17": {
+    "label": "Urine Examination",
+    "group": "urineExamination",
+    "control": "checkboxGroup",
+    "subsection": "Laboratory Investigations"
+  },
+  "kidney_6_18": {
+    "label": "Urine Examination",
+    "group": "urineExamination",
+    "control": "checkboxGroup",
+    "subsection": "Laboratory Investigations"
+  },
+  "kidney_6_19": {
+    "label": "Urine Examination",
+    "group": "urineExamination",
+    "control": "checkboxGroup",
+    "subsection": "Laboratory Investigations"
+  },
+  "kidney_6_20": {
+    "label": "Urine Examination",
+    "group": "urineExamination",
+    "control": "checkboxGroup",
+    "subsection": "Laboratory Investigations"
+  },
+  "kidney_6_21": {
+    "label": "Imaging",
+    "group": "imaging",
+    "control": "checkboxGroup",
+    "subsection": "Laboratory Investigations"
+  },
+  "kidney_6_22": {
+    "label": "Imaging",
+    "group": "imaging",
+    "control": "checkboxGroup",
+    "subsection": "Laboratory Investigations"
+  },
+  "kidney_6_23": {
+    "label": "Imaging",
+    "group": "imaging",
+    "control": "checkboxGroup",
+    "subsection": "Laboratory Investigations"
+  },
+  "kidney_6_24": {
+    "label": "Imaging",
+    "group": "imaging",
+    "control": "checkboxGroup",
+    "subsection": "Laboratory Investigations"
+  },
+  "kidney_6_25": {
+    "label": "Imaging",
+    "group": "imaging",
+    "control": "checkboxGroup",
+    "subsection": "Laboratory Investigations"
+  },
+  "kidney_6_26": {
+    "label": "Imaging",
+    "group": "imaging",
+    "control": "checkboxGroup",
+    "subsection": "Laboratory Investigations"
+  },
+  "kidney_6_27": {
+    "label": "Additional / Special",
+    "group": "additionalSpecial",
+    "control": "checkboxGroup",
+    "subsection": "Laboratory Investigations"
+  },
+  "kidney_6_28": {
+    "label": "Additional / Special",
+    "group": "additionalSpecial",
+    "control": "checkboxGroup",
+    "subsection": "Laboratory Investigations"
+  },
+  "kidney_6_29": {
+    "label": "Additional / Special",
+    "group": "additionalSpecial",
+    "control": "checkboxGroup",
+    "subsection": "Laboratory Investigations"
+  },
+  "kidney_6_30": {
+    "label": "Additional / Special",
+    "group": "additionalSpecial",
+    "control": "checkboxGroup",
+    "subsection": "Laboratory Investigations"
+  },
+  "kidney_6_31": {
+    "label": "Additional / Special",
+    "group": "additionalSpecial",
+    "control": "checkboxGroup",
+    "subsection": "Laboratory Investigations"
+  },
+  "kidney_6_32": {
+    "label": "Additional / Special",
+    "group": "additionalSpecial",
+    "control": "checkboxGroup",
+    "subsection": "Laboratory Investigations"
+  },
+  "kidney_6_33": {
+    "label": "CKD Stage",
+    "group": "cKDStage",
+    "control": "select",
+    "subsection": "Laboratory Investigations"
+  },
+  "kidney_6_34": {
+    "label": "AKIN / KDIGO",
+    "group": "aKINKDIGO",
+    "control": "text",
+    "subsection": "Laboratory Investigations"
+  },
+  "kidney_6_35": {
+    "label": "Remarks",
+    "group": "remarks",
+    "control": "text",
+    "subsection": "Laboratory Investigations"
+  },
+  "kidney_7_1": {
+    "label": "Roga Nidana",
+    "group": "rogaNidana",
+    "control": "text",
+    "subsection": "🌿 Ayurveda Diagnosis"
+  },
+  "kidney_7_2": {
+    "label": "Roga (Disease)",
+    "group": "rogaDisease",
+    "control": "checkboxGroup",
+    "subsection": "🌿 Ayurveda Diagnosis"
+  },
+  "kidney_7_3": {
+    "label": "Roga (Disease)",
+    "group": "rogaDisease",
+    "control": "checkboxGroup",
+    "subsection": "🌿 Ayurveda Diagnosis"
+  },
+  "kidney_7_4": {
+    "label": "Roga (Disease)",
+    "group": "rogaDisease",
+    "control": "checkboxGroup",
+    "subsection": "🌿 Ayurveda Diagnosis"
+  },
+  "kidney_7_5": {
+    "label": "Roga (Disease)",
+    "group": "rogaDisease",
+    "control": "checkboxGroup",
+    "subsection": "🌿 Ayurveda Diagnosis"
+  },
+  "kidney_7_6": {
+    "label": "Roga (Disease)",
+    "group": "rogaDisease",
+    "control": "checkboxGroup",
+    "subsection": "🌿 Ayurveda Diagnosis"
+  },
+  "kidney_7_7": {
+    "label": "Upadrava",
+    "group": "upadrava",
+    "control": "text",
+    "subsection": "🌿 Ayurveda Diagnosis"
+  },
+  "kidney_7_8": {
+    "label": "Samprapti Ghataka",
+    "group": "sampraptiGhataka",
+    "control": "text",
+    "subsection": "🌿 Ayurveda Diagnosis"
+  },
+  "kidney_7_9": {
+    "label": "Chikitsa Sutra",
+    "group": "chikitsaSutra",
+    "control": "text",
+    "subsection": "🌿 Ayurveda Diagnosis"
+  },
+  "kidney_7_10": {
+    "label": "Provisional Diagnosis",
+    "group": "provisionalDiagnosis",
+    "control": "text",
+    "subsection": "⚖ Modern Diagnosis"
+  },
+  "kidney_7_11": {
+    "label": "Differential Diagnosis",
+    "group": "differentialDiagnosis",
+    "control": "text",
+    "subsection": "⚖ Modern Diagnosis"
+  },
+  "kidney_7_12": {
+    "label": "Etiology",
+    "group": "etiology",
+    "control": "checkboxGroup",
+    "subsection": "⚖ Modern Diagnosis"
+  },
+  "kidney_7_13": {
+    "label": "Etiology",
+    "group": "etiology",
+    "control": "checkboxGroup",
+    "subsection": "⚖ Modern Diagnosis"
+  },
+  "kidney_7_14": {
+    "label": "Etiology",
+    "group": "etiology",
+    "control": "checkboxGroup",
+    "subsection": "⚖ Modern Diagnosis"
+  },
+  "kidney_7_15": {
+    "label": "Etiology",
+    "group": "etiology",
+    "control": "checkboxGroup",
+    "subsection": "⚖ Modern Diagnosis"
+  },
+  "kidney_7_16": {
+    "label": "Etiology",
+    "group": "etiology",
+    "control": "checkboxGroup",
+    "subsection": "⚖ Modern Diagnosis"
+  },
+  "kidney_7_17": {
+    "label": "ICD Code",
+    "group": "iCDCode",
+    "control": "text",
+    "subsection": "⚖ Modern Diagnosis"
+  },
+  "kidney_7_18": {
+    "label": "Remarks",
+    "group": "remarks",
+    "control": "text",
+    "subsection": "⚖ Modern Diagnosis"
+  },
+  "kidney_8_1": {
+    "label": "Shodhana / Shamana",
+    "group": "shodhanaShamana",
+    "control": "checkboxGroup",
+    "subsection": "🌿 Ayurveda Treatment Plan"
+  },
+  "kidney_8_2": {
+    "label": "Shodhana / Shamana",
+    "group": "shodhanaShamana",
+    "control": "checkboxGroup",
+    "subsection": "🌿 Ayurveda Treatment Plan"
+  },
+  "kidney_8_3": {
+    "label": "Shodhana / Shamana",
+    "group": "shodhanaShamana",
+    "control": "checkboxGroup",
+    "subsection": "🌿 Ayurveda Treatment Plan"
+  },
+  "kidney_8_4": {
+    "label": "Shodhana / Shamana",
+    "group": "shodhanaShamana",
+    "control": "checkboxGroup",
+    "subsection": "🌿 Ayurveda Treatment Plan"
+  },
+  "kidney_8_5": {
+    "label": "Shodhana / Shamana",
+    "group": "shodhanaShamana",
+    "control": "checkboxGroup",
+    "subsection": "🌿 Ayurveda Treatment Plan"
+  },
+  "kidney_8_6": {
+    "label": "Shodhana / Shamana",
+    "group": "shodhanaShamana",
+    "control": "checkboxGroup",
+    "subsection": "🌿 Ayurveda Treatment Plan"
+  },
+  "kidney_8_7": {
+    "label": "Internal Medicine",
+    "group": "internalMedicine",
+    "control": "text",
+    "subsection": "🌿 Ayurveda Treatment Plan"
+  },
+  "kidney_8_8": {
+    "label": "External Applications",
+    "group": "externalApplications",
+    "control": "text",
+    "subsection": "🌿 Ayurveda Treatment Plan"
+  },
+  "kidney_8_9": {
+    "label": "Pathya / Ahara (Diet)",
+    "group": "pathyaAharaDiet",
+    "control": "text",
+    "subsection": "🌿 Ayurveda Treatment Plan"
+  },
+  "kidney_8_10": {
+    "label": "Apathya (Avoid)",
+    "group": "apathyaAvoid",
+    "control": "text",
+    "subsection": "🌿 Ayurveda Treatment Plan"
+  },
+  "kidney_8_11": {
+    "label": "Vihara / Lifestyle",
+    "group": "viharaLifestyle",
+    "control": "text",
+    "subsection": "🌿 Ayurveda Treatment Plan"
+  },
+  "kidney_8_12": {
+    "label": "Pharmacotherapy",
+    "group": "pharmacotherapy",
+    "control": "text",
+    "subsection": "⚖ Modern Treatment Plan"
+  },
+  "kidney_8_13": {
+    "label": "Intervention / Procedure",
+    "group": "interventionProcedure",
+    "control": "checkboxGroup",
+    "subsection": "⚖ Modern Treatment Plan"
+  },
+  "kidney_8_14": {
+    "label": "Intervention / Procedure",
+    "group": "interventionProcedure",
+    "control": "checkboxGroup",
+    "subsection": "⚖ Modern Treatment Plan"
+  },
+  "kidney_8_15": {
+    "label": "Intervention / Procedure",
+    "group": "interventionProcedure",
+    "control": "checkboxGroup",
+    "subsection": "⚖ Modern Treatment Plan"
+  },
+  "kidney_8_16": {
+    "label": "Intervention / Procedure",
+    "group": "interventionProcedure",
+    "control": "checkboxGroup",
+    "subsection": "⚖ Modern Treatment Plan"
+  },
+  "kidney_8_17": {
+    "label": "BP / DM Management",
+    "group": "bPDMManagement",
+    "control": "text",
+    "subsection": "⚖ Modern Treatment Plan"
+  },
+  "kidney_8_18": {
+    "label": "Fluid Restriction",
+    "group": "fluidRestriction",
+    "control": "select",
+    "subsection": "⚖ Modern Treatment Plan"
+  },
+  "kidney_8_19": {
+    "label": "Supportive Care",
+    "group": "supportiveCare",
+    "control": "text",
+    "subsection": "⚖ Modern Treatment Plan"
+  },
+  "kidney_8_20": {
+    "label": "Dietary Advice",
+    "group": "dietaryAdvice",
+    "control": "text",
+    "subsection": "⚖ Modern Treatment Plan"
+  },
+  "kidney_8_21": {
+    "label": "Lifestyle Advice",
+    "group": "lifestyleAdvice",
+    "control": "text",
+    "subsection": "⚖ Modern Treatment Plan"
+  },
+  "kidney_8_22": {
+    "label": "Remarks",
+    "group": "remarks",
+    "control": "text",
+    "subsection": "⚖ Modern Treatment Plan"
+  },
+  "kidney_9_1": {
+    "label": "Warning Signs Explained",
+    "group": "warningSignsExplained",
+    "control": "select"
+  },
+  "kidney_9_2": {
+    "label": "Follow-up Date",
+    "group": "followUpDate",
+    "control": "date"
+  },
+  "kidney_9_3": {
+    "label": "Diet",
+    "group": "diet",
+    "control": "text"
+  },
+  "kidney_9_4": {
+    "label": "Activity",
+    "group": "activity",
+    "control": "text"
+  },
+  "kidney_9_5": {
+    "label": "Next Investigations",
+    "group": "nextInvestigations",
+    "control": "text"
+  },
+  "kidney_9_6": {
+    "label": "Referral",
+    "group": "referral",
+    "control": "text"
+  },
+  "kidney_9_7": {
+    "label": "Remarks",
+    "group": "remarks",
+    "control": "text"
+  }
+}
